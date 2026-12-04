@@ -2110,3 +2110,105 @@ fieldset.ent-f > legend { margin-bottom: 10px; }
 #privacy .strip { margin-top: 40px; }
 #privacy .cell { padding: 28px 30px 30px; }
 #privacy .more { margin-top: 28px; }
+
+/* The time scale in five beats (data-beat, set by components/scrolled.tsx): the first line of the heading lit,
+   then the second line takes over, then the three figures light one below the other and stay lit */
+@media (prefers-reduced-motion: no-preference) {
+  .tiers.pinned { height: 460vh; }
+  .tiers .display > span, .tier-list li, .tier-list li .tier-v { transition: color 0.5s var(--ease); }
+  .tiers[data-beat] .display > span:first-child { color: #fff; }
+  .tiers[data-beat] .display > span + span { color: rgba(237, 237, 238, 0.42); }
+  .tiers[data-beat]:not([data-beat="0"]) .display > span:first-child { color: rgba(237, 237, 238, 0.42); }
+  .tiers[data-beat]:not([data-beat="0"]) .display > span + span { color: #fff; }
+  .tiers[data-beat="2"] .tier-list li[data-i="0"],
+  .tiers[data-beat="3"] .tier-list li:is([data-i="0"], [data-i="1"]),
+  .tiers[data-beat="4"] .tier-list li { color: #fff; }
+  .tiers[data-beat="2"] .tier-list li[data-i="0"] .tier-v,
+  .tiers[data-beat="3"] .tier-list li:is([data-i="0"], [data-i="1"]) .tier-v,
+  .tiers[data-beat="4"] .tier-list li .tier-v { color: rgba(237, 237, 238, 0.86); }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .tiers.pinned { height: 380vh; }
+}
+
+/* The other windows on the ring (2026-12-04): each company has its own colour mark, and the layout varies */
+.post-logo { display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 16px; border-radius: 8px; color: #fff; font-weight: 600; font-size: 16px; }
+.app:not(.first) .apply-btn { display: none; }
+.app:not(.first) .post-co { color: var(--brand); }
+.f-caret { flex: none; width: 14px; height: 14px; margin-left: auto; transform: rotate(90deg); stroke: var(--second); }
+.apply-steps { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--second); }
+.apply-steps i { width: 36px; height: 2px; background: rgba(255, 255, 255, 0.2); }
+.apply-steps i.on { background: var(--brand, #fff); }
+.apply-steps span { margin-left: 8px; }
+.f-check { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.f-check i { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 3px; background: var(--brand, #fff); }
+.f-check .icon { width: 11px; height: 11px; stroke: #000; stroke-width: 2.6; }
+/* stacked: the job across the top, the form in two columns below */
+.look-stack .app-body { grid-template-columns: 1fr; }
+.look-stack .post { display: flex; align-items: center; gap: 18px; padding: 24px 32px; border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+.look-stack .post-logo { flex: none; width: 46px; height: 46px; margin: 0; font-size: 20px; border-radius: 10px; }
+.look-stack .post-role { margin-top: 4px; font-size: 28px; }
+.look-stack .post-meta { margin-top: 6px; }
+.look-stack .apply { grid-template-columns: 1fr 1fr; column-gap: 20px; padding: 24px 32px 28px; }
+.look-stack .apply-h, .look-stack .apply-end { grid-column: 1 / -1; }
+/* a two-step form: the job on the right, the form on the left */
+.look-steps .post { order: 2; border-right: 0; border-left: 1px solid rgba(255, 255, 255, 0.12); }
+
+/* Every model, every app holds the screen like Privacy: one screen tall, centred */
+.layers > #works { display: flex; flex-direction: column; justify-content: center; padding-block: 40px; background: #000; }
+#works .works-head .kicker { margin-bottom: 18px; }
+#works .works-head .display { font-size: clamp(36px, 4.2vw, 60px); }
+#works .works-block { margin-top: 40px; }
+#works .works-label { margin-bottom: 16px; }
+#works .works-models li { padding: 22px 10px 20px; gap: 12px; }
+#works .works-apps { gap: 14px 18px; }
+#works .works-apps img { width: 46px; height: 46px; border-radius: 11px; }
+@media (max-width: 760px) {
+  .layers > #works { display: block; padding-block: 80px; }
+}
+/* The third row: social networks and everyday websites */
+#works .works-sites { margin-top: 14px; }
+#works p.works-more { margin-top: 18px; padding: 0; font-size: 14px; }
+/* apps and sites together: an even grid, three full rows of sixteen on a wide screen */
+#works .works-apps { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 14px 0; justify-items: start; }
+@media (max-width: 1100px) { #works .works-apps { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+@media (max-width: 760px) { #works .works-apps { grid-template-columns: repeat(6, minmax(0, 1fr)); justify-items: center; } }
+
+/* "Scroll down": fixed at the bottom of the screen while the story plays, bouncing gently (components/scroll-hint.tsx) */
+.scroll-hint {
+  position: fixed;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px 0 22px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(10, 10, 15, 0.72);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), background-color 0.2s var(--ease);
+}
+.scroll-hint.on { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+.scroll-hint:hover { background: rgba(30, 30, 36, 0.85); }
+.scroll-hint .icon { width: 18px; height: 18px; stroke: #fff; transform: rotate(90deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-hint.on { animation: hint-bob 2.2s var(--ease) 1.2s infinite; }
+  .scroll-hint.on .icon { animation: hint-arrow 2.2s var(--ease) 1.2s infinite; }
+}
+@keyframes hint-bob { 0%, 60%, 100% { transform: translate(-50%, 0); } 30% { transform: translate(-50%, -6px); } }
+@keyframes hint-arrow { 0%, 60%, 100% { transform: rotate(90deg) translateX(0); } 30% { transform: rotate(90deg) translateX(4px); } }
+/* the pictures of buttons in How it works are not buttons: no hand cursor, and a press moves the page on */
+.flow .flow-stage, .flow .flow-stage * { cursor: default; }
+@media (max-width: 760px) { .scene-hero .scene-cta { margin-bottom: 56px; } }

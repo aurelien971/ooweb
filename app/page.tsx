@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Pricing } from "@/components/pricing";
+import { ScrollHint } from "@/components/scroll-hint";
 import { Scrolled, Words } from "@/components/scrolled";
 
 export const metadata: Metadata = {
@@ -44,6 +45,105 @@ const JOBS = [
   { co: "Signal Point", host: "signalpoint.io", role: "Principal product manager", meta: "London · Hybrid · £125k", copy: "Lead the platform that keeps a thousand websites online.", q: "Have you led a team before?" },
 ];
 
+// The other windows on the ring, so they are not all the same page: three layouts in turn (side by side,
+// stacked, a two-step form), each company with its own colour, and a different extra question on each.
+const COLOURS = ["#5E8BFF", "#FF7A59", "#2EC4A6", "#B583FF", "#F5B83D", "#FF5C8A", "#3DB2FF", "#8BD450"];
+const EXTRAS: [string, string, boolean?][] = [
+  ["LinkedIn profile", "linkedin.com/in/johndoe"],
+  ["Years of experience", "6–8 years", true],
+  ["Phone", "07700 900123"],
+  ["Salary expectation", "£95,000"],
+  ["Notice period", "4 weeks", true],
+  ["Portfolio", "johndoe.com"],
+];
+type Job = (typeof JOBS)[number];
+function Done() {
+  return (
+    <div className="apply-end">
+      <span className="applied"><span className="ok-dot" aria-hidden="true"><svg className="icon"><use href="#i-check"/></svg></span>Your application has been submitted</span>
+    </div>
+  );
+}
+function Field({ label, value, select }: { label: string; value: string; select?: boolean }) {
+  return (
+    <div className="f">
+      <span className="f-label">{label}</span>
+      <span className="f-box">{value}{select ? <svg className="icon f-caret" aria-hidden="true"><use href="#i-chevron-right"/></svg> : <svg className="icon f-tick" aria-hidden="true"><use href="#i-check"/></svg>}</span>
+    </div>
+  );
+}
+function OtherApp({ j, i }: { j: Job; i: number }) {
+  const look = ["split", "stack", "steps"][i % 3];
+  const colour = COLOURS[i % COLOURS.length];
+  const [l1, v1, s1] = EXTRAS[i % EXTRAS.length];
+  const [l2, v2, s2] = EXTRAS[(i + 3) % EXTRAS.length];
+  const logo = <span className="post-logo" style={{ background: colour }}>{j.co.slice(0, 1)}</span>;
+  return (
+    <div className={`app look-${look}`} data-i={i} style={{ "--brand": colour } as React.CSSProperties}>
+      <div className="app-top">
+        <span className="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span className="app-url">{look === "stack" ? `jobs.${j.host}` : `careers.${j.host}`}</span>
+      </div>
+      {look === "stack" ? (
+        <div className="app-body">
+          <div className="post">
+            {logo}
+            <div><span className="post-co">{j.co}</span><h4 className="post-role">{j.role}</h4><p className="post-meta">{j.meta}</p></div>
+          </div>
+          <div className="apply">
+            <span className="apply-h">Quick apply</span>
+            <Field label="Résumé" value="John_Doe_CV.pdf" />
+            <Field label={l1} value={v1} select={s1} />
+            <Field label="Full name" value="John Doe" />
+            <Field label="Email" value="john.doe@mail.com" />
+            <Done />
+          </div>
+        </div>
+      ) : look === "steps" ? (
+        <div className="app-body">
+          <div className="post">
+            {logo}
+            <span className="post-co">{j.co}</span>
+            <h4 className="post-role">{j.role}</h4>
+            <p className="post-meta">{j.meta}</p>
+            <p className="post-copy">{j.copy}</p>
+          </div>
+          <div className="apply">
+            <span className="apply-h">A few more questions</span>
+            <span className="apply-steps"><i className="on"></i><i className="on"></i><span>Step 2 of 2</span></span>
+            <Field label={l1} value={v1} select={s1} />
+            <Field label={l2} value={v2} select={s2} />
+            <span className="f-check"><i><svg className="icon"><use href="#i-check"/></svg></i>I agree to be contacted about this role</span>
+            <Done />
+          </div>
+        </div>
+      ) : (
+        <div className="app-body">
+          <div className="post">
+            {logo}
+            <span className="post-co">{j.co}</span>
+            <h4 className="post-role">{j.role}</h4>
+            <p className="post-meta">{j.meta}</p>
+            <p className="post-copy">{j.copy}</p>
+            <ul className="post-facts"><li>Full time</li><li>Posted {(i % 6) + 1} days ago</li></ul>
+          </div>
+          <div className="apply">
+            <span className="apply-h">Apply for this job</span>
+            <Field label="Résumé" value="John_Doe_CV.pdf" />
+            <Field label="Full name" value="John Doe" />
+            <Field label={l1} value={v1} select={s1} />
+            <div className="f">
+              <span className="f-label">{j.q}</span>
+              <span className="f-radios"><span className="r on"><i></i>Yes</span><span className="r"><i></i>No</span></span>
+            </div>
+            <Done />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 // The scene behind the hero. While HERO_VIDEO is empty the still photograph is shown; once the video is made,
 // put it in public/assets/space/ and name it here (for example "/assets/space/hero.mp4").
 const HERO_VIDEO = "/assets/space/galaxy.mp4";
@@ -53,6 +153,14 @@ const HERO_VIDEO = "/assets/space/galaxy.mp4";
 const MODELS = [
   ["openai", "OpenAI"], ["anthropic", "Claude"], ["googlegemini", "Gemini"], ["deepseek", "DeepSeek"],
   ["mistralai", "Mistral"], ["meta", "Llama"], ["xai", "Grok"], ["qwen", "Qwen"],
+];
+// Social networks and the websites people use every day. Tiles are made from Simple Icons (CC0), in each
+// brand's own colour.
+const SITES = [
+  ["facebook", "Facebook"], ["instagram", "Instagram"], ["x", "X"], ["tiktok", "TikTok"], ["youtube", "YouTube"],
+  ["reddit", "Reddit"], ["pinterest", "Pinterest"], ["snapchat", "Snapchat"], ["threads", "Threads"], ["discord", "Discord"],
+  ["telegram", "Telegram"], ["gmail", "Gmail"], ["googledrive", "Google Drive"], ["notion", "Notion"], ["etsy", "Etsy"],
+  ["ebay", "eBay"], ["shopify", "Shopify"], ["airbnb", "Airbnb"], ["upwork", "Upwork"], ["paypal", "PayPal"],
 ];
 const APPS = [
   ["mail", "Mail", "apps"], ["google-chrome", "Google Chrome", "apps"], ["safari", "Safari", "apps"], ["linkedin", "LinkedIn"],
@@ -94,7 +202,6 @@ export default function Home() {
           </h1>
           <div className="scene-cta in" style={{ "--d": "500ms" } as React.CSSProperties}>
             <a className="btn sq" href="/downloads/onlyonce.dmg" download><svg className="icon apple" aria-hidden="true"><use href="#i-apple"/></svg>Download for Mac<svg className="icon chev" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
-            <a className="btn sq ghost" href="#how">Watch it work<svg className="icon chev" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
           </div>
         </div>
       </section>
@@ -189,7 +296,7 @@ export default function Home() {
                 {/* the count sits above the window, and travels with it */}
                 <p className="run-count">Job <b className="n-done">50</b> of 50 applied</p>
                 <div className="ring">
-                  {JOBS.map((j, i) => (
+                  {JOBS.map((j, i) => i > 0 ? <OtherApp key={j.co} j={j} i={i} /> : (
                     <div className={i === 0 ? "app first" : "app"} data-i={i} key={j.co}>
                       <div className="app-top">
                         <span className="lights" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -259,8 +366,11 @@ export default function Home() {
         </div>
       </section>
 
+      {/* These three hold the screen one after another, each sliding up over the last */}
+      <div className="layers">
+
       {/* Works with everything: any AI model, any app on the Mac, any website */}
-      <section id="works" className="works" aria-labelledby="works-title">
+      <section id="works" className="works" data-hold aria-labelledby="works-title">
         <div className="wrap">
           <div className="works-head reveal">
             <span className="kicker">Works with everything</span>
@@ -275,19 +385,20 @@ export default function Home() {
             </ul>
           </div>
           <div className="works-block reveal">
-            <p className="works-label">It works in the apps you already use, and on any website</p>
+            <p className="works-label">It works in the apps and websites you already use</p>
             <ul className="works-apps">
               {APPS.map(([file, name, dir]) => (
                 <li key={file}><img src={`/assets/${dir || "brands"}/${file}.png`} width="52" height="52" alt={name} title={name} loading="lazy" /></li>
               ))}
-              <li className="works-more">And anything else on your Mac</li>
+              {SITES.map(([file, name]) => (
+                <li key={file}><img src={`/assets/sites/${file}.svg`} width="46" height="46" alt={name} title={name} loading="lazy" /></li>
+              ))}
             </ul>
+            <p className="works-more">And anything else on your Mac or the web</p>
           </div>
         </div>
       </section>
 
-      {/* These two hold the screen one after another, the second sliding up over the first */}
-      <div className="layers">
 
       {/* Private by design */}
       <section id="privacy" data-hold aria-labelledby="privacy-title">
@@ -342,6 +453,7 @@ export default function Home() {
         </div>
       </section>
       <Scrolled />
+      <ScrollHint />
     </main>
   );
 }

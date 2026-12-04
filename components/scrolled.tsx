@@ -27,7 +27,7 @@ export function Scrolled() {
       pin.querySelectorAll<HTMLElement>(".type-in").forEach((t) => (t.textContent = t.dataset.full || ""));
       pin.removeAttribute("data-active");
       pin.removeAttribute("data-q");
-      pin.removeAttribute("data-tier");
+      pin.removeAttribute("data-beat");
       pin.removeAttribute("data-step");
       pin.removeAttribute("data-line");
       pin.removeAttribute("data-pick");
@@ -118,10 +118,12 @@ export function Scrolled() {
     };
 
     // the time scale: three figures in turn, the last one holding until the section lets go
+    // the time scale, in five beats: the first line of the heading, then the second ("is time you won't get
+    // back") takes over, then the three figures light up one below the other and stay lit
+    const TIER_BEATS = 5;
     const tiers = (pin: HTMLElement, t: number) => {
-      const n = pin.querySelectorAll(".tier-list li").length || 1;
-      const tier = String(Math.min(n - 1, Math.floor(t * n * 1.05)));
-      if (pin.dataset.tier !== tier) pin.dataset.tier = tier;
+      const beat = String(Math.min(TIER_BEATS - 1, Math.floor(t * TIER_BEATS * 1.05)));
+      if (pin.dataset.beat !== beat) pin.dataset.beat = beat;
     };
 
     // How it works: one task played through as the page moves, as a list of moments, each with its share of the
@@ -280,7 +282,7 @@ export function Scrolled() {
     // Pricing, once it has covered Privacy, holds for half a second at any speed. It only catches scrolling done by
     // hand (wheel, trackpad, keys, touch), never a jump from a link, and while it holds it swallows the rest of
     // the gesture, up to a limit, so the next flick starts fresh.
-    const TIER_STOPS = [0.16, 0.48, 0.8];
+    const TIER_STOPS = [0.1, 0.29, 0.48, 0.67, 0.86]; // just into each of the five beats
     const HOLD = 250; // how long a hold lasts: enough to land on the step, short enough to power through
     const GRACE = 200; // a gesture still going this long after the hold ends is let through
     const QUIET = 140; // the gesture has finished once nothing has come in for this long
