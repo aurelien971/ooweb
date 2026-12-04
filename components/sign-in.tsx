@@ -1,0 +1,223 @@
+"use client";
+
+import {
+  type AuthProvider,
+  GoogleAuthProvider,
+  OAuthProvider,
+  isSignInWithEmailLink,
+  onAuthStateChanged,
+  sendSignInLinkToEmail,
+  signInWithEmailLink,
+  signInWithPopup,
+} from "firebase/auth";
+import { useRouter } from "next/navigation";
+import { type FormEvent, useEffect, useRef, useState } from "react";
+import { auth, remember } from "@/lib/firebase";
+
+const KEPT_EMAIL = "oo-email";
+const USUAL = "We’ll email you a link. No password.";
+const WORDS: Record<string, string> = {
+  "auth/invalid-email": "That email address does not look right.",
+  "auth/missing-email": "Type your email address first.",
+  "auth/invalid-action-code": "That link has expired or was already used. Ask for a new one.",
+  "auth/expired-action-code": "That link has expired. Ask for a new one.",
+  "auth/too-many-requests": "Too many tries. Wait a minute, then try again.",
+  "auth/quota-exceeded": "Too many emails have been sent today. Use Google, or try tomorrow.",
+  "auth/network-request-failed": "No connection. Check your internet and try again.",
+  "auth/popup-blocked": "Your browser blocked the sign-in window. Allow pop-ups for this site and try again.",
+  "auth/operation-not-allowed": "That way of signing in is not switched on yet.",
+  "auth/account-exists-with-different-credential": "You have signed in another way before. Use that way again.",
+};
+const QUIET = ["auth/popup-closed-by-user", "auth/cancelled-popup-request", "auth/user-cancelled"];
+
+// An emailed link works once, so finishing a sign-in must never be tried twice for the same address.
+let finishing = "";
+
+// The sign-in page: a link by email, or Google. No passwords.
+export function SignIn() {
+  const router = useRouter();
+  const [email, setEmail] = useState("");
+  const [sentTo, setSentTo] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+  const [note, setNote] = useState({ text: USUAL, wrong: false });
+  const input = useRef<HTMLInputElement>(null);
+
+  const fail = (error: unknown) => {
+    const code = (error as { code?: string }).code || "";
+    if (QUIET.includes(code)) return setNote({ text: USUAL, wrong: false });
+    setNote({ text: WORDS[code] || "That did not work. Try again.", wrong: true });
+  };
+
+  const finish = async (address: string) => {
+    if (finishing === location.href) return;
+    finishing = location.href;
+    setBusy(true);
+    try {
+      await signInWithEmailLink(auth(), address, location.href);
+      try {
+        localStorage.removeItem(KEPT_EMAIL);
+      } catch {
+        /* nothing was kept */
+      }
+    } catch (error) {
+      setBusy(false);
+      setConfirming(false);
+      window.history.replaceState(null, "", location.pathname);
+      fail(error);
+    }
+  };
+
+  useEffect(() => {
+    // Already signed in, or just became so: go to the account.
+    const stop = onAuthStateChanged(auth(), (user) => {
+      if (!user) return;
+      remember(true);
+      router.replace("/console");
+    });
+    // Opened from the emailed link. On the same browser we know the address; elsewhere we ask for it.
+    const arriving = window.setTimeout(() => {
+      if (!isSignInWithEmailLink(auth(), location.href)) return;
+      let kept = "";
+      try {
+        kept = localStorage.getItem(KEPT_EMAIL) || "";
+      } catch {
+        kept = "";
+      }
+      if (kept) void finish(kept);
+      else {
+        setConfirming(true);
+        setNote({ text: "Type the address the link was sent to.", wrong: false });
+      }
+    }, 0);
+    return () => {
+      window.clearTimeout(arriving);
+      stop();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const submit = async (event: FormEvent) => {
+    event.preventDefault();
+    if (busy) return;
+    const address = email.trim();
+    if (!address) return fail({ code: "auth/missing-email" });
+    if (confirming) return finish(address);
+    setBusy(true);
+    try {
+      await sendSignInLinkToEmail(auth(), address, { url: `${location.origin}/login`, handleCodeInApp: true });
+      try {
+        localStorage.setItem(KEPT_EMAIL, address);
+      } catch {
+        /* they will be asked for it again */
+      }
+      setSentTo(address);
+    } catch (error) {
+      fail(error);
+    }
+    setBusy(false);
+  };
+
+  const withWindow = async (provider: AuthProvider) => {
+    if (busy) return;
+    setBusy(true);
+    setNote({ text: USUAL, wrong: false });
+    try {
+      await signInWithPopup(auth(), provider);
+    } catch (error) {
+      fail(error);
+    }
+    setBusy(false);
+  };
+  const apple = () => {
+    const provider = new OAuthProvider("apple.com");
+    provider.addScope("email");
+    provider.addScope("name");
+    return withWindow(provider);
+  };
+  const google = () => withWindow(new GoogleAuthProvider());
+
+  const again = () => {
+    setSentTo("");
+    setNote({ text: USUAL, wrong: false });
+    window.setTimeout(() => input.current?.focus(), 0);
+  };
+
+  if (sentTo) {
+    return (
+      <div className="sign-card">
+        <span className="step-icon">
+          <svg className="icon" aria-hidden="true">
+            <use href="#i-mail" />
+          </svg>
+        </span>
+        <h1>Check your inbox</h1>
+        <p className="sub">
+          We sent a sign-in link to <strong>{sentTo}</strong>. Open it in this browser.
+        </p>
+        <button className="quiet" type="button" onClick={again}>
+          Use a different email
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="sign-card">
+      <img className="on-light" src="/assets/mark.svg" width="44" height="44" alt="" />
+      <img className="on-dark" src="/assets/mark-dark.svg" width="44" height="44" alt="" />
+      <h1>{confirming ? "Confirm your email" : "Sign in"}</h1>
+      <p className="sub">One account for this website and the app.</p>
+
+      <form className={busy ? "prompt busy" : "prompt"} onSubmit={submit} noValidate>
+        <label className="sr-only" htmlFor="email">
+          Your email
+        </label>
+        <div className="prompt-box">
+          <input
+            ref={input}
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            inputMode="email"
+            autoCapitalize="off"
+            spellCheck={false}
+            placeholder="Your email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            required
+          />
+          <button className="send" type="submit" aria-label="Email me a sign-in link">
+            <svg className="icon" aria-hidden="true">
+              <use href="#i-arrow-right" />
+            </svg>
+          </button>
+        </div>
+      </form>
+      <p className={note.wrong ? "fine wrong" : "fine"} role="status">
+        {note.text}
+      </p>
+
+      <p className="or">
+        <span>or</span>
+      </p>
+
+      <button className="btn line wide" type="button" onClick={apple} disabled={busy}>
+        <svg className="glyph apple" aria-hidden="true">
+          <use href="#i-apple" />
+        </svg>
+        Continue with Apple
+      </button>
+      <button className="btn line wide" type="button" onClick={google} disabled={busy}>
+        <svg className="glyph" viewBox="0 0 18 18" aria-hidden="true">
+          <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z" />
+          <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z" />
+          <path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" />
+          <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z" />
+        </svg>
+        Continue with Google
+      </button>
+    </div>
+  );
+}
