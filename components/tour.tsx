@@ -23,7 +23,7 @@ type Scene = { el: HTMLElement; from: number; to: number; ms: number };
 const PLAY: [string, number, number, number][] = [
   ["until", 0.05, 0.86, 2300],
   ["tiers", 0.02, 0.92, 3400],
-  ["wheel-sec", 0.03, 0.97, 5200],
+  ["wheel-sec", 0.03, 0.97, 7000],
 ];
 // how long after a section has arrived the button comes in
 const WAIT: Record<string, number> = { works: 3000, privacy: 2000 };

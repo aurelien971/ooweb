@@ -13,16 +13,13 @@ export const metadata: Metadata = {
 // The wheel: things people do again and again, each something onlyonce can take over. The first is the one the
 // rest of the page follows; the last says there is no end to the list.
 const TASKS = [
-  "Apply to 1,000 jobs", "Sort thousands of emails", "Chase unpaid invoices", "Find new leads", "File every receipt",
-  "Book meetings", "Update the CRM after calls", "Rename and file photos", "Send the weekly report", "Reconcile bank statements",
-  "Post on LinkedIn every morning", "Reply to customer emails", "Pay suppliers on time", "Fill in timesheets", "Track deliveries",
-  "Compare flight prices", "Order the weekly shop", "Clean up Downloads", "Write up meeting notes", "Onboard new clients",
-  "Send invoices on the 1st", "Chase signatures", "Update stock levels", "List products on Etsy", "Answer reviews",
-  "Schedule social posts", "Collect testimonials", "Enter expenses", "Pull the monthly numbers", "Check competitors’ prices",
-  "Watch job boards", "Send birthday messages", "Download bank statements", "Prepare the VAT return", "Fill in forms",
-  "Copy data between apps", "Update spreadsheets", "Follow up after calls", "Book the team’s travel", "Archive old projects",
-  "Reply on WhatsApp", "Unsubscribe from newsletters", "Turn files into PDFs", "Pay the bills", "Renew subscriptions",
-  "Send quotes", "Log support tickets", "Back up your files", "Research prospects", "And anything else",
+  "Apply to 1,000 jobs", "Sort 10 years of email", "Chase every unpaid invoice", "Find 500 new customers",
+  "Write to each one personally", "File a whole year of receipts", "Reply to every customer before breakfast",
+  "List your entire shop on Etsy, eBay and Amazon", "Check 200 competitors’ prices every morning",
+  "Move 5,000 contacts to a new CRM", "Read 300 CVs and shortlist 10", "Rename and file 20,000 photos",
+  "Contact every flat for rent in London", "Turn 100 contracts into one spreadsheet",
+  "Answer every review you have ever had", "Cancel every subscription you forgot", "Post every day for a year",
+  "Anything you do more than once",
 ];
 
 // The scene behind the hero. While HERO_VIDEO is empty the still photograph is shown; once the video is made,
@@ -145,7 +142,7 @@ export default function Home() {
             <div>
               <h2 id="wheel-title" className="display two"><span>A few examples</span><span>of what you can automate.</span></h2>
             </div>
-            <div className="wheel" aria-label="Fifty examples of tasks onlyonce can do">
+            <div className="wheel" aria-label="Examples of tasks onlyonce can do">
               <ul className="wheel-list">
                 {TASKS.map((t) => <li key={t}>{t}</li>)}
               </ul>
