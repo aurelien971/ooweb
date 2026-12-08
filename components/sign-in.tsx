@@ -2,8 +2,8 @@
 
 import {
   type AuthProvider,
+  type User,
   GoogleAuthProvider,
-  OAuthProvider,
   isSignInWithEmailLink,
   onAuthStateChanged,
   sendSignInLinkToEmail,
@@ -11,8 +11,9 @@ import {
   signInWithPopup,
 } from "firebase/auth";
 import { useRouter } from "next/navigation";
-import { type FormEvent, useEffect, useRef, useState } from "react";
-import { auth, remember } from "@/lib/firebase";
+import { type FormEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { ask, auth, remember } from "@/lib/firebase";
+import { carried, openApp, pickedPlan } from "@/lib/mac-app";
 
 const KEPT_EMAIL = "oo-email";
 const USUAL = "We’ll email you a link. No password.";
@@ -25,7 +26,8 @@ const WORDS: Record<string, string> = {
   "auth/quota-exceeded": "Too many emails have been sent today. Use Google, or try tomorrow.",
   "auth/network-request-failed": "No connection. Check your internet and try again.",
   "auth/popup-blocked": "Your browser blocked the sign-in window. Allow pop-ups for this site and try again.",
-  "auth/operation-not-allowed": "That way of signing in is not switched on yet.",
+  "auth/operation-not-allowed": "That is not ready yet. Use your email for now.",
+  "auth/unauthorized-domain": "Signing in is not allowed from this address yet.",
   "auth/account-exists-with-different-credential": "You have signed in another way before. Use that way again.",
 };
 const QUIET = ["auth/popup-closed-by-user", "auth/cancelled-popup-request", "auth/user-cancelled"];
@@ -42,7 +44,22 @@ export function SignIn() {
   const [confirming, setConfirming] = useState(false);
   const [note, setNote] = useState({ text: USUAL, wrong: false });
   const [app, setApp] = useState<"" | "done" | "failed">("");
+  const [who, setWho] = useState<User | null>(null);
   const input = useRef<HTMLInputElement>(null);
+  // Someone signed in who picked a plan sees one calm screen from the click to Stripe, never the form or the console.
+  const [leaving, setLeaving] = useState(false);
+  const [out, setOut] = useState(false);
+  const going = useSyncExternalStore(
+    () => () => {},
+    () => {
+      try {
+        return !!pickedPlan() && localStorage.getItem("oo-in") === "1";
+      } catch {
+        return false;
+      }
+    },
+    () => false,
+  );
 
   const fail = (error: unknown) => {
     const code = (error as { code?: string }).code || "";
@@ -64,7 +81,7 @@ export function SignIn() {
     } catch (error) {
       setBusy(false);
       setConfirming(false);
-      window.history.replaceState(null, "", location.pathname);
+      window.history.replaceState(null, "", location.pathname + carried());
       fail(error);
     }
   };
@@ -78,22 +95,42 @@ export function SignIn() {
     // The app sent the person to choose a plan but this browser was not signed in: after signing in, the
     // console, still marked as from the app, so the payment finds its way back.
     const toConsole = fromApp && search.get("next") === "console";
+    // A plan was picked on the pricing cards: the console takes it straight to Stripe.
+    const plan = pickedPlan();
     // Already signed in, or just became so: go to the account, or back to the app.
     const stop = onAuthStateChanged(auth(), (user) => {
-      if (!user) return;
+      if (!user) {
+        setOut(true);
+        return;
+      }
       remember(true);
+      if (plan) {
+        setLeaving(true);
+        // remembered across the trip to Stripe, so a payment goes back to the app
+        if (fromApp) {
+          try {
+            sessionStorage.setItem("oo-app", "1");
+          } catch {
+            /* the person finds their own way back */
+          }
+        }
+        ask("checkout", { item: plan, path: "/console" })
+          .then((result) => {
+            location.href = String(result.url);
+          })
+          // the console tries once more and says what went wrong
+          .catch(() => router.replace(`/console?plan=${plan}${fromApp ? "&app=1" : ""}#billing`));
+        return;
+      }
       if (toConsole) {
         router.replace("/console?app=1#billing");
         return;
       }
       if (fromApp) {
         setBusy(true);
-        user.getIdToken()
-          .then((idToken) => {
-            const back = new URLSearchParams({ refreshToken: user.refreshToken, idToken, uid: user.uid, email: user.email || "" });
-            setApp("done");
-            location.href = `onlyonce://signin#${back.toString()}`;
-          })
+        setWho(user);
+        openApp(user)
+          .then(() => setApp("done"))
           .catch(() => setApp("failed"))
           .finally(() => setBusy(false));
         return;
@@ -130,7 +167,7 @@ export function SignIn() {
     if (confirming) return finish(address);
     setBusy(true);
     try {
-      await sendSignInLinkToEmail(auth(), address, { url: `${location.origin}/login`, handleCodeInApp: true });
+      await sendSignInLinkToEmail(auth(), address, { url: `${location.origin}/login${carried()}`, handleCodeInApp: true });
       try {
         localStorage.setItem(KEPT_EMAIL, address);
       } catch {
@@ -154,19 +191,29 @@ export function SignIn() {
     }
     setBusy(false);
   };
-  const apple = () => {
-    const provider = new OAuthProvider("apple.com");
-    provider.addScope("email");
-    provider.addScope("name");
+  // always shows which account is being used, rather than a window that flashes past
+  const google = () => {
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
     return withWindow(provider);
   };
-  const google = () => withWindow(new GoogleAuthProvider());
 
   const again = () => {
     setSentTo("");
     setNote({ text: USUAL, wrong: false });
     window.setTimeout(() => input.current?.focus(), 0);
   };
+
+  if (leaving || (going && !out)) {
+    return (
+      <div className="sign-card">
+        <img className="on-light" src="/assets/mark.svg" width="44" height="44" alt="" />
+        <img className="on-dark" src="/assets/mark-dark.svg" width="44" height="44" alt="" />
+        <h1>Redirecting you to checkout</h1>
+        <p className="sub" role="status">One moment.</p>
+      </div>
+    );
+  }
 
   if (app === "done" || app === "failed") {
     return (
@@ -175,8 +222,13 @@ export function SignIn() {
         <img className="on-dark" src="/assets/mark-dark.svg" width="44" height="44" alt="" />
         <h1>{app === "done" ? "Back to onlyonce" : "That did not work"}</h1>
         <p className="sub">
-          {app === "done" ? "The app is signed in now. If it did not open by itself, open it from your Dock. You can close this page." : "Open onlyonce on your Mac and press Sign in again."}
+          {app === "done" ? "You are signed in. If your browser asks, let it open onlyonce." : "Open onlyonce on your Mac and press Sign in again."}
         </p>
+        {app === "done" && who && (
+          <button className="btn wide" type="button" onClick={() => void openApp(who).catch(() => setApp("failed"))}>
+            Open onlyonce
+          </button>
+        )}
       </div>
     );
   }
@@ -241,12 +293,6 @@ export function SignIn() {
         <span>or</span>
       </p>
 
-      <button className="btn line wide" type="button" onClick={apple} disabled={busy}>
-        <svg className="glyph apple" aria-hidden="true">
-          <use href="#i-apple" />
-        </svg>
-        Continue with Apple
-      </button>
       <button className="btn line wide" type="button" onClick={google} disabled={busy}>
         <svg className="glyph" viewBox="0 0 18 18" aria-hidden="true">
           <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z" />

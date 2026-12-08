@@ -4,8 +4,9 @@ import { type User, onAuthStateChanged, signOut } from "firebase/auth";
 import { type Timestamp, collection, doc, getDoc, getDocs, getFirestore, limit, orderBy, query } from "firebase/firestore/lite";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { app, ask, auth, remember } from "@/lib/firebase";
+import { carried, openApp, pickedPlan } from "@/lib/mac-app";
 
 // The console: everything about an account in one place. Overview, Usage, Plan and billing, Settings.
 // It only ever reads the account (functions/billing.js writes it); buttons ask the server to act.
@@ -149,14 +150,6 @@ const Activity = ({ rows }: { rows: Line[] }) =>
     <p className="con-empty">Nothing yet. When onlyonce uses credits on your Mac, it shows here.</p>
   );
 
-// Hands this sign-in to the Mac app through its own link, onlyonce://signin. The tokens are the ones this
-// browser holds; nothing passes through a server. Nothing happens if the app is not installed.
-async function openApp(user: User) {
-  const idToken = await user.getIdToken();
-  const back = new URLSearchParams({ refreshToken: user.refreshToken, idToken, uid: user.uid, email: user.email || "" });
-  location.href = `onlyonce://signin#${back.toString()}`;
-}
-
 const MacCard = ({ user }: { user: User | null }) => (
   <section className="con-card con-mac">
     <div>
@@ -191,6 +184,9 @@ export function Console() {
   // the time is read once the page is in the browser, never while it is built
   const [now, setNow] = useState(0);
   const greeted = useRef("");
+  // On the way to Stripe with a plan picked: one calm screen, not the console flashing by.
+  const [leaving, setLeaving] = useState(false);
+  const picked = useSyncExternalStore(() => () => {}, () => !!pickedPlan(), () => false);
 
   // the section in the address (#usage and so on), so a link or a reload lands on it
   useEffect(() => {
@@ -240,12 +236,28 @@ export function Console() {
     return onAuthStateChanged(auth(), async (who) => {
       if (!who) {
         remember(false);
-        router.replace(/[?&]app=1/.test(location.search) ? "/login?app=1&next=console" : "/login");
+        const keep = carried();
+        router.replace(keep ? `/login${keep}${keep.includes("next=") ? "" : "&next=console"}` : "/login");
         return;
       }
       remember(true);
       setUser(who);
       const paid = /[?&]paid=1/.test(location.search);
+      // A plan was picked on the pricing cards: straight on to Stripe. Taken out of the address first, so
+      // coming back from Stripe without paying does not send the person there again.
+      const plan = pickedPlan();
+      if (plan) {
+        window.history.replaceState(null, "", `${location.pathname}#billing`);
+        setTab("billing");
+        setLeaving(true);
+        try {
+          location.href = String((await ask("checkout", { item: plan, path: "/console" })).url);
+          return;
+        } catch (error) {
+          setLeaving(false);
+          setNote(WORDS[(error as Error).message] || "The payment page did not open. Try again.");
+        }
+      }
       await load(who);
       setNow(Date.now());
       setReady(true);
@@ -348,6 +360,19 @@ export function Console() {
   }
 
   const title = { overview: first ? `${hello}, ${first}` : hello, usage: "Usage", billing: "Plan and billing", settings: "Settings" }[tab];
+
+  if (leaving || picked) {
+    return (
+      <main id="main" className="sign">
+        <div className="sign-card">
+          <img className="on-light" src="/assets/mark.svg" width="44" height="44" alt="" />
+          <img className="on-dark" src="/assets/mark-dark.svg" width="44" height="44" alt="" />
+          <h1>Redirecting you to checkout</h1>
+          <p className="sub" role="status">One moment.</p>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main id="main" className="con" aria-busy={!ready}>

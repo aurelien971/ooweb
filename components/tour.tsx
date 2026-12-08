@@ -26,12 +26,14 @@ const PLAY: [string, number, number, number][] = [
   ["wheel-sec", 0.03, 0.97, 5200],
 ];
 // how long after a section has arrived the button comes in
-const WAIT: Record<string, number> = { works: 3000, privacy: 2000, pricing: 1100 };
+const WAIT: Record<string, number> = { works: 3000, privacy: 2000 };
 const APPS_AFTER = 2000; // "every app" follows "every model"
 const TRAVEL = 850;
 
 const top = (el: Element) => el.getBoundingClientRect().top + window.scrollY;
 const pageEnd = () => document.documentElement.scrollHeight - window.innerHeight;
+// pricing is the last stop; only the small print is under it
+const lastStop = () => { const all = scenes(); return all.length ? all[all.length - 1].to : pageEnd(); };
 const barHeight = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--bar")) || 0;
 
 // A layer sticks under the bar, so where it belongs is worked out from what comes before it
@@ -51,7 +53,6 @@ function scenes(): Scene[] {
     const play = PLAY.find(([name]) => el.classList.contains(name));
     const room = el.offsetHeight - vh;
     if (el.classList.contains("scene-hero")) add(el, 0);
-    else if (el.classList.contains("closing")) add(el, end);
     else if (play && room > 40) add(el, top(el) + room * play[1], top(el) + room * play[2], play[3]);
     else if (el.parentElement?.classList.contains("layers")) {
       const y = layerTop(el);
@@ -136,7 +137,7 @@ export function Tour() {
       const vh = window.innerHeight;
       const bar = barHeight();
       setArrows(y > vh * 0.5);
-      setEdge(y < 4 ? "top" : y > pageEnd() - 4 ? "bottom" : null);
+      setEdge(y < 4 ? "top" : y > lastStop() - 4 ? "bottom" : null);
 
       // the layers come in as they arrive
       layers.forEach((el) => {
@@ -155,7 +156,7 @@ export function Tour() {
       const here = [...list].reverse().find((s) => y >= s.from - 8) || list[0];
       const idle = now - lastScroll;
       let ready: boolean;
-      if (!here || here.el.classList.contains("closing")) ready = false;
+      if (!here || here === list[list.length - 1]) ready = false;
       else if (here.el.id === "how") {
         const film = here.el.querySelector<HTMLElement>(".mac-demo");
         ready = idle > 400 && (!film || film.dataset.done === "1" || film.dataset.playing !== "1");
@@ -270,7 +271,7 @@ export function Tour() {
         <button type="button" title="Next section" aria-label="Next section" tabIndex={tab} disabled={edge === "bottom"} onClick={() => move.step(1)}>
           <svg className="icon" aria-hidden="true"><use href="#i-chevron-down" /></svg>
         </button>
-        <button type="button" title="All the way down" aria-label="All the way down" tabIndex={tab} disabled={edge === "bottom"} onClick={() => void move.to(pageEnd())}>
+        <button type="button" title="All the way down" aria-label="All the way down" tabIndex={tab} disabled={edge === "bottom"} onClick={() => void move.to(lastStop())}>
           <svg className="icon" aria-hidden="true"><use href="#i-to-bottom" /></svg>
         </button>
       </nav>

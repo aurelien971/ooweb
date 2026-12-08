@@ -17,7 +17,7 @@ type Plan = {
   custom?: string;
   ticks: string[];
   covers?: string[];
-  cta: { label: string; href: string };
+  cta: { label: string; href: string; yearly?: string };
 };
 
 const PLANS: Plan[] = [
@@ -28,7 +28,7 @@ const PLANS: Plan[] = [
     yearly: "$4.99",
     yearTotal: "$59.88",
     ticks: ["Your data stays on your Mac", "Runs on your own API key", "Keys are locked in your Mac keychain"],
-    cta: { label: "Select", href: "/login?plan=own" },
+    cta: { label: "Select", href: "/login?plan=own", yearly: "/login?plan=own_yearly" },
   },
   {
     id: "plus",
@@ -103,7 +103,7 @@ export function Pricing() {
                 ))}
               </ul>
             )}
-            <Link className={plan.custom ? "btn line" : "btn"} href={plan.cta.href}>
+            <Link className={plan.custom ? "btn line" : "btn"} href={(yearly && plan.cta.yearly) || plan.cta.href}>
               {plan.cta.label}
               <svg className="icon" aria-hidden="true">
                 <use href="#i-chevron-right" />

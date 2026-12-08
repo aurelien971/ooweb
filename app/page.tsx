@@ -128,9 +128,9 @@ export default function Home() {
           <div className="sr-only">
             <h2 id="how-title">How it works</h2>
             <ol>
-              <li>You explain the task in your own words: “Apply for jobs for me.”</li>
-              <li>It asks the questions it needs: the lowest salary you would take, remote or hybrid, and which cities.</li>
-              <li>It does it once while you watch, filling in and sending the first application. Then it does the rest: fifty jobs in 36 minutes, for an estimated $1.12, saving you 7.34 hours.</li>
+              <li>It asks what you would like to automate. You answer in your own words: “Apply for jobs for me.”</li>
+              <li>It asks for three answers: the lowest salary you would take, remote or hybrid, and which cities.</li>
+              <li>It does it once while you watch, filling in and sending the first application. Then it does the rest: fifty jobs in 36 minutes, saving you 7.34 hours.</li>
             </ol>
           </div>
           <MacDemo />
@@ -226,19 +226,10 @@ export default function Home() {
           <Pricing />
         </div>
       </section>
+      {/* pricing is where the page ends: it stays put for a while before the small print below it comes up */}
+      <div className="dwell last" aria-hidden="true"></div>
       </div>
 
-      {/* Closing */}
-      <section className="closing" aria-labelledby="closing-title">
-        <div className="closing-media" aria-hidden="true"><img src="/assets/space/earthrise.jpg" alt="" /><div className="dots"></div></div>
-        <div className="wrap reveal">
-          <h2 id="closing-title" className="display two"><span>Stop repeating yourself.</span><span>Buy back your time.</span></h2>
-          <div className="scene-cta">
-            <a className="btn sq" href="/downloads/onlyonce.dmg" download><svg className="icon apple" aria-hidden="true"><use href="#i-apple"/></svg>Download for Mac<svg className="icon chev" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
-          </div>
-          <p className="fine">Apple silicon · macOS 13 or later</p>
-        </div>
-      </section>
       <Scrolled />
       <Tour />
     </main>

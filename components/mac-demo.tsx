@@ -3,30 +3,32 @@
 import { memo, useEffect, useRef, useState } from "react";
 import { EXTRAS, JOBS, type Job } from "./mac-jobs";
 
-// How it works, as a short film on a Mac. One task is played through from start to finish: the sentence is
-// typed, the three questions are answered, the first application is filled in, the other forty-nine go by,
-// all fifty are shown done, and a curve says how much time that saved. The island at the top of the screen says
-// which step it is. It starts by itself when it comes on screen, pauses when it leaves, and can be
-// paused, replayed, or moved to any of the three steps from the bar underneath.
+// How it works, as a short film on a Mac. One task is played through from start to finish: it asks what to
+// automate, the sentence is typed, three questions are answered, the first application is filled in, others go
+// by, and a curve says how much time that saved. The island at the top of the screen is a plain black notch until
+// there is something to show: the count to fifty while the pages go by, then the time saved. It starts by itself
+// when it comes on screen, pauses when it leaves, and can be paused, replayed, or moved to any of the three parts
+// from the bar underneath.
 //
 // Everything shown is worked out from one number, `t` (milliseconds into the film), so any moment can be
 // jumped to. The root carries data-done / data-playing, which components/tour.tsx reads to know when to offer
 // the Next button.
 
 const CUTS: [name: string, ms: number, step: 0 | 1 | 2][] = [
-  ["type", 2100, 0],
+  ["type", 3000, 0],
+  ["ask", 2000, 1],
   ["q1", 2300, 1],
   ["q2", 2000, 1],
   ["q3", 2000, 1],
   ["done", 1300, 1],
   ["watch", 1800, 2],
   ["fill", 5600, 2],
-  ["rest", 6300, 2],
-  ["all", 2500, 2],
-  ["saved", 2300, 2],
+  ["rest", 5200, 2],
+  ["saved", 2600, 2],
 ];
 const TOTAL = CUTS.reduce((a, c) => a + c[1], 0);
-const STEPS = ["You explain the task", "It asks the questions it needs", "It does it once, while you watch"];
+const PARTS = ["The task", "The questions", "The work"];
+const FIFTY = 50; // how many it applies to; only the pages in mac-jobs.ts are shown going by
 const STEP_MS = [0, 1, 2].map((s) => CUTS.filter((c) => c[2] === s).reduce((a, c) => a + c[1], 0));
 const STEP_AT = [0, STEP_MS[0], STEP_MS[0] + STEP_MS[1]];
 // By hand an application takes about nine and a half minutes, so fifty take 7.94 hours. Done in 36 minutes
@@ -98,7 +100,7 @@ function Field({ label, value, select }: { label: string; value: string; select?
 }
 const Sent = () => <span className="applied"><span className="ok-dot"><Icon id="i-check" /></span>Your application has been submitted</span>;
 
-// The other forty-nine pages: three layouts in turn, each company with its own colour and its own questions
+// The pages after the first: three layouts in turn, each company with its own colour and its own questions
 const OtherPage = memo(function OtherPage({ j, i }: { j: Job; i: number }) {
   const look = ["split", "stack", "steps"][i % 3];
   const [l1, v1, s1] = EXTRAS[i % EXTRAS.length];
@@ -201,23 +203,27 @@ function Browser({ j, d, open, near, children }: { j: Job; d: number; open: numb
   );
 }
 
-// What to say in the island: which step, and what is happening in it
-function Island({ label, text, done, fresh }: { label: string; text: React.ReactNode; done: boolean; fresh: boolean }) {
-  const inner = useRef<HTMLParagraphElement>(null);
-  const [wide, setWide] = useState(0);
-  useEffect(() => {
-    const el = inner.current;
-    if (!el) return;
-    const watch = new ResizeObserver(() => setWide(el.offsetWidth));
-    watch.observe(el);
-    return () => watch.disconnect();
-  }, []);
+// The island. `sent` of FIFTY while it works; a ring that closes, and the hours gained, once it is done.
+function Island({ mode, sent, gained }: { mode: "idle" | "work" | "gain"; sent: number; gained: number }) {
   return (
-    <div className={fresh ? "m-island fresh" : "m-island"} style={wide ? { width: wide } : undefined}>
-      <p ref={inner}>
-        {done ? <span key="tick" className="ok-dot"><Icon id="i-check" /></span> : <b key={`${label} name`}>{label}</b>}
-        <span key={done ? "done" : `${label} text`}>{text}</span>
-      </p>
+    <div className="m-island" data-mode={mode}>
+      {mode === "work" && (
+        <p key="work">
+          <img src="/assets/mark-dark.svg" alt="" />
+          <span className="m-prog"><i style={{ transform: `scaleX(${(sent / FIFTY).toFixed(4)})` }}></i></span>
+          <b>{Math.round(sent)}<small>/{FIFTY}</small></b>
+        </p>
+      )}
+      {mode === "gain" && (
+        <p key="gain">
+          <svg className={gained >= 1 ? "m-ring full" : "m-ring"} viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.500" />
+            <circle cx="12" cy="12" r="9.500" pathLength={1} strokeDasharray={`${gained.toFixed(4)} 2`} opacity={gained > 0 ? 1 : 0} />
+            <path d="m8 12.300 2.800 2.800L16 9.600" />
+          </svg>
+          <b>+{Math.floor(SAVED * gained)}<small>hours</small></b>
+        </p>
+      )}
     </div>
   );
 }
@@ -235,7 +241,7 @@ function Saved({ p, after, replay }: { p: number; after: number; replay: () => v
   });
   return (
     <div className="m-win m-saved">
-      <p className="m-saved-a">You saved</p>
+      <p className="m-saved-a">You just saved</p>
       <p className="m-saved-b">{(SAVED * p).toFixed(2)} hours</p>
       <p className="m-saved-a">in {MINUTES} minutes</p>
       <svg className="m-curve" viewBox="0 0 640 214" aria-hidden="true">
@@ -255,29 +261,6 @@ function Saved({ p, after, replay }: { p: number; after: number; replay: () => v
     </div>
   );
 }
-
-const All = memo(function All() {
-  return (
-    <div className="m-win m-all">
-      <div className="m-all-head">
-        <span className="ok-dot"><Icon id="i-check" /></span>
-        <div>
-          <p>50 of 50 applied</p>
-          <span>{MINUTES} minutes · Estimated cost $1.12</span>
-        </div>
-      </div>
-      <ul>
-        {JOBS.map((j, i) => (
-          <li key={j.co} style={{ "--n": i } as React.CSSProperties}>
-            <b style={{ background: j.colour }}>{j.co.slice(0, 1)}</b>
-            <span>{j.co}</span>
-            <Icon id="i-check" />
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-});
 
 export function MacDemo() {
   const [t, setT] = useState(0);
@@ -342,10 +325,9 @@ export function MacDemo() {
   let k = 0;
   let ms = t;
   while (k < CUTS.length - 1 && ms >= CUTS[k][1]) { ms -= CUTS[k][1]; k++; }
-  const [cut, length, step] = CUTS[k];
+  const [cut, length] = CUTS[k];
   const p = clamp(ms / length);
   const q = cut === "q1" ? 0 : cut === "q2" ? 1 : cut === "q3" ? 2 : -1;
-  const ended = cut === "all" || cut === "saved";
   const web = cut === "fill" || cut === "rest";
   const open = cut === "fill" ? ease(part(ms, 0, 450)) : 1;
   const near = cut === "rest" ? ease(part(ms, 0, 500)) : 0;
@@ -353,14 +335,18 @@ export function MacDemo() {
   const raw = cut === "rest" ? ease(part(p, 0.04, 0.97)) * (JOBS.length - 1) : 0;
   const base = Math.floor(raw);
   const pos = Math.min(JOBS.length - 1, base + ease(part(raw - base, 0.2, 1)));
-  const middle = Math.round(pos);
+
+  // the curve and the ring in the island move together
+  const fly = cut === "saved" ? ease(part(ms, 350, 1300)) : 0;
 
   // how far through the first application is
   const f = cut === "fill" ? part(ms, 350, length - 250) : 1;
+  // how many are done: one once the first is sent, all fifty by the last page that goes by
+  const sent = cut === "fill" ? part(f, 0.86, 0.92) : 1 + (raw / (JOBS.length - 1)) * (FIFTY - 1);
 
   // the pointer goes to whatever is marked data-cur, a little after it is marked
-  const press = (cut === "type" && ms > 1800) || (q >= 0 && ms > 1000 && ms < 1180) || (cut === "watch" && ms > 1400) || (cut === "fill" && f > 0.82 && f < 0.86);
-  const aim = cut === "fill" ? (ms < 470 ? "" : f < 0.24 ? "file" : f < 0.43 ? "name" : f < 0.64 ? "mail" : f < 0.75 ? "yes" : "submit") : cut === "type" && ms < 1150 ? "line" : cut;
+  const press = (cut === "type" && ms > 2650) || (cut === "ask" && ms > 1600) || (q >= 0 && ms > 1000 && ms < 1180) || (cut === "watch" && ms > 1400) || (cut === "fill" && f > 0.82 && f < 0.86);
+  const aim = cut === "fill" ? (ms < 470 ? "" : f < 0.24 ? "file" : f < 0.43 ? "name" : f < 0.64 ? "mail" : f < 0.75 ? "yes" : "submit") : cut === "type" && ms < 2000 ? "line" : cut;
   useEffect(() => {
     const scr = screen.current;
     const cur = cursor.current;
@@ -387,18 +373,23 @@ export function MacDemo() {
                 <img className="m-wall" src="/assets/space/galaxy.jpg" alt="" />
                 <MenuBar app={web ? "Safari" : "onlyonce"} />
 
-                {!web && !ended && (
+                {!web && cut !== "saved" && (
                   <div className="m-win m-app">
                     <div className="m-top"><Lights /><span className="m-name">onlyonce</span></div>
                     <div className="m-in" key={cut}>
                       {cut === "type" && (
                         <>
-                          <p className="m-say">What would you like done?</p>
+                          <p className="m-say">What would you like to automate?</p>
                           <p className="m-line">
-                            <span data-cur={ms < 1150 ? "line" : undefined}>{TASK.slice(0, Math.round(part(ms, 250, 1250) * TASK.length))}<i className="f-ins"></i></span>
-                            <b className={press ? "press" : undefined} data-cur={ms >= 1150 ? "send" : undefined}><Icon id="i-arrow-up" /></b>
+                            <span data-cur={ms < 2000 ? "line" : undefined}>{TASK.slice(0, Math.round(part(ms, 900, 1950) * TASK.length))}<i className="f-ins"></i></span>
+                            <b className={press ? "press" : undefined} data-cur={ms >= 2000 ? "send" : undefined}><Icon id="i-arrow-up" /></b>
                           </p>
-                          <p className="m-small">In your own words. No settings, no setup.</p>
+                        </>
+                      )}
+                      {cut === "ask" && (
+                        <>
+                          <p className="m-say">I need 3 answers from you.</p>
+                          <span className={press ? "m-start press" : "m-start"} data-cur="start">Start</span>
                         </>
                       )}
                       {q >= 0 && (
@@ -442,19 +433,15 @@ export function MacDemo() {
                   </>
                 )}
 
-                {cut === "all" && <All />}
-                {cut === "saved" && <Saved p={ease(part(ms, 350, 1200))} after={part(ms, 1200, 1700)} replay={replay} />}
+                {cut === "saved" && <Saved p={fly} after={part(ms, 1300, 1800)} replay={replay} />}
 
-                <Island
-                  label={cut === "rest" ? "Then" : `Step ${step + 1}`}
-                  text={ended ? "All 50 applied" : cut === "rest" ? <>It does the rest. Job <i>{middle + 1}</i> of 50</> : STEPS[step]}
-                  done={ended}
-                  fresh={(cut === "type" || cut === "q1" || cut === "watch") && ms < 1500}
-                />
+                <Island mode={web ? "work" : cut === "saved" ? "gain" : "idle"} sent={sent} gained={fly} />
 
-                <Dock browser={web || ended} tall={fit.tall} />
-                <div className={["m-cursor", press && "press", (cut === "rest" || ended || cut === "done") && "off"].filter(Boolean).join(" ")} ref={cursor} aria-hidden="true">
+                <Dock browser={web || cut === "saved"} tall={fit.tall} />
+                <div className={["m-cursor", press && "press", cut === "fill" && "auto", (cut === "rest" || cut === "saved" || cut === "done") && "off"].filter(Boolean).join(" ")} ref={cursor} aria-hidden="true">
                   <svg viewBox="0 0 20 26"><path d="M2 1.500v18.200l4.400-4.200 2.900 6.900 3.300-1.400-2.900-6.700h6.100z" fill="#000" stroke="#fff" strokeWidth="1.500" strokeLinejoin="round" /></svg>
+                  {/* the logo rides with the pointer when onlyonce is the one moving it */}
+                  <span><img src="/assets/mark-dark.svg" alt="" /></span>
                 </div>
               </div>
             </div>
@@ -467,8 +454,8 @@ export function MacDemo() {
           <Icon id={over ? "i-replay" : held ? "i-play" : "i-pause"} />
         </button>
         <div className="mac-track">
-          {STEPS.map((s, i) => (
-            <button key={s} type="button" style={{ flexGrow: STEP_MS[i] }} onClick={() => goTo(i)} aria-label={`Go to step ${i + 1}: ${s}`} title={`Step ${i + 1}`}>
+          {PARTS.map((s, i) => (
+            <button key={s} type="button" style={{ flexGrow: STEP_MS[i] }} onClick={() => goTo(i)} aria-label={`Go to: ${s}`} title={s}>
               <i><b style={{ transform: `scaleX(${clamp((t - STEP_AT[i]) / STEP_MS[i])})` }}></b></i>
             </button>
           ))}
