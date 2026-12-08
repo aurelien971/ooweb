@@ -2270,3 +2270,23 @@ fieldset.ent-f > legend { margin-bottom: 10px; }
 }
 @media (max-width: 760px) { .wheel-list li { font-size: clamp(19px, 5.4vw, 23px); } }
 @media (min-width: 961px) { .wheel-sec .display { font-size: clamp(30px, 3vw, 44px); } }
+
+/* Next: square and solid black, a thin white edge, and a breath of the galaxy's deep purple */
+.next-pill {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 3px;
+  background:
+    radial-gradient(120% 160% at 50% 135%, rgba(112, 72, 190, 0.34), transparent 62%),
+    linear-gradient(180deg, #08060e, #05040a);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 10px 34px rgba(46, 22, 96, 0.35);
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.next-pill:hover {
+  border-color: rgba(255, 255, 255, 0.42);
+  background:
+    radial-gradient(120% 160% at 50% 135%, rgba(112, 72, 190, 0.34), transparent 62%),
+    linear-gradient(180deg, #08060e, #05040a);
+  box-shadow: 0 10px 40px rgba(72, 40, 150, 0.5);
+}
