@@ -13,7 +13,8 @@ export const metadata: Metadata = {
 // The wheel: things people do again and again, each something onlyonce can take over. The first is the one the
 // rest of the page follows; the last says there is no end to the list.
 const TASKS = [
-  "Apply to 1,000 jobs", "Sort 10 years of email", "Chase every unpaid invoice", "Find 500 new customers",
+  "Apply to 1,000 jobs", "Order each week’s groceries from saved TikToks",
+  "Sort 10 years of email", "Chase every unpaid invoice", "Find 500 new customers",
   "Write to each one personally", "File a whole year of receipts", "Reply to every customer before breakfast",
   "List your entire shop on Etsy, eBay and Amazon", "Check 200 competitors’ prices every morning",
   "Move 5,000 contacts to a new CRM", "Read 300 CVs and shortlist 10", "Rename and file 20,000 photos",
