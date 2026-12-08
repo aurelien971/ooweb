@@ -149,15 +149,30 @@ const Activity = ({ rows }: { rows: Line[] }) =>
     <p className="con-empty">Nothing yet. When onlyonce uses credits on your Mac, it shows here.</p>
   );
 
-const MacCard = () => (
+// Hands this sign-in to the Mac app through its own link, onlyonce://signin. The tokens are the ones this
+// browser holds; nothing passes through a server. Nothing happens if the app is not installed.
+async function openApp(user: User) {
+  const idToken = await user.getIdToken();
+  const back = new URLSearchParams({ refreshToken: user.refreshToken, idToken, uid: user.uid, email: user.email || "" });
+  location.href = `onlyonce://signin#${back.toString()}`;
+}
+
+const MacCard = ({ user }: { user: User | null }) => (
   <section className="con-card con-mac">
     <div>
       <h2 className="con-label">onlyonce for Mac</h2>
       <p className="con-sub">Apple silicon · macOS 13 or later</p>
     </div>
-    <a className="btn small" href="/downloads/onlyonce.dmg" download>
-      <svg className="icon apple" aria-hidden="true"><use href="#i-apple" /></svg>Download
-    </a>
+    <div className="con-acts">
+      {user && (
+        <button className="btn line small" type="button" onClick={() => void openApp(user)}>
+          Open the app
+        </button>
+      )}
+      <a className="btn small" href="/downloads/onlyonce.dmg" download>
+        <svg className="icon apple" aria-hidden="true"><use href="#i-apple" /></svg>Download
+      </a>
+    </div>
   </section>
 );
 
@@ -172,7 +187,6 @@ export function Console() {
   const [tab, setTab] = useState<Tab>("overview");
   const [note, setNote] = useState("");
   const [doing, setDoing] = useState("");
-  const [yearly, setYearly] = useState(true);
   const [sure, setSure] = useState(false);
   // the time is read once the page is in the browser, never while it is built
   const [now, setNow] = useState(0);
@@ -196,7 +210,7 @@ export function Console() {
 
   const load = useCallback(async (who: User) => {
     const [mine, forSale, history] = await Promise.all([read<Mine>(`users/${who.uid}`), read<Offers>("public/offers"), recent(who.uid)]);
-    setMe({ email: who.email || undefined, name: who.displayName, photo: who.photoURL, ...(mine || {}) });
+    setMe({ email: who.email || undefined, name: who.displayName, ...(mine || {}), photo: who.photoURL || mine?.photo || null });
     setOffers(forSale);
     setLines(history);
     return mine;
@@ -215,10 +229,18 @@ export function Console() {
       });
       return;
     }
+    // Opened from the Mac app ("Choose a plan"): remembered across the trip to Stripe, so a payment goes back to the app.
+    if (/[?&]app=1/.test(location.search)) {
+      try {
+        sessionStorage.setItem("oo-app", "1");
+      } catch {
+        /* the person finds their own way back */
+      }
+    }
     return onAuthStateChanged(auth(), async (who) => {
       if (!who) {
         remember(false);
-        router.replace("/login");
+        router.replace(/[?&]app=1/.test(location.search) ? "/login?app=1&next=console" : "/login");
         return;
       }
       remember(true);
@@ -239,13 +261,22 @@ export function Console() {
       // Back from Stripe: the payment is confirmed to us a moment later, so look a few times.
       if (paid) {
         window.history.replaceState(null, "", location.pathname + location.hash);
-        setNote("Payment received. Thank you.");
+        let fromApp = false;
+        try {
+          fromApp = sessionStorage.getItem("oo-app") === "1";
+          sessionStorage.removeItem("oo-app");
+        } catch {
+          fromApp = false;
+        }
+        setNote(fromApp ? "Payment received. Taking you back to the app." : "Payment received. Thank you.");
         for (let i = 0; i < 8; i += 1) {
           await new Promise((done) => setTimeout(done, 1500));
           const mine = await load(who);
           const at = mine?.updatedAt?.toMillis ? mine.updatedAt.toMillis() : 0;
           if (Date.now() - at < 120000) break;
         }
+        // Back to the Mac app, which reads the account again and says welcome.
+        if (fromApp) location.href = "onlyonce://paid";
       }
     });
   }, [load, router]);
@@ -295,7 +326,6 @@ export function Console() {
   const open = !!(offers && offers.open);
   const plan = me.plan && PLAN_NAMES[me.plan] ? me.plan : null;
   const offer = plan && offers?.plans ? offers.plans.find((p) => p.item === plan) : null;
-  const forSale = open && offers?.plans ? offers.plans : [];
   const topup = open && offers?.topup ? offers.topup : null;
   const credits = (me.planCredits || 0) + (me.extraCredits || 0);
   const allowance = offer?.credits || 0;
@@ -307,8 +337,6 @@ export function Console() {
   const hour = now ? new Date(now).getHours() : 12;
   const hello = !now ? "Hello" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
   const email = me.email || user?.email || "";
-  const anyYearly = forSale.some((p) => p.yearly);
-  const bestSave = Math.max(0, ...forSale.map((p) => p.save || 0));
 
   let planNote = "No plan yet";
   if (plan && me.status === "past_due") planNote = "Payment failed. Update your card.";
@@ -326,7 +354,7 @@ export function Console() {
       <aside className="con-side" aria-label="Console">
         <p className="con-who">
           <span className="con-avatar" aria-hidden="true">
-            {me.photo ? <img src={me.photo} alt="" width="32" height="32" /> : (first || "?").slice(0, 1).toUpperCase()}
+            {me.photo ? <img src={me.photo} alt="" width="32" height="32" referrerPolicy="no-referrer" /> : (first || "?").slice(0, 1).toUpperCase()}
           </span>
           <span className="con-who-text">
             <b>{me.name || first || "Your account"}</b>
@@ -342,6 +370,7 @@ export function Console() {
           ))}
         </nav>
         <button className="con-out" type="button" onClick={leave} disabled={doing === "signout"}>
+          <svg className="icon" aria-hidden="true"><use href="#i-sign-out" /></svg>
           Sign out
         </button>
       </aside>
@@ -401,7 +430,7 @@ export function Console() {
               <Activity rows={lines.slice(0, 5)} />
             </section>
 
-            <MacCard />
+            <MacCard user={user} />
           </>
         )}
 
@@ -438,8 +467,13 @@ export function Console() {
                 <div>
                   <h2 className="con-label">Plan</h2>
                   <p className="con-big small">{plan ? PLAN_NAMES[plan] : "None yet"}</p>
-                  <p className="con-sub">{plan ? planNote : open ? "Choose a plan below." : "Plans open soon."}</p>
+                  {plan && <p className="con-sub">{planNote}</p>}
                 </div>
+                {!plan && (
+                  <Link className="btn small" href="/#pricing">
+                    Pick a plan
+                  </Link>
+                )}
                 {plan && me.stripeCustomerId && (
                   <button className="btn line small" type="button" onClick={manage} disabled={doing === "manage"}>
                     Change or cancel
@@ -447,35 +481,6 @@ export function Console() {
                 )}
               </div>
             </section>
-
-            {!plan && forSale.length > 0 && (
-              <section className="con-card">
-                <div className="con-card-head">
-                  <h2 className="con-label">Choose a plan</h2>
-                  {anyYearly && (
-                    <div className="period small" role="group" aria-label="How often to pay">
-                      <button type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}>Monthly</button>
-                      <button type="button" aria-pressed={yearly} onClick={() => setYearly(true)}>
-                        Yearly {bestSave > 0 && <span className="save">Save {bestSave}%</span>}
-                      </button>
-                    </div>
-                  )}
-                </div>
-                <ul className="con-offers">
-                  {forSale.map((p) => {
-                    const pick = yearly && p.yearly ? p.yearly : p.monthly;
-                    return (
-                      <li key={p.item}>
-                        <p className="con-offer-name">{p.name}</p>
-                        <p className="con-offer-price"><b>{pick.price}</b> a month</p>
-                        <p className="con-sub">{number(p.credits)} credits a month · {yearly && p.yearly ? `${p.yearly.total} a year` : "billed monthly"}</p>
-                        <button className="btn small" type="button" onClick={() => buy(pick.item)} disabled={doing === `buy-${pick.item}`}>Select</button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </section>
-            )}
 
             {(credits > 0 || topup) && (
               <section className="con-card">
@@ -558,7 +563,7 @@ export function Console() {
               <p className="con-more"><Link className="textlink" href="/privacy"><span>Read the privacy policy</span><svg className="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></Link></p>
             </section>
 
-            <MacCard />
+            <MacCard user={user} />
 
             <section className="con-card con-danger">
               {sure ? (

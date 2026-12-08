@@ -4,6 +4,11 @@ export function Sprite() {
     <svg className="sprite" aria-hidden="true" focusable="false">
       <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5.5M5.75 11.5 12 5.25l6.25 6.25"/></symbol>
       <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="M5.75 15 12 8.75 18.25 15"/></symbol>
+      <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M5.75 9 12 15.25 18.25 9"/></symbol>
+      <symbol id="i-to-top" viewBox="0 0 24 24"><path d="M6 5.25h12M6.25 16.5 12 10.75l5.75 5.75"/></symbol>
+      <symbol id="i-to-bottom" viewBox="0 0 24 24"><path d="M6 18.75h12M6.25 7.5 12 13.25l5.75-5.75"/></symbol>
+      <symbol id="i-sign-out" viewBox="0 0 24 24"><path d="M13.5 4.75H7a2.25 2.25 0 0 0-2.25 2.25v10A2.25 2.25 0 0 0 7 19.25h6.5M10 12h10.25M16.75 8.25 20.5 12l-3.75 3.75"/></symbol>
       <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9.5 5.5l6.5 6.5-6.5 6.5"/></symbol>
       <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11.5M7 10.75l5 5 5-5M5 20h14"/></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
@@ -30,6 +35,8 @@ export function Sprite() {
       <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5.5" y="5" width="13" height="15.5" rx="2.5"/><path d="M9 5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v1.5H9zM9 11.5h6M9 15h4"/></symbol>
       <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.25 2"/></symbol>
       {/* Filled shapes, unlike the line icons: play, and the Apple logo */}
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13"/></symbol>
+      <symbol id="i-replay" viewBox="0 0 24 24"><path d="M5.2 13.200a7 7 0 1 0 1.900-6.100L4.750 9.400M4.750 4.750V9.400H9.400"/></symbol>
       <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.6v12.8a.9.9 0 0 0 1.37.77l10.2-6.4a.9.9 0 0 0 0-1.54L9.37 4.83A.9.9 0 0 0 8 5.6z"/></symbol>
       <symbol id="i-apple" viewBox="0 0 24 24"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" /></symbol>
     </svg>

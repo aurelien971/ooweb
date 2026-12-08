@@ -24,11 +24,10 @@ const PLANS: Plan[] = [
   {
     id: "own",
     name: "Your own key",
-    badge: { text: "Beta", beta: true },
     monthly: "$8.99",
     yearly: "$4.99",
     yearTotal: "$59.88",
-    ticks: ["Bring your own AI key", "Works with every model", "Everything stays on your Mac"],
+    ticks: ["Your data stays on your Mac", "Runs on your own API key", "Keys are locked in your Mac keychain"],
     cta: { label: "Select", href: "/login?plan=own" },
   },
   {
@@ -56,7 +55,7 @@ export function Pricing() {
 
   return (
     <>
-      <div className="period reveal" role="group" aria-label="How often to pay">
+      <div className="period sc" role="group" aria-label="How often to pay">
         <button type="button" aria-pressed={!yearly} onClick={() => setYearly(false)}>
           Monthly
         </button>
@@ -66,7 +65,7 @@ export function Pricing() {
       </div>
       <ul className="plans three">
         {PLANS.map((plan, i) => (
-          <li key={plan.id} className="plan reveal" style={{ "--d": `${i * 100}ms` } as React.CSSProperties}>
+          <li key={plan.id} className="plan sc" style={{ "--d": `${160 + i * 110}ms` } as React.CSSProperties}>
             <div className="plan-top">
               <h3>{plan.name}</h3>
               {plan.badge && <span className={plan.badge.beta ? "soon beta" : "soon"}>{plan.badge.text}</span>}

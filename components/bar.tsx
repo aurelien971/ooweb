@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 //
 // On the homepage it floats over the hero with no background of its own, the way Terafab's does: a frost that
 // fades out downwards appears behind it once the page moves, the "onlyonce" wordmark slides away into the
-// logo in a small white chip, and the links and Download button only arrive once the hero is behind you
+// logo, and the links and Download button only arrive once the hero is behind you
 // (the hero has its own Download button). On every other page it is the plain bar.
 export function Bar() {
   const pathname = usePathname();
@@ -42,7 +42,6 @@ export function Bar() {
         <Link className="brand" href="/" aria-label="onlyonce, home">
           <span className="brand-mark">
             <img className="mark-on-dark" src="/assets/mark-dark.svg" width="26" height="26" alt="" />
-            <img className="mark-on-chip" src="/assets/mark.svg" width="26" height="26" alt="" />
           </span>
           <span className="brand-word">onlyonce</span>
         </Link>

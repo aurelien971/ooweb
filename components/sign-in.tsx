@@ -41,6 +41,7 @@ export function SignIn() {
   const [busy, setBusy] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [note, setNote] = useState({ text: USUAL, wrong: false });
+  const [app, setApp] = useState<"" | "done" | "failed">("");
   const input = useRef<HTMLInputElement>(null);
 
   const fail = (error: unknown) => {
@@ -69,10 +70,34 @@ export function SignIn() {
   };
 
   useEffect(() => {
-    // Already signed in, or just became so: go to the account.
+    // Opened from the Mac app: once signed in, the account's tokens go back to the app through its
+    // own link, and the app is signed in. The tokens are the same ones this browser holds; nothing
+    // passes through a server.
+    const search = new URLSearchParams(location.search);
+    const fromApp = search.get("app") === "1";
+    // The app sent the person to choose a plan but this browser was not signed in: after signing in, the
+    // console, still marked as from the app, so the payment finds its way back.
+    const toConsole = fromApp && search.get("next") === "console";
+    // Already signed in, or just became so: go to the account, or back to the app.
     const stop = onAuthStateChanged(auth(), (user) => {
       if (!user) return;
       remember(true);
+      if (toConsole) {
+        router.replace("/console?app=1#billing");
+        return;
+      }
+      if (fromApp) {
+        setBusy(true);
+        user.getIdToken()
+          .then((idToken) => {
+            const back = new URLSearchParams({ refreshToken: user.refreshToken, idToken, uid: user.uid, email: user.email || "" });
+            setApp("done");
+            location.href = `onlyonce://signin#${back.toString()}`;
+          })
+          .catch(() => setApp("failed"))
+          .finally(() => setBusy(false));
+        return;
+      }
       router.replace("/console");
     });
     // Opened from the emailed link. On the same browser we know the address; elsewhere we ask for it.
@@ -142,6 +167,19 @@ export function SignIn() {
     setNote({ text: USUAL, wrong: false });
     window.setTimeout(() => input.current?.focus(), 0);
   };
+
+  if (app === "done" || app === "failed") {
+    return (
+      <div className="sign-card">
+        <img className="on-light" src="/assets/mark.svg" width="44" height="44" alt="" />
+        <img className="on-dark" src="/assets/mark-dark.svg" width="44" height="44" alt="" />
+        <h1>{app === "done" ? "Back to onlyonce" : "That did not work"}</h1>
+        <p className="sub">
+          {app === "done" ? "The app is signed in now. If it did not open by itself, open it from your Dock. You can close this page." : "Open onlyonce on your Mac and press Sign in again."}
+        </p>
+      </div>
+    );
+  }
 
   if (sentTo) {
     return (
