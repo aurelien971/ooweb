@@ -209,7 +209,7 @@ a { color: inherit; text-decoration: none; }
   font-weight: 600;
   letter-spacing: -0.02em;
 }
-.brand img { width: 26px; height: 26px; }
+.brand img { width: 34px; height: 21px; }
 .links { display: flex; gap: 6px; }
 .links a {
   display: inline-flex;
@@ -1971,7 +1971,7 @@ fieldset.ent-f > legend { margin-bottom: 10px; }
 .m-dock > i { width: 1px; height: 38px; margin-inline: 3px; background: rgba(255, 255, 255, 0.25); }
 .m-dock .open::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 4px; height: 4px; border-radius: 50%; background: rgba(255, 255, 255, 0.85); transform: translateX(-50%); }
 .m-dock .own::before { content: ""; position: absolute; inset: 4px; border-radius: 10px; background: #0A0A0F; box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.25); }
-.m-dock .own img { position: relative; width: 28px; height: 28px; margin: 9px; }
+.m-dock .own img { position: relative; width: 30px; height: 19px; margin: 13.5px 8px; }
 
 /* windows */
 .m-win { position: absolute; left: 50%; overflow: hidden; border-radius: 14px; }
@@ -1990,7 +1990,7 @@ fieldset.ent-f > legend { margin-bottom: 10px; }
 .mac.tall .m-say { font-size: 27px; }
 .m-small { font-size: 15px; color: rgba(255, 255, 255, 0.72); }
 .m-small + .m-say { margin-top: 12px; }
-.m-line { display: flex; align-items: center; width: 100%; max-width: 480px; height: 54px; margin: 28px 0 20px; padding: 0 7px 0 22px; border-radius: 27px; background: rgba(0, 0, 0, 0.26); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2); font-size: 18px; text-align: left; }
+.m-line { display: flex; align-items: center; width: 100%; max-width: 480px; height: 54px; margin: 28px 0 20px; padding: 0 7px 0 22px; border-radius: 27px; background: rgba(0, 0, 0, 0.26); box-shadow: inset 0 0 0 1px rgba(143, 174, 255, 0.75), 0 0 0 3px rgba(143, 174, 255, 0.1), 0 10px 30px rgba(70, 110, 255, 0.16); font-size: 18px; text-align: left; }
 .m-line span { flex: 1; white-space: nowrap; }
 .m-line b { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; transition: transform 0.15s var(--ease); }
 .m-line .icon { width: 19px; height: 19px; stroke: #000; stroke-width: 2; }
@@ -2072,7 +2072,7 @@ fieldset.ent-f > legend { margin-bottom: 10px; }
 .mac .m-cursor.off { opacity: 0; }
 .m-cursor span { position: absolute; left: 13px; top: 15px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #0A0A0F; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); opacity: 0; transform: scale(0.5); transition: opacity 0.25s var(--ease), transform 0.35s cubic-bezier(0.2, 1.3, 0.4, 1); }
 .m-cursor.auto span { opacity: 1; transform: none; }
-.m-cursor img { width: 13px; height: 13px; }
+.m-cursor img { width: 16px; height: 10px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .m-in > * { animation: m-rise 0.45s var(--ease) both; }
@@ -2224,7 +2224,7 @@ fieldset.ent-f > legend { margin-bottom: 10px; }
 .m-island[data-mode="work"] { width: 350px; height: 46px; border-radius: 0 0 23px 23px; }
 .m-island[data-mode="gain"] { width: 190px; height: 46px; border-radius: 0 0 23px 23px; }
 .m-island p { display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 46px; padding: 0 20px 2px 16px; white-space: nowrap; }
-.m-island img { flex: none; width: 22px; height: 22px; }
+.m-island img { flex: none; width: 30px; height: 19px; }
 .m-island b { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
 .m-island small { margin-left: 2px; font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, 0.6); }
 .m-prog { flex: 1; height: 5px; overflow: hidden; border-radius: 3px; background: rgba(255, 255, 255, 0.2); }
@@ -2271,22 +2271,30 @@ fieldset.ent-f > legend { margin-bottom: 10px; }
 @media (max-width: 760px) { .wheel-list li { font-size: clamp(19px, 5.4vw, 23px); } }
 @media (min-width: 961px) { .wheel-sec .display { font-size: clamp(30px, 3vw, 44px); } }
 
-/* Next: square and solid black, a thin white edge, and a breath of the galaxy's deep purple */
+/* Next: square and solid black, a thin white edge, and a breath of the logo's blue */
 .next-pill {
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 3px;
   background:
-    radial-gradient(120% 160% at 50% 135%, rgba(112, 72, 190, 0.34), transparent 62%),
-    linear-gradient(180deg, #08060e, #05040a);
+    radial-gradient(120% 160% at 50% 135%, rgba(143, 174, 255, 0.3), transparent 62%),
+    linear-gradient(180deg, #06070e, #04050a);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  box-shadow: 0 10px 34px rgba(46, 22, 96, 0.35);
+  box-shadow: 0 10px 34px rgba(30, 50, 130, 0.35);
   transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 .next-pill:hover {
   border-color: rgba(255, 255, 255, 0.42);
   background:
-    radial-gradient(120% 160% at 50% 135%, rgba(112, 72, 190, 0.34), transparent 62%),
-    linear-gradient(180deg, #08060e, #05040a);
-  box-shadow: 0 10px 40px rgba(72, 40, 150, 0.5);
+    radial-gradient(120% 160% at 50% 135%, rgba(143, 174, 255, 0.3), transparent 62%),
+    linear-gradient(180deg, #06070e, #04050a);
+  box-shadow: 0 10px 40px rgba(60, 95, 200, 0.45);
 }
+
+/* See your results the way you like: a heading, one line, and the film of one window changing as it is asked */
+.yourway { padding-block: clamp(96px, 14vh, 170px); text-align: center; }
+.yourway .display { font-size: clamp(40px, 5.2vw, 72px); }
+.yourway-sub { max-width: 34em; margin: 22px auto 0; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.5; color: var(--second); }
+.yourway-film { position: relative; margin: clamp(36px, 6vh, 64px) auto 0; max-width: 1280px; overflow: hidden; border-radius: 14px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 40px 120px rgba(70, 110, 255, 0.08); }
+.yourway-film video { display: block; width: 100%; height: auto; background: #000; }
+@media (max-width: 760px) { .yourway-film { margin-inline: -20px; border-radius: 0; box-shadow: none; } }

@@ -41,7 +41,7 @@ export function Bar() {
       <div className="wrap">
         <Link className="brand" href="/" aria-label="onlyonce, home">
           <span className="brand-mark">
-            <img className="mark-on-dark" src="/assets/mark-dark.svg" width="26" height="26" alt="" />
+            <img className="mark-on-dark" src="/assets/mark-dark.svg" width="34" height="21" alt="" />
           </span>
           <span className="brand-word">onlyonce</span>
         </Link>

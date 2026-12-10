@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MacDemo } from "@/components/mac-demo";
+import { YourWay } from "@/components/your-way";
 import { Pricing } from "@/components/pricing";
 import { Scrolled, Words } from "@/components/scrolled";
 import { Tour } from "@/components/tour";
@@ -134,6 +135,9 @@ export default function Home() {
           <MacDemo />
         </div>
       </section>
+
+      {/* See your results the way you like: the same morning emails, shown four ways by asking (components/your-way.tsx) */}
+      <YourWay />
 
       {/* Examples, as a wheel like the iPhone's time picker: as the page scrolls the tasks turn upwards, the one
           in the middle lit, the others shrinking and fading round the drum (components/scrolled.tsx turns it). */}
