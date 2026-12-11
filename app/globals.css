@@ -2318,7 +2318,6 @@ fieldset.ent-f > legend { margin-bottom: 10px; }
 
 /* The time scale, said in one line: 5 hours a day, then 1,300 hours a year, then 6 years of your life */
 .timescale { position: relative; display: flex; align-items: center; min-height: 100vh; min-height: 100svh; overflow: hidden; }
-.timescale .tier-copy { width: 100%; }
 .time-line { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 44px; font-family: var(--font-tight), var(--font-inter), sans-serif; font-weight: 300; font-size: clamp(24px, 2.6vw, 36px); letter-spacing: -0.025em; color: #fff; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 28px rgba(0, 0, 0, 0.9); }
 .time-line span { display: inline-flex; align-items: center; gap: 22px; white-space: nowrap; }
 .time-line .icon { width: 26px; height: 26px; stroke: #8faeff; stroke-width: 1.6; }
