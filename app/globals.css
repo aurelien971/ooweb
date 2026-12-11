@@ -2323,3 +2323,5 @@ fieldset.ent-f > legend { margin-bottom: 10px; }
 .time-line .icon { width: 26px; height: 26px; stroke: #8faeff; stroke-width: 1.6; }
 @media (max-width: 760px) { .time-line { flex-direction: column; align-items: flex-start; gap: 10px; } .time-line span { gap: 12px; } .time-line .icon { width: 20px; height: 20px; transform: rotate(90deg); } }
 .timescale .tier-img.still { opacity: 1; transform: none; }
+/* the time scale: every word in full white */
+.timescale .display.two > span + span { color: #fff; }
