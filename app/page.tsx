@@ -58,11 +58,7 @@ const APPS_SHOWN = 20;
 // The time scale. Worked out from 5 hours a day of repeated work, 5 days a week, 52 weeks a year:
 // 5 × 5 × 52 = 1,300 hours a year, which is 54 days around the clock (1,300 ÷ 24).
 // Over a 40-year working life that is 52,000 hours, or 5.9 years around the clock (52,000 ÷ 8,760).
-const TIERS = [
-  ["5 hours", "a day, on work you have done before"],
-  ["1,300 hours", "a year. That is 54 days, around the clock"],
-  ["6 years", "of your life, over a working life"],
-];
+const TIERS = ["5 hours a day", "1,300 hours a year", "6 years of your life"];
 
 // The words on this page are for someone who has heard of AI and automation and never set any of it up:
 // plain sentences, no jargon, and what it does said outright.
@@ -99,24 +95,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* The time scale: it holds the screen while three figures take their turn
-          (the script sets data-tier), over one still photograph of the whole Earth. */}
-      <section id="time" className="tiers pinned" aria-labelledby="time-title">
-        <div className="pin">
-          <div className="tier-media" aria-hidden="true">
-            <img className="tier-img still" src="/assets/space/tier-1.jpg" alt="" />
-            <div className="tier-fade"></div>
-          </div>
-          <div className="wrap tier-copy">
-            <span className="kicker">The time scale</span>
-            <h2 id="time-title" className="display two"><span>Every task you repeat</span><span>is time you won’t get back.</span></h2>
-            <ol className="tier-list">
-              {TIERS.map(([k, v], i) => (
-                <li key={k} data-i={i}><span className="tier-k">{k}</span><span className="tier-v">{v}</span></li>
-              ))}
-            </ol>
-            <p className="tier-note">Based on 5 hours a day, 5 days a week, over a 40-year working life.</p>
-          </div>
+      {/* The time scale: one still photograph of the whole Earth, the heading, and the three figures in one line */}
+      <section id="time" className="timescale" aria-labelledby="time-title">
+        <div className="tier-media" aria-hidden="true">
+          <img className="tier-img still" src="/assets/space/tier-1.jpg" alt="" />
+          <div className="tier-fade"></div>
+        </div>
+        <div className="wrap tier-copy">
+          <span className="kicker">The time scale</span>
+          <h2 id="time-title" className="display two"><span>Every task you repeat</span><span>is time you won’t get back.</span></h2>
+          <p className="time-line">
+            {TIERS.map((v, i) => (
+              <span key={v}>{i > 0 && <svg className="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg>}{v}</span>
+            ))}
+          </p>
+          <p className="tier-note">Based on 5 hours a day, 5 days a week, over a 40-year working life.</p>
         </div>
       </section>
 
@@ -128,7 +121,7 @@ export default function Home() {
             <h2 id="how-title">How it works</h2>
             <ol>
               <li>It asks what you would like to automate. You answer in your own words: “Apply for jobs for me.”</li>
-              <li>It asks for three answers: the lowest salary you would take, remote or hybrid, and which cities.</li>
+              <li>It asks for four answers: the lowest salary you would take, remote or hybrid, which cities, and which CV to use, which you drop in.</li>
               <li>It does it once while you watch, filling in and sending the first application. Then it does the rest: fifty jobs in 36 minutes, saving you 7.34 hours.</li>
             </ol>
           </div>

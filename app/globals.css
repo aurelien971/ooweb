@@ -2292,9 +2292,35 @@ fieldset.ent-f > legend { margin-bottom: 10px; }
 }
 
 /* See your results the way you like: a heading, one line, and the film of one window changing as it is asked */
-.yourway { padding-block: clamp(96px, 14vh, 170px); text-align: center; }
-.yourway .display { font-size: clamp(40px, 5.2vw, 72px); }
-.yourway-sub { max-width: 34em; margin: 22px auto 0; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.5; color: var(--second); }
-.yourway-film { position: relative; margin: clamp(36px, 6vh, 64px) auto 0; max-width: 1280px; overflow: hidden; border-radius: 14px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 40px 120px rgba(70, 110, 255, 0.08); }
+/* It fills the screen and holds there (data-hold), the film sized so heading, film and the Next button all fit
+   without anything sitting on top of the film */
+.yourway { display: flex; flex-direction: column; justify-content: center; min-height: 100vh; min-height: 100svh; padding: calc(var(--bar) + 20px) 0 112px; text-align: center; }
+.yourway .display { font-size: clamp(34px, 4.2vw, 60px); }
+.yourway-sub { max-width: 34em; margin: 16px auto 0; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.5; color: var(--second); }
+.yourway-film { position: relative; width: min(1280px, 100%, calc((100svh - var(--bar) - 330px) * 16 / 9)); margin: clamp(22px, 3.5vh, 40px) auto 0; overflow: hidden; border-radius: 14px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 40px 120px rgba(70, 110, 255, 0.08); }
 .yourway-film video { display: block; width: 100%; height: auto; background: #000; }
 @media (max-width: 760px) { .yourway-film { margin-inline: -20px; border-radius: 0; box-shadow: none; } }
+
+/* How it works, question 4: the CV is dropped into a box */
+.m-drop { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; max-width: 420px; height: 150px; margin-top: 24px; border-radius: 14px; border: 1.5px dashed rgba(255, 255, 255, 0.35); font-size: 16px; color: rgba(255, 255, 255, 0.78); transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease); }
+.m-drop u { text-decoration: none; color: #fff; font-weight: 500; }
+.m-drop .m-drop-icon { width: 28px; height: 28px; stroke: rgba(255, 255, 255, 0.8); }
+.m-drop.over { border-color: #8faeff; background: rgba(143, 174, 255, 0.1); }
+.m-drop.got { border-style: solid; border-color: rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.05); }
+.m-cv { display: flex; align-items: center; gap: 12px; text-align: left; color: #fff; }
+.m-cv b { display: block; font-size: 16px; font-weight: 500; }
+.m-cv small { display: block; margin-top: 2px; font-size: 13px; color: rgba(255, 255, 255, 0.7); }
+.m-pdf { display: grid; place-items: center; flex: none; width: 36px; height: 44px; border-radius: 6px; background: #fff; color: #E5484D; font-size: 10px; font-weight: 700; letter-spacing: 0.04em; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08); }
+.m-cv-ok { display: grid; place-items: center; flex: none; width: 26px; height: 26px; margin-left: 6px; border-radius: 50%; background: #30D158; }
+.m-cv-ok .icon { width: 15px; height: 15px; stroke: #fff; stroke-width: 2.6; }
+.m-carry { position: absolute; left: 50%; top: 50%; margin: -28px 0 0 -110px; width: 220px; height: 56px; padding: 0 14px 0 10px; border-radius: 12px; background: rgba(40, 40, 52, 0.92); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 18px 40px rgba(0, 0, 0, 0.45); pointer-events: none; }
+.mac.tall .m-drop { height: 130px; }
+
+/* The time scale, said in one line: 5 hours a day, then 1,300 hours a year, then 6 years of your life */
+.timescale { position: relative; display: flex; align-items: center; min-height: 100vh; min-height: 100svh; overflow: hidden; }
+.timescale .tier-copy { width: 100%; }
+.time-line { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 44px; font-family: var(--font-tight), var(--font-inter), sans-serif; font-weight: 300; font-size: clamp(24px, 2.6vw, 36px); letter-spacing: -0.025em; color: #fff; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 28px rgba(0, 0, 0, 0.9); }
+.time-line span { display: inline-flex; align-items: center; gap: 22px; white-space: nowrap; }
+.time-line .icon { width: 26px; height: 26px; stroke: #8faeff; stroke-width: 1.6; }
+@media (max-width: 760px) { .time-line { flex-direction: column; align-items: flex-start; gap: 10px; } .time-line span { gap: 12px; } .time-line .icon { width: 20px; height: 20px; transform: rotate(90deg); } }
+.timescale .tier-img.still { opacity: 1; transform: none; }

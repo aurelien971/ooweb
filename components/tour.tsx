@@ -26,7 +26,7 @@ const PLAY: [string, number, number, number][] = [
   ["wheel-sec", 0.03, 0.97, 7000],
 ];
 // how long after a section has arrived the button comes in
-const WAIT: Record<string, number> = { works: 3000, privacy: 2000 };
+const WAIT: Record<string, number> = { works: 3000, privacy: 2000, yourway: 4000 };
 const APPS_AFTER = 2000; // "every app" follows "every model"
 const TRAVEL = 850;
 

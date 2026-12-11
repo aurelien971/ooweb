@@ -4,7 +4,7 @@ import { memo, useEffect, useRef, useState } from "react";
 import { EXTRAS, JOBS, type Job } from "./mac-jobs";
 
 // How it works, as a short film on a Mac. One task is played through from start to finish: it asks what to
-// automate, the sentence is typed, three questions are answered, the first application is filled in, others go
+// automate, the sentence is typed, three questions are answered and a CV is dropped in, the first application is filled in, others go
 // by, and a curve says how much time that saved. The island at the top of the screen is a plain black notch until
 // there is something to show: the count to fifty while the pages go by, then the time saved. It starts by itself
 // when it comes on screen, pauses when it leaves, and can be paused, replayed, or moved to any of the three parts
@@ -20,6 +20,7 @@ const CUTS: [name: string, ms: number, step: 0 | 1 | 2][] = [
   ["q1", 2300, 1],
   ["q2", 2000, 1],
   ["q3", 2000, 1],
+  ["q4", 3000, 1],
   ["done", 1300, 1],
   ["watch", 1800, 2],
   ["fill", 5600, 2],
@@ -328,6 +329,10 @@ export function MacDemo() {
   const [cut, length] = CUTS[k];
   const p = clamp(ms / length);
   const q = cut === "q1" ? 0 : cut === "q2" ? 1 : cut === "q3" ? 2 : -1;
+  // the last question takes a file: the CV is carried in from the left and dropped
+  const cv = cut === "q4";
+  const carry = cv ? ease(part(ms, 250, 1250)) : 0;
+  const dropped = cv && ms > 1300;
   const web = cut === "fill" || cut === "rest";
   const open = cut === "fill" ? ease(part(ms, 0, 450)) : 1;
   const near = cut === "rest" ? ease(part(ms, 0, 500)) : 0;
@@ -345,7 +350,7 @@ export function MacDemo() {
   const sent = cut === "fill" ? part(f, 0.86, 0.92) : 1 + (raw / (JOBS.length - 1)) * (FIFTY - 1);
 
   // the pointer goes to whatever is marked data-cur, a little after it is marked
-  const press = (cut === "type" && ms > 2650) || (cut === "ask" && ms > 1600) || (q >= 0 && ms > 1000 && ms < 1180) || (cut === "watch" && ms > 1400) || (cut === "fill" && f > 0.82 && f < 0.86);
+  const press = (cut === "type" && ms > 2650) || (cut === "ask" && ms > 1600) || (q >= 0 && ms > 1000 && ms < 1180) || (cv && ms > 1150 && ms < 1320) || (cut === "watch" && ms > 1400) || (cut === "fill" && f > 0.82 && f < 0.86);
   const aim = cut === "fill" ? (ms < 470 ? "" : f < 0.24 ? "file" : f < 0.43 ? "name" : f < 0.64 ? "mail" : f < 0.75 ? "yes" : "submit") : cut === "type" && ms < 2000 ? "line" : cut;
   useEffect(() => {
     const scr = screen.current;
@@ -388,13 +393,13 @@ export function MacDemo() {
                       )}
                       {cut === "ask" && (
                         <>
-                          <p className="m-say">I need 3 answers from you.</p>
+                          <p className="m-say">I need 4 answers from you.</p>
                           <span className={press ? "m-start press" : "m-start"} data-cur="start">Start</span>
                         </>
                       )}
                       {q >= 0 && (
                         <>
-                          <p className="m-small">Question {q + 1} of 3</p>
+                          <p className="m-small">Question {q + 1} of 4</p>
                           <p className="m-say">{QUESTIONS[q][0]}</p>
                           <ul className="m-opts">
                             {QUESTIONS[q][1].map((o, i) => {
@@ -402,6 +407,23 @@ export function MacDemo() {
                               return <li key={o} className={right && ms > 1000 ? "on" : undefined} data-cur={right ? "opt" : undefined}><i></i>{o}</li>;
                             })}
                           </ul>
+                        </>
+                      )}
+                      {cv && (
+                        <>
+                          <p className="m-small">Question 4 of 4</p>
+                          <p className="m-say">Which CV should I use?</p>
+                          <div className={dropped ? "m-drop got" : carry > 0.6 ? "m-drop over" : "m-drop"} data-cur="drop">
+                            {dropped ? (
+                              <p className="m-cv"><span className="m-pdf">PDF</span><span><b>John Doe CV.pdf</b><small>Used for every application</small></span><span className="m-cv-ok"><Icon id="i-check" /></span></p>
+                            ) : (
+                              <>
+                                <Icon id="i-file" className="m-drop-icon" />
+                                <p>Drop your CV here, or <u>choose a file</u></p>
+                                {carry > 0 && <p className="m-cv m-carry" style={{ opacity: Math.min(1, carry * 3), transform: `translate(${((1 - carry) * -300).toFixed(1)}px, ${((1 - carry) * 140).toFixed(1)}px) rotate(${((1 - carry) * -6).toFixed(2)}deg)` }}><span className="m-pdf">PDF</span><span><b>John Doe CV.pdf</b></span></p>}
+                              </>
+                            )}
+                          </div>
                         </>
                       )}
                       {cut === "done" && (

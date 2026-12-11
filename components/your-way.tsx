@@ -13,16 +13,20 @@ export function YourWay() {
     if (!v) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (still) { v.controls = true; return; }
+    // coming back to it starts it again from the first email
+    let left = false;
     const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) v.play().catch(() => {});
-      else v.pause();
-    }, { threshold: 0.35 });
+      if (e.intersectionRatio >= 0.6) {
+        if (left) { v.currentTime = 0; left = false; }
+        v.play().catch(() => {});
+      } else if (!e.isIntersecting) { v.pause(); left = true; }
+    }, { threshold: [0, 0.6] });
     io.observe(v);
     return () => io.disconnect();
   }, []);
 
   return (
-    <section id="yourway" className="yourway" aria-labelledby="yourway-title">
+    <section id="yourway" className="yourway" data-hold aria-labelledby="yourway-title">
       <div className="wrap">
         <h2 id="yourway-title" className="display two"><span>See your results</span><span>the way you like.</span></h2>
         <p className="yourway-sub">Say how you’d like it laid out. It stays that way next time.</p>
