@@ -9,7 +9,8 @@ export async function openApp(user: User) {
 }
 
 // The plans the pricing cards can ask for, by the names the server knows them by.
-const PICKS = ["own", "own_yearly", "plus"];
+// Plus joins once it is on sale in Stripe (functions/setup/stripe-setup.js)
+const PICKS = ["own", "own_yearly"];
 export const pickedPlan = () => {
   const plan = new URLSearchParams(location.search).get("plan") || "";
   return PICKS.includes(plan) ? plan : "";

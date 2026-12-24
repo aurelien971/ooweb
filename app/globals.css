@@ -2325,3 +2325,6 @@ fieldset.ent-f > legend { margin-bottom: 10px; }
 .timescale .tier-img.still { opacity: 1; transform: none; }
 /* the time scale: every word in full white */
 .timescale .display.two > span + span { color: #fff; }
+
+/* a plan not on sale yet: its button says so and cannot be pressed */
+.plan .btn.off { cursor: default; pointer-events: none; }

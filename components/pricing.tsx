@@ -18,6 +18,8 @@ type Plan = {
   ticks: string[];
   covers?: string[];
   cta: { label: string; href: string; yearly?: string };
+  // shown but not on sale in Stripe yet
+  soon?: boolean;
 };
 
 const PLANS: Plan[] = [
@@ -40,6 +42,7 @@ const PLANS: Plan[] = [
     ticks: ["2,000 credits included", "No key needed"],
     covers: ["1,000 job applications", "500 leads", "2,000 email follow-ups"],
     cta: { label: "Select", href: "/login?plan=plus" },
+    soon: true,
   },
   {
     id: "enterprise",
@@ -103,12 +106,17 @@ export function Pricing() {
                 ))}
               </ul>
             )}
-            <Link className={plan.custom ? "btn line" : "btn"} href={(yearly && plan.cta.yearly) || plan.cta.href}>
-              {plan.cta.label}
-              <svg className="icon" aria-hidden="true">
-                <use href="#i-chevron-right" />
-              </svg>
-            </Link>
+            {plan.soon ? (
+              // not on sale yet: nothing to press, so nobody is sent towards a payment page that cannot open
+              <span className="btn line off" aria-disabled="true">Coming soon</span>
+            ) : (
+              <Link className={plan.custom ? "btn line" : "btn"} href={(yearly && plan.cta.yearly) || plan.cta.href}>
+                {plan.cta.label}
+                <svg className="icon" aria-hidden="true">
+                  <use href="#i-chevron-right" />
+                </svg>
+              </Link>
+            )}
           </li>
         ))}
       </ul>
