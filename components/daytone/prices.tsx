@@ -2,15 +2,11 @@
 
 import { useState } from "react";
 import { useSign } from "@/lib/currency";
+import { PLANS } from "@/lib/plans";
 import { ThinIcon } from "./thin";
 
-// The two prices. The same number in dollars, euros and pounds (lib/currency.ts). Keep them in step with
-// components/pricing.tsx and the Stripe prices (functions/setup/stripe-setup.js).
+// The two prices, from lib/plans.ts.
 const BOTH = ["Unlimited tasks", "Learns by watching you once"];
-const PLANS: { ai: boolean; month: string; year: string; billed: string; item: { month: string; year: string } }[] = [
-  { ai: false, month: "8.99", year: "4.99", billed: "59.88", item: { month: "own", year: "own_yearly" } },
-  { ai: true, month: "24.70", year: "19", billed: "228", item: { month: "plus", year: "plus_yearly" } },
-];
 const Yes = () => <svg className="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.6 3.2 3.2L13 5" /></svg>;
 const No = () => <svg className="no" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" /></svg>;
 

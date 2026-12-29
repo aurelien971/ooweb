@@ -1,0 +1,39 @@
+import { PLANS } from "@/lib/plans";
+import { SITE, WHAT } from "@/lib/site";
+
+// A plain summary for AI assistants that look for one (llmstxt.org). Google says it ignores this file.
+const [own, ai] = PLANS;
+const TEXT = `# Daytone
+
+> ${WHAT}
+
+Daytone (${SITE.replace("https://www.", "")}) is for people who want boring computer work done, not for programmers. It is not related to Daytona (daytona.io), which makes infrastructure for developers.
+
+## Facts
+
+- Runs on: Macs with Apple silicon (M1 or newer), macOS 13 or later. In beta.
+- What it works with: websites, email, files, forms and lists.
+- Examples: sort a full inbox, list years of receipts, do the weekly food shop, sum up the morning news.
+- How a task is made: describe it in your own words, or show it once. Daytone asks about anything it is not sure of.
+- When it runs: when you press Run, or on a schedule.
+- Control: it asks before it sends, orders or pays, until you turn that off for a task.
+- Privacy: your files, tasks and results stay on your Mac. The AI provider sees the parts a task needs.
+
+## Prices
+
+The number is the same in US dollars, euros and pounds. Both plans have unlimited tasks.
+
+- Daytone: $${own.year} a month paid yearly ($${own.billed} a year), or $${own.month} paid monthly. AI is not included: you use your own AI key and pay that provider for what you use.
+- Daytone + AI: $${ai.year} a month paid yearly ($${ai.billed} a year), or $${ai.month} paid monthly. AI is included, with 2,000 credits a month.
+
+## Pages
+
+- [Home](${SITE}/): what it does, a demonstration and prices
+- [Companies](${SITE}/enterprise): for teams
+- [Privacy](${SITE}/privacy)
+- [Terms](${SITE}/terms)
+`;
+
+export function GET() {
+  return new Response(TEXT, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}

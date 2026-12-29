@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
-  description: "How Daytone handles your information. Your work stays on your Mac.",
+  description: "What Daytone keeps on your Mac, what is sent to your AI provider, and what we collect.",
 };
 
 export default function Privacy() {

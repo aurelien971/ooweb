@@ -1,18 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import { Mulish } from "next/font/google";
+import { shared, WHAT } from "@/lib/site";
 import "./daytone.css";
 
 // Mulish, thin (his choice, 2026-12-28): its even lines match the logo. next/font keeps it on this site, so no
 // request goes to Google when the page is visited.
 const mulish = Mulish({ subsets: ["latin"], variable: "--font-mulish", display: "swap" });
 
-const SAY = "Automate anything you’ve done manually. For Mac.";
-
 export const metadata: Metadata = {
-  title: "Daytone",
-  description: SAY,
-  icons: { icon: "/daytone/icon.svg", apple: "/daytone/icon-256.png" },
-  openGraph: { title: "Daytone", description: SAY, type: "website" },
+  ...shared,
+  title: "Daytone: automate repetitive tasks on your Mac",
+  description: `${WHAT} It asks before it sends or pays.`,
 };
 
 export const viewport: Viewport = {
