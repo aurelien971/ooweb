@@ -15,6 +15,7 @@ import { FACTS } from "@/lib/site";
 // Every line has to be true of the app today. The look follows brand/daytone/PURE.md.
 const DOWNLOAD = "/downloads/daytone.dmg";
 
+// "Examples" covers two sections: the wheel, and the apps under it.
 const STOPS: [string, string][] = [
   ["start", "Start"], ["film", "Demo"], ["examples", "Examples"], ["private", "Why Daytone"], ["pricing", "Pricing"],
 ];
@@ -54,11 +55,14 @@ export default function Home() {
         </section>
 
         <section id="examples">
-          <Wheel title="Applies to literally anything">
-            <ul className="apps glass" aria-label="Apps it can use">
-              {APPS.map(([name, file]) => <li key={name} title={name}><img src={`/assets/${file}`} width="42" height="42" alt={name} loading="lazy" /></li>)}
-            </ul>
-          </Wheel>
+          <Wheel title="Can automate literally anything" />
+        </section>
+
+        <section id="apps">
+          <h2>Works with the apps you already use</h2>
+          <ul className="apps glass">
+            {APPS.map(([name, file]) => <li key={name}><span><img src={`/assets/${file}`} width="56" height="56" alt="" loading="lazy" /></span>{name}</li>)}
+          </ul>
         </section>
 
         <section id="private">

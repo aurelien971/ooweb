@@ -11,6 +11,7 @@ const JOBS: [icon: Thin, what: string][] = [
   ["mail", "Sort 100,000 emails"],
   ["receipt", "List ten years of receipts"],
   ["basket", "Do the weekly food shop"],
+  ["calendar", "Prepare for the weekly meeting"],
   ["home", "Message every landlord"],
   ["news", "Sum up the morning news"],
   ["bag", "Apply for 1,000 jobs"],
@@ -18,7 +19,7 @@ const JOBS: [icon: Thin, what: string][] = [
 const STEP = 130; // px of scroll for each job: about one notch of a mouse wheel
 const START = 90, KEY = 14; // ms: before typing, then each letter
 
-export function Wheel({ title, children }: { title: string; children?: React.ReactNode }) {
+export function Wheel({ title }: { title: string }) {
   const box = useRef<HTMLDivElement>(null);
   const [{ n, seen, c }, set] = useState({ n: 0, seen: 0, c: 0 }); // in the middle, the furthest one reached, its letters typed
   const [on, setOn] = useState(false);
@@ -65,7 +66,6 @@ export function Wheel({ title, children }: { title: string; children?: React.Rea
           })}
         </div>
         <ul className="unseen">{JOBS.map(([, what]) => <li key={what}>{what}</li>)}</ul>
-        {children}
       </div>
     </div>
   );
