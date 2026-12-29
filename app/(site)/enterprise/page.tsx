@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { EnterpriseForm } from "@/components/enterprise-form";
 
 export const metadata: Metadata = {
-  title: "Enterprise",
-  description: "Daytone for your whole team: credits at volume, single sign-on, a security review and a named person to help.",
+  title: "Automate your team’s repetitive work on Mac",
+  description: "Tell us what your team does again and again on their Macs. We’ll show you what Daytone can take off their hands, and what it would cost.",
 };
 
 // Enterprise: what a company gets on the left, the enquiry form on the right.

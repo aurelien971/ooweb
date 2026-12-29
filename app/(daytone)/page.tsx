@@ -7,6 +7,7 @@ import { ThinIcon, type Thin } from "@/components/daytone/thin";
 import { Top } from "@/components/daytone/top";
 import { Wheel } from "@/components/daytone/wheel";
 import { Sprite } from "@/components/sprite";
+import { FACTS } from "@/lib/site";
 
 // The whole site is this page. The words are for a five-year-old: short, plain, about the reader and never about us.
 // Every line has to be true of the app today. The look follows brand/daytone/PURE.md.
@@ -40,6 +41,7 @@ const APPS: [name: string, icon: string][] = [
 export default function Home() {
   return (
     <div className="day">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FACTS).replace(/</g, "\\u003c") }} />
       <Sprite />
       <Top download={DOWNLOAD} />
       <Rail stops={STOPS} />
