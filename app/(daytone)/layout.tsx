@@ -9,6 +9,7 @@ const mulish = Mulish({ subsets: ["latin"], variable: "--font-mulish", display: 
 
 export const metadata: Metadata = {
   ...shared,
+  alternates: { ...shared.alternates, types: { "application/rss+xml": "/feed.xml" } },
   title: "Daytone: automate repetitive tasks on your Mac",
   description: `${WHAT} It asks before it sends or pays.`,
 };

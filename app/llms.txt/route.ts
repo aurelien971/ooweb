@@ -1,5 +1,6 @@
 import { CASES } from "@/lib/cases";
 import { COMPARES } from "@/lib/compare";
+import { GUIDES } from "@/lib/guides";
 import { PLANS } from "@/lib/plans";
 import { POSTS } from "@/lib/posts";
 import { SITE, WHAT } from "@/lib/site";
@@ -49,6 +50,16 @@ ${CASES.map((c) => `- [${c.name}](${SITE}/use-cases/${c.slug}): ${c.about}`).joi
 
 - [Which tool fits your job?](${SITE}/compare)
 ${COMPARES.map((c) => `- [${c.name}](${SITE}/compare/${c.slug}): ${c.short}`).join("\n")}
+
+## Guides
+
+${GUIDES.map((g) => `- [${g.title}](${SITE}/guides/${g.slug}): ${g.about}`).join("\n")}
+
+## More
+
+- [How we measure](${SITE}/how-we-measure): what a task costs in credits, and how that was counted
+- [What’s new](${SITE}/changelog): every version and its date
+- [Press](${SITE}/press): facts, logo and icon
 
 ## Blog
 
