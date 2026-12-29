@@ -10,6 +10,7 @@ import "./menu.css";
 const LINKS: [href: string, name: string, line: string][] = [
   ["/what-is-daytone", "What is Daytone?", "How it works, and what it can’t do"],
   ["/use-cases", "Use cases", "Boring jobs you can hand over"],
+  ["/compare", "Compare", "Which tool fits your job"],
   ["/questions", "Questions", "Short, straight answers"],
   ["/blog", "Blog", "Ways to get your time back"],
   ["/careers", "Careers", "The founding team, and the pay"],

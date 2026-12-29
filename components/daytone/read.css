@@ -57,7 +57,9 @@ html:has(.read) { scroll-snap-type: none; }
 .cards a { display: flex; flex-direction: column; padding: 26px 26px 28px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--hue, var(--day-9)) 34%, transparent); background: linear-gradient(160deg, var(--glass-1), var(--glass-2)); transition: border-color 0.2s ease, transform 0.25s ease; }
 .cards a:hover { border-color: color-mix(in srgb, var(--hue, var(--day-9)) 80%, transparent); transform: translateY(-2px); }
 .cards .thin { width: 30px; height: 30px; margin-bottom: 20px; }
-.read .cards h2 { margin: 0 0 8px; font-size: 22px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.result tbody th { min-width: 120px; }
+.read .cards h2, .read .cards h3 { margin: 0 0 8px; font-weight: 300; font-size: 22px; }
 .cards .small:last-child { margin-top: auto; padding-top: 22px; }
 .others { margin-top: 72px; }
 .others .cards { margin-top: 18px; }
