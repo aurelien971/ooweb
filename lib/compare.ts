@@ -47,6 +47,15 @@ export const COMPARES: Compare[] = [
     source: [["Computer Use, from OpenAI", "https://learn.chatgpt.com/docs/computer-use"], [", and Record & Replay", "https://learn.chatgpt.com/codex/extend/record-and-replay"]],
   },
   {
+    slug: "gemini", name: "Gemini", hue: 5, line: "Free in four countries, or your choice of AI",
+    title: "Daytone vs Gemini for Mac: which one should do your tasks?", about: "Google’s Gemini app can now use the apps on your Mac, free in four countries. When to pick it, and when Daytone fits better.",
+    short: "Pick Gemini if you’re in a country where it’s offered and want to try this for free. Pick Daytone if you’re somewhere else, or want a set of jobs that run on your choice of AI.",
+    them: ["You’re in the US, India, Japan or Korea", "You want to try it for free", "You already use Google for most things"],
+    us: ["Gemini can’t use Mac apps in your country yet", "You want to choose which AI does the work", "Your Mac is on macOS 13 or 14"],
+    rows: [["What it’s for", "Jobs you repeat", "Almost anything you ask"], ["Can use Mac apps", "Yes", "Yes, with computer use"], ["Where", "Anywhere you can download it", "In English, in the US, India, Japan and Korea, for adults with a personal account"], ["Asks first", "Before it sends, orders or pays, on a new task", "Before it uses an app, and it may ask before sensitive steps"], ["Your Mac", "Apple chip, macOS 13 or later", "Apple chip, macOS 15 or later"], ["Price", us.price, "Free where it’s offered"]],
+    source: [["Gemini’s release notes, from Google", "https://gemini.google/us/release-notes/"]],
+  },
+  {
     slug: "zapier", name: "Zapier", hue: 2, line: "Joining online apps, or working like you do",
     title: "Daytone vs Zapier: cloud apps or your own Mac?", about: "Zapier joins online apps together in the cloud. Daytone works on your Mac, on the screens you use. Which one fits your task.",
     short: "Pick Zapier when both apps are on its list and it has to run day and night. Pick Daytone when there’s no connection between them, and a person would just click through it.",
