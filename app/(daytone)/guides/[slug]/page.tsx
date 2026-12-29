@@ -38,7 +38,7 @@ export default async function GuidePage({ params }: Props) {
         {g.body}
         <h2>Read next</h2>
         <p><Link href={`/guides/${next.slug}`}>{next.title}</Link></p>
-        <p className="small quiet">Checked with Daytone 0.2.0 on <time dateTime={CHECKED}>29 December 2026</time>.</p>
+        <p className="small quiet">Written for Daytone 0.2.0, <time dateTime={CHECKED}>29 December 2026</time>.</p>
       </div>
     </Read>
   );

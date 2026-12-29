@@ -32,7 +32,7 @@ export default async function ComparePage({ params }: Props) {
           <tbody>{c.rows.map(([what, ours, theirs]) => <tr key={what}><th scope="row">{what}</th><td>{ours}</td><td>{theirs}</td></tr>)}</tbody>
         </table>
       </div>
-      <p className="small quiet">We make Daytone, and we haven’t tested the two side by side. Facts about {c.name} were read on {READ}: {c.source.map(([name, href]) => <a key={href} href={href}>{name}</a>)}. Prices change, so check there too.</p>
+      <p className="small quiet">We make Daytone, and we haven’t tested the two side by side. Facts about {c.name} were read on {READ}: {c.source.map(([name, href], n) => <span key={href}>{n > 0 && "; "}<a href={href}>{name}</a></span>)}. Prices change, so check there too.</p>
       <div className="others">
         <h2>More comparisons</h2>
         <div className="cards">

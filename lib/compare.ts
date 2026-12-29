@@ -42,9 +42,9 @@ export const COMPARES: Compare[] = [
     title: "Daytone vs ChatGPT for doing tasks on a Mac", about: "ChatGPT’s desktop app can now use the apps on your Mac. Daytone does the same few boring jobs again and again. How they differ.",
     short: "Pick ChatGPT if you want one assistant for questions, writing and the odd task. Pick Daytone if you have a set of boring jobs you want done the same way each time.",
     them: ["You already use it for everything else", "The task is a one-off", "You’re on Windows"],
-    us: ["You do the same job every day or week", "You want to show it once instead of explaining", "You want a table of what was done, kept on your Mac"],
-    rows: [["What it’s for", "Jobs you repeat", "Almost anything you ask"], ["Can use Mac apps", "Yes", "Yes, with Computer Use, where it’s offered"], ["Asks first", "Before it sends, orders or pays, on a new task", "Before it uses an app"], ["Works on", "Mac", "Mac and Windows"], ["Which AI", "Claude, ChatGPT or DeepSeek with your own key", "ChatGPT"]],
-    source: [["Computer Use, from OpenAI", "https://learn.chatgpt.com/docs/computer-use"]],
+    us: ["You do the same job every day or week", "You want to choose which AI does the work", "You want a table of what was done, kept on your Mac"],
+    rows: [["What it’s for", "Jobs you repeat", "Almost anything you ask"], ["Can be shown a task once", "Yes", "Yes, with Record & Replay on a Mac"], ["Can use Mac apps", "Yes", "Yes, with Computer Use, where it’s offered"], ["Asks first", "Before it sends, orders or pays, on a new task", "Before it uses an app"], ["Works on", "Mac", "Mac and Windows"], ["Which AI", "Claude, ChatGPT or DeepSeek with your own key", "ChatGPT"]],
+    source: [["Computer Use, from OpenAI", "https://learn.chatgpt.com/docs/computer-use"], ["Record & Replay, from OpenAI", "https://learn.chatgpt.com/codex/extend/record-and-replay"]],
   },
   {
     slug: "zapier", name: "Zapier", hue: 2, line: "Joining online apps, or working like you do",

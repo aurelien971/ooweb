@@ -127,4 +127,87 @@ export const GUIDES: Guide[] = [
       </>
     ),
   },
+  {
+    slug: "receipts-to-spreadsheet", title: "Turn a folder of receipts into a spreadsheet", line: "Three ways on a Mac, and which to pick",
+    about: "Three ways to turn a folder of receipts into a spreadsheet on a Mac: by hand, with a receipt app, or with Daytone. With a sample and what to check.",
+    body: (
+      <>
+        <h2>Pick your way</h2>
+        <ul>
+          <li><strong>By hand.</strong> Fine for ten receipts, once.</li>
+          <li><strong>A receipt app.</strong> Best if receipts are all you need, every month.</li>
+          <li><strong>Daytone.</strong> Best if receipts are one of several jobs, or some of them arrive by email.</li>
+        </ul>
+        <h2>With Daytone</h2>
+        <ol>
+          <li>Put the receipts in one folder. Photos, scans and PDFs are all fine.</li>
+          <li>Write: “Read the receipts in this folder. List the shop, the date, the total and the tax.”</li>
+          <li>Let it read one while you watch, then let it do the rest.</li>
+          <li>Save the table as an Excel or CSV file. Both open in Numbers.</li>
+        </ol>
+        <h2>An example, with made-up details</h2>
+        <p>A receipt that says:</p>
+        <p className="quiet">Paper &amp; Pens, 14 High Street. 09/03/26. Notebook 6.50, pens 6.25. Total 12.75, of which tax 2.13. Paid by card.</p>
+        <p>Becomes one line:</p>
+        <table>
+          <thead><tr><th scope="col">Shop</th><th scope="col">Date</th><th scope="col">Total</th><th scope="col">Tax</th></tr></thead>
+          <tbody><tr><td>Paper &amp; Pens</td><td>9 March 2026</td><td>12.75</td><td>2.13</td></tr></tbody>
+        </table>
+        <h2>Check before you use it</h2>
+        <ul>
+          <li>Dates like 09/03. Say if you put the day or the month first.</li>
+          <li>Faded or crumpled receipts. Ask it to mark the ones it isn’t sure of.</li>
+          <li>The total. Add up a few yourself before it goes to an accountant.</li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    slug: "websites-to-spreadsheet", title: "Get facts from websites into a spreadsheet", line: "Without copying and pasting",
+    about: "How to collect prices, addresses or opening hours from several websites into one spreadsheet on a Mac, and how to know the facts are right.",
+    body: (
+      <>
+        <ol>
+          <li><strong>Name your columns.</strong> “Name, price, delivery time, link” is better than “find me information”.</li>
+          <li><strong>Say which websites.</strong> Give the addresses, or tell it how to find them.</li>
+          <li><strong>Ask for the link on every line.</strong> Then you can check any fact in one press.</li>
+          <li><strong>Say what to do when something’s missing.</strong> “Leave it empty” stops an AI from guessing.</li>
+          <li><strong>Check the first three lines.</strong> Then let it do the rest.</li>
+        </ol>
+        <h2>What to write in Daytone</h2>
+        <p>“Look at these five hotel websites. List the name, the price for two nights in May, whether breakfast is included, and the link. If you can’t find something, leave it empty.”</p>
+        <p>When it’s done, save the table as an Excel or CSV file.</p>
+        <h2>Good to know</h2>
+        <ul>
+          <li>Some websites don’t allow automated use. Check their terms first.</li>
+          <li>Prices change. Note the day you looked.</li>
+          <li>If a website lets you download the list, do that. It’s quicker.</li>
+        </ul>
+      </>
+    ),
+  },
+  {
+    slug: "small-business-admin", title: "Small business admin to hand over first", line: "Five jobs, and three to keep",
+    about: "Five small business admin jobs you can hand to an app on your Mac, what to say for each one, and three you should keep doing yourself.",
+    body: (
+      <>
+        <h2>Five to hand over</h2>
+        <ul>
+          <li><strong>Morning email.</strong> “List the emails from customers that need an answer today.”</li>
+          <li><strong>Receipts.</strong> “Put this month’s receipts in a table for my accountant.” <Link href="/guides/receipts-to-spreadsheet">How to do it</Link></li>
+          <li><strong>Supplier prices.</strong> “Check these four websites each Monday and list the price of each item.”</li>
+          <li><strong>The same form, again.</strong> “Fill in this form for each person on my list. Stop before you send.”</li>
+          <li><strong>The weekly order.</strong> “Put our usual order in the basket. Don’t pay.”</li>
+        </ul>
+        <h2>Three to keep</h2>
+        <ul>
+          <li>Paying people, and anything to do with your bank</li>
+          <li>Tax returns and contracts</li>
+          <li>Answers to an unhappy customer</li>
+        </ul>
+        <h2>If you hold other people’s details</h2>
+        <p>The AI sees the parts a task needs, like the email it’s reading. Check that you’re allowed to use a tool like this with your customers’ details, and leave out what it doesn’t need.</p>
+      </>
+    ),
+  },
 ];

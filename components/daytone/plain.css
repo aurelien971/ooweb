@@ -20,6 +20,6 @@
 .plain figure img { max-width: 100%; height: auto; padding: 28px; border-radius: 10px; }
 .plain .on-light { background: #f6fafe; }
 .plain .on-dark { background: #060608; }
-.plain table { width: 100%; border-collapse: collapse; }
+.plain table { width: 100%; margin-top: 12px; border-collapse: collapse; }
 .plain th, .plain td { padding: 10px 24px 10px 0; text-align: left; vertical-align: top; font-weight: inherit; font-variant-numeric: tabular-nums; }
 .plain th { color: color-mix(in srgb, var(--ink) 62%, transparent); font-size: 15px; font-weight: 400; }
