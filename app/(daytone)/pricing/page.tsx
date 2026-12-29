@@ -1,0 +1,35 @@
+import type { Metadata } from "next";
+import { Folds, type Asked } from "@/components/daytone/folds";
+import { Money } from "@/components/daytone/money";
+import { Outcomes } from "@/components/daytone/outcomes";
+import { Prices } from "@/components/daytone/prices";
+import { Read } from "@/components/daytone/read";
+import { PLANS } from "@/lib/plans";
+
+const [own, ai] = PLANS;
+
+export const metadata: Metadata = {
+  title: "Daytone pricing: two plans, and what a credit is",
+  description: `Daytone is $${own.year} a month with your own AI key, or $${ai.year} a month with AI included, paid yearly. What an AI key is, what a credit is and how to cancel.`,
+};
+
+const ASKED: Asked[] = [
+  ["Which one should you pick?", "Pick Daytone + AI if you just want it to work. There is nothing else to set up. Pick Daytone if you already have an AI key, or don’t mind getting one."],
+  ["What is an AI key?", "It’s a code from an AI company that lets Daytone use their AI. It can come from Anthropic (Claude), OpenAI or DeepSeek. You pay that company for the AI you use, on top of your plan."],
+  ["What is a credit?", "Credits pay for the AI. One credit is worth one cent, or one penny in pounds. Each step of a task uses a little, so a long task uses more than a short one."],
+  ["What if you run out?", <>Tasks wait until you add more. <Money>25</Money> buys 2,500 extra credits, and those stay until you use them. The credits in your plan start fresh each month and don’t carry over.</>],
+  ["Can you cancel?", "Yes, at any time, on your account page. Your plan then runs to the end of the month or year you have paid for."],
+];
+
+export default function Pricing() {
+  return (
+    <Read wide title="What Daytone costs" lead={<>With your own AI key, it’s <Money>{own.year}</Money> a month. With AI included, it’s <Money>{ai.year}</Money> a month. Both are prices for paying yearly.</>}>
+      <div className="prices"><Prices /></div>
+      <Outcomes />
+      <div className="asks later">
+        <h2>Good to know</h2>
+        <div><Folds asked={ASKED} /></div>
+      </div>
+    </Read>
+  );
+}

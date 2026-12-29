@@ -51,7 +51,7 @@ void main() {
   // one long, low wave with no edge, brightest where the light is passing
   vec2 p = at / size * vec2(1.6, 1.0);
   float round = turn * 6.2831853;
-  float below = p.y - 0.6 + 0.05 * cos(p.x * 2.0 - round);
+  float below = p.y - 0.6 + 0.09 * cos(p.x * 2.0 - round);
   float wave = soft(below, below < 0.0 ? 0.17 : 0.24);
   float light = 0.8 + 0.5 * sin(round + 0.6);
   float open = 0.5 + 0.5 * sin(p.x * 1.9 - round + 0.4);
@@ -66,7 +66,7 @@ void main() {
   color = vec4(c + (a - b) / 255.0, 1);
 }`;
 
-const TURN = 60; // seconds for the colours to come round
+const TURN = 28; // seconds for the colours to come round. At 60 nobody noticed it was moving
 const PAUSE = 80; // milliseconds between drawings
 
 export function Sky() {

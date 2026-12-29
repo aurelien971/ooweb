@@ -1,4 +1,6 @@
+import { CASES } from "@/lib/cases";
 import { PLANS } from "@/lib/plans";
+import { POSTS } from "@/lib/posts";
 import { SITE, WHAT } from "@/lib/site";
 
 // A plain summary for AI assistants that look for one (llmstxt.org). Google says it ignores this file.
@@ -29,9 +31,22 @@ The number is the same in US dollars, euros and pounds. Both plans have unlimite
 ## Pages
 
 - [Home](${SITE}/): what it does, a demonstration and prices
+- [What is Daytone?](${SITE}/what-is-daytone): how it works, what it works with and what it can’t do
+- [Pricing](${SITE}/pricing): both plans, AI keys and credits
+- [Questions](${SITE}/questions): short answers
+- [Careers](${SITE}/careers): open roles, with the pay for each one
+- [Get in touch](${SITE}/contact)
 - [Companies](${SITE}/enterprise): for teams
 - [Privacy](${SITE}/privacy)
 - [Terms](${SITE}/terms)
+
+## Use cases
+
+${CASES.map((c) => `- [${c.name}](${SITE}/use-cases/${c.slug}): ${c.about}`).join("\n")}
+
+## Blog
+
+${POSTS.map((p) => `- [${p.title}](${SITE}/blog/${p.slug}): ${p.about}`).join("\n")}
 `;
 
 export function GET() {
