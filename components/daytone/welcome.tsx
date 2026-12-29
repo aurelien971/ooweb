@@ -96,7 +96,7 @@ export function Welcome() {
   if (!uid) return <Waiting>Signing in</Waiting>;
 
   return (
-    <div className={step === 3 ? "ask last-one" : "ask"} data-step={step} ref={box}>
+    <div className={step === 3 ? "ask last-one" : "ask"} ref={box}>
       <Clock done={(step + 1) / STEPS} size={step === 3 ? 48 : 72} />
       <div className="asked" key={step}>
         {step === 0 && (

@@ -5,8 +5,11 @@ import { useEffect, useRef } from "react";
 // The light behind every page, drawn pixel by pixel. A screen has only about 25 shades between this black and this hint of
 // blue, so a plain gradient, or a picture of one at any size, shows them as steps. Here each pixel's colour is worked out
 // exactly and rounded up or down by chance, so neighbours average to the true colour and no step is left to see.
-// It is one still picture at the screen's own pixels: drawn again only when the page scrolls, resizes or changes colour.
-// Its colours are the page's own (--light, --sky, --glow, --lifted in daytone.css). Without WebGL the CSS gradients stay.
+// The colour is one light seen through water: deep blue opening into sky and ice blue, drifting on its own. One family on purpose.
+// Orange, rose and cream were tried on the black: anything warm that dim turns brown. The ring has the warm colours instead.
+// On the light page warmth stays clean, so a little cream sits across from the blue. It is slow, so a few drawings a second are
+// enough; none are made in a tab nobody is looking at, and it stays still for someone who asked for less movement.
+// The page's own colours come from daytone.css (--light, --glow, --warm, --lifted). Without WebGL the CSS gradients stay.
 const WHERE = `#version 300 es
 void main() { gl_Position = vec4(vec2(gl_VertexID == 1 ? 3 : -1, gl_VertexID == 2 ? 3 : -1), 0, 1); }`;
 
@@ -16,7 +19,9 @@ precision highp int;
 uniform vec2 size;     // the canvas, in real pixels
 uniform vec2 page;     // how far down the page its top is, and how tall the page is
 uniform vec4 stops[6]; // the page's own gradient: a colour and where it sits
-uniform vec4 sky;      // the hint of colour and its strength
+uniform float glow;    // how strong the hint of colour is
+uniform float warm;    // and the cream across from it
+uniform float turn;    // where the colours are in their round, 0 to 1
 uniform vec3 rings[2]; // the light inside each big ring: middle and radius
 uniform float lift;
 out vec4 color;
@@ -29,6 +34,13 @@ uvec3 scatter(uvec3 v) { // pcg3d: even, patternless noise
   return v;
 }
 
+const vec3 DEEP = vec3(0.08, 0.47, 1.0), SKY = vec3(0.24, 0.64, 1.0), ICE = vec3(0.38, 0.75, 1.0), CREAM = vec3(1.0, 0.86, 0.7);
+
+vec3 blend(vec3 a, vec3 b, float k) { // mixed as light, so the way from one to the next stays clean
+  return sqrt(mix(a * a, b * b, smoothstep(0.0, 1.0, clamp(k, 0.0, 1.0))));
+}
+float soft(float far, float wide) { return exp(-far * far / (2.0 * wide * wide)); }
+
 void main() {
   vec2 at = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y);
 
@@ -36,11 +48,16 @@ void main() {
   vec3 c = stops[0].rgb;
   for (int i = 1; i < 6; i++) c = mix(c, stops[i].rgb, clamp((down - stops[i - 1].a) / max(stops[i].a - stops[i - 1].a, 1e-5), 0.0, 1.0));
 
-  // one long, low wave: it comes up softly along its crest and fades out below (the shape of wave.svg, as a formula)
-  vec2 p = at / size * vec2(1440.0, 900.0);
-  float crest = 503.0 - 45.0 * cos(p.x * 3.14159265 / 1080.0);
-  float wave = pow(clamp((945.0 - p.y) / 565.0, 0.0, 1.0), 1.6) / (1.0 + exp((crest - p.y) / 70.0));
-  c = mix(c, sky.rgb, wave * sky.a);
+  // one long, low wave with no edge, brightest where the light is passing
+  vec2 p = at / size * vec2(1.6, 1.0);
+  float round = turn * 6.2831853;
+  float below = p.y - 0.6 + 0.05 * cos(p.x * 2.0 - round);
+  float wave = soft(below, below < 0.0 ? 0.17 : 0.24);
+  float light = 0.8 + 0.5 * sin(round + 0.6);
+  float open = 0.5 + 0.5 * sin(p.x * 1.9 - round + 0.4);
+  vec3 blue = blend(blend(DEEP, SKY, open * 2.0), ICE, open * 2.0 - 1.0);
+  c = mix(c, CREAM, warm * (1.0 - 0.75 * wave) * soft(p.x - 1.6 + light, 0.4) * soft(p.y - 0.78, 0.2));
+  c = mix(c, blue, glow * wave * (0.5 + 0.5 * soft(p.x - light, 0.45)));
 
   for (int i = 0; i < 2; i++) c = mix(c, vec3(1), lift * clamp(1.0 - distance(at, rings[i].xy) / max(rings[i].z, 1.0), 0.0, 1.0));
 
@@ -49,7 +66,8 @@ void main() {
   color = vec4(c + (a - b) / 255.0, 1);
 }`;
 
-const numbers = (color: string) => (color.match(/[\d.]+/g) || []).map(Number);
+const TURN = 60; // seconds for the colours to come round
+const PAUSE = 80; // milliseconds between drawings
 
 export function Sky() {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -73,16 +91,17 @@ export function Sky() {
       gl.linkProgram(program);
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return false;
       gl.useProgram(program);
-      at = Object.fromEntries(["size", "page", "stops", "sky", "rings", "lift"].map((name) => [name, gl.getUniformLocation(program, name)]));
+      at = Object.fromEntries(["size", "page", "stops", "glow", "warm", "turn", "rings", "lift"].map((name) => [name, gl.getUniformLocation(program, name)]));
       return true;
     };
 
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
     let ready = start();
     let waiting = 0;
-    let turning = false; // the colour is on its way to the next one
+    let rest = 0;
     let [wide, tall] = [0, 0];
     let stops = new Float32Array(24);
-    let [glow, lift] = [0, 0];
+    let [glow, warm, lift] = [0, 0, 0];
 
     // the page's colours, read once and again when it goes from light to dark
     const read = () => {
@@ -94,6 +113,7 @@ export function Sky() {
         return [(rgb >> 16) / 255, ((rgb >> 8) & 255) / 255, (rgb & 255) / 255, place ? parseFloat(place) / 100 : i / 5];
       }).flat());
       glow = parseFloat(css.getPropertyValue("--glow")) / 100;
+      warm = parseFloat(css.getPropertyValue("--warm")) / 100;
       lift = parseFloat(css.getPropertyValue("--lifted"));
     };
 
@@ -104,7 +124,6 @@ export function Sky() {
       const box = el.getBoundingClientRect();
       const dots = wide / box.width;
       const whole = day.getBoundingClientRect();
-      const [r, g, b] = numbers(getComputedStyle(el).color);
       const rings = [...day.querySelectorAll(".round")].slice(0, 2).flatMap((ring) => {
         const its = ring.getBoundingClientRect();
         return [(its.left + its.width / 2 - box.left) * dots, (its.top + its.height / 2 - box.top) * dots, its.width * 0.46 * dots];
@@ -113,12 +132,15 @@ export function Sky() {
       gl.uniform2f(at.size, wide, tall);
       gl.uniform2f(at.page, (box.top - whole.top) * dots, whole.height * dots);
       gl.uniform4fv(at.stops, stops);
-      gl.uniform4f(at.sky, r / 255, g / 255, b / 255, glow);
+      gl.uniform1f(at.glow, glow);
+      gl.uniform1f(at.warm, warm);
+      gl.uniform1f(at.turn, still.matches ? 0 : (performance.now() / 1000 / TURN) % 1);
       gl.uniform3fv(at.rings, [...rings, 0, 0, 0, 0, 0, 0].slice(0, 6));
       gl.uniform1f(at.lift, lift);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       el.classList.add("on");
-      if (turning) ask();
+      window.clearTimeout(rest);
+      if (glow && !still.matches) rest = window.setTimeout(ask, PAUSE);
     };
     const ask = () => { waiting ||= requestAnimationFrame(draw); };
 
@@ -138,25 +160,22 @@ export function Sky() {
 
     const dark = matchMedia("(prefers-color-scheme: dark)");
     const recolor = () => { read(); ask(); };
-    const turn = () => { turning = true; ask(); };
-    const settle = () => { turning = false; ask(); };
     const lost = (event: Event) => { event.preventDefault(); ready = false; el.classList.remove("on"); };
     const back = () => { ready = start(); ask(); };
     read();
     dark.addEventListener("change", recolor);
     window.addEventListener("scroll", ask, { passive: true });
-    el.addEventListener("transitionrun", turn);
-    el.addEventListener("transitionend", settle);
+    still.addEventListener("change", ask);
     el.addEventListener("webglcontextlost", lost);
     el.addEventListener("webglcontextrestored", back);
     return () => {
       cancelAnimationFrame(waiting);
+      window.clearTimeout(rest);
       sizes.disconnect();
       length.disconnect();
       dark.removeEventListener("change", recolor);
       window.removeEventListener("scroll", ask);
-      el.removeEventListener("transitionrun", turn);
-      el.removeEventListener("transitionend", settle);
+      still.removeEventListener("change", ask);
       el.removeEventListener("webglcontextlost", lost);
       el.removeEventListener("webglcontextrestored", back);
     };
