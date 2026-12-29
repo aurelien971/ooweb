@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const ASKED: Asked[] = [
   ["Which one should you pick?", "Pick Pro if you just want it to work. There is nothing else to set up. Pick Simple if you already have an AI key, or don’t mind getting one."],
   ["What is an AI key?", "It’s a code from an AI company that lets Daytone use their AI. It can come from Anthropic (Claude), OpenAI or DeepSeek. You pay that company for the AI you use, on top of your plan."],
-  ["What is a credit?", "Credits pay for the AI. One credit is worth one cent, or one penny in pounds. Each step of a task uses a little, so a long task uses more than a short one."],
+  ["What is a credit?", "Credits pay for the AI. One credit is worth one cent, or one penny in pounds. Each step of a task uses a little, so a long task uses more than a short one. A run that gets something done uses at least 5, and at least 1 for each thing it does. If there was nothing to do, you only pay for the AI it took to check."],
   ["What if you run out?", <>Tasks wait until you add more. <Money>25</Money> buys 2,500 extra credits, and those stay until you use them. The credits in your plan start fresh each month and don’t carry over.</>],
   ["Can you cancel?", "Yes, at any time, on your account page. Your plan then runs to the end of the month or year you have paid for."],
 ];

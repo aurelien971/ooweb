@@ -445,7 +445,7 @@ export function Console() {
               <section className="con-card">
                 <h2 className="con-label">Your credits cover about</h2>
                 <ul className="con-covers">
-                  <li><b>{number(Math.floor(credits / 2))}</b><span>job applications</span></li>
+                  <li><b>{number(Math.floor(credits / 5.7))}</b><span>job applications</span></li>
                   <li><b>{number(Math.floor(credits / 4))}</b><span>leads</span></li>
                   <li><b>{number(credits)}</b><span>email follow-ups</span></li>
                 </ul>

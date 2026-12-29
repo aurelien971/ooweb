@@ -69,7 +69,7 @@ export default function Terms() {
         <li>You can cancel at any time on the account page. The plan then runs to the end of the month or year you have paid for.</li>
         <li>The credits in a plan are renewed every month. Any left over do not carry over to the next month.</li>
         <li>Credits you buy as a top-up stay on your account until they are used.</li>
-        <li>Credits are used up by what your tasks send to and receive from the AI, counted for each request. Your balance on the account page goes down as they are used.</li>
+        <li>Credits are used up by what your tasks send to and receive from the AI, counted for each request. A run that completes something uses at least 5 credits, and at least 1 credit for each item it completes. A run that completes nothing uses only the AI it needed. Your balance on the account page goes down as they are used.</li>
         <li>If you turn on automatic top-up, we charge your saved card for a top-up each time your credits run low, up to the number of times a month you allow, until you turn it off.</li>
       </ul>
       <p><span className="blank">[REFUNDS: TO BE DECIDED BEFORE LAUNCH]</span></p>
