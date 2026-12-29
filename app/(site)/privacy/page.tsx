@@ -38,6 +38,7 @@ export default function Privacy() {
 
       <h2>What we collect</h2>
       <p>From the app, nothing. It has no analytics, and it works without an account. We do not know who uses it or what they use it for.</p>
+      <p>If you write to us from the Companies page, we keep what you wrote and use it only to reply to you.</p>
       <p>This website has no analytics and no advertising. The company that hosts it may keep standard server logs, such as the time of a visit and an IP address.</p>
 
       <h2>If you make an account</h2>

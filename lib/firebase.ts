@@ -32,12 +32,15 @@ export async function ask<T = Record<string, unknown>>(name: string, data?: Reco
 // Start a payment, in the currency the prices were shown in.
 export const pay = (item: string, path: string) => ask<{ url: string }>("checkout", { item, path, currency: currencyHere() });
 
-// The one thing asked before anyone is signed in: send the sign-in link. Fails with a short word, like ask().
-export async function askLink(email: string, carry: string) {
-  const response = await fetch(`${API}/signInEmail`, {
+// The two things asked before anyone is signed in. They fail with a short word, like ask().
+export const askLink = (email: string, carry: string) => askOpenly("signInEmail", { email, ...Object.fromEntries(new URLSearchParams(carry)) });
+export const enquire = (said: Record<string, string>) => askOpenly("enquire", said);
+
+async function askOpenly(name: string, data: Record<string, string>) {
+  const response = await fetch(`${API}/${name}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ data: { email, ...Object.fromEntries(new URLSearchParams(carry)) } }),
+    body: JSON.stringify({ data }),
   });
   const body = await response.json().catch(() => ({}));
   if (!response.ok || body.error) throw new Error((body.error && body.error.message) || "try-again");

@@ -1,9 +1,10 @@
 "use client";
 
 import { type FormEvent, useRef, useState } from "react";
+import { enquire } from "@/lib/firebase";
 
-// The enterprise enquiry form, in five short steps so it fits on one screen. It is not connected yet: sending
-// only shows the thank-you, nothing leaves the page. The company is taken from the work email, so it is not asked.
+// The enterprise enquiry form, in five short steps so it fits on one screen. Sending
+// keeps it on our server and emails it to us (functions/enquiry.js). The company is taken from the work email, so it is not asked.
 const SIZES = ["1–10", "11–50", "51–200", "201–1,000", "1,000+"];
 const SEATS = ["1–5", "6–25", "26–100", "100+"];
 const WHEN = ["Now", "Within 3 months", "Later this year", "Just exploring"];
@@ -14,6 +15,8 @@ const STEPS = ["About you", "Your team", "The work", "What you need", "Timing"];
 export function EnterpriseForm() {
   const [sent, setSent] = useState(false);
   const [step, setStep] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState("");
   const [apps, setApps] = useState<string[]>([]);
   const form = useRef<HTMLFormElement>(null);
   const flip = (name: string) => setApps((now) => (now.includes(name) ? now.filter((a) => a !== name) : [...now, name]));
@@ -28,13 +31,24 @@ export function EnterpriseForm() {
   const next = () => {
     if (fine()) setStep((s) => Math.min(STEPS.length - 1, s + 1));
   };
-  const send = (e: FormEvent) => {
+  const send = async (e: FormEvent) => {
     e.preventDefault();
     if (step < STEPS.length - 1) {
       next();
       return;
     }
-    if (fine()) setSent(true);
+    if (busy || !fine() || !form.current) return;
+    setBusy(true);
+    setNote("");
+    try {
+      const all = new FormData(form.current);
+      await enquire(Object.fromEntries([...new Set(all.keys())].map((name) => [name, all.getAll(name).join(", ")])));
+      setSent(true);
+    } catch (error) {
+      const word = (error as Error).message;
+      setNote(word === "bad-email" ? "That email address doesn’t look right. Go back and check it." : word === "too-many" ? "That’s a lot of messages. Try again in an hour." : "It didn’t send. Check your connection and try again.");
+    }
+    setBusy(false);
   };
 
   if (sent) {
@@ -159,11 +173,12 @@ export function EnterpriseForm() {
             Back
           </button>
         )}
-        <button className="btn" type="submit">
-          {step < STEPS.length - 1 ? "Continue" : "Send"}
+        <button className="btn" type="submit" disabled={busy}>
+          {step < STEPS.length - 1 ? "Continue" : busy ? "Sending" : "Send"}
           <svg className="icon" aria-hidden="true"><use href="#i-chevron-right" /></svg>
         </button>
       </div>
+      <p className="ent-fine" role="alert">{note}</p>
       <p className="ent-fine">We only use this to reply to you. See our <a href="/privacy">privacy policy</a>.</p>
     </form>
   );

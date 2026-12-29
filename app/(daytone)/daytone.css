@@ -212,6 +212,16 @@ h1 span { display: block; text-wrap: balance; }
 .plans .no { stroke: var(--day-4); }
 .get .go { width: 14px; height: 14px; margin: 1px -4px 0 7px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .plans .get { width: 100%; min-height: 44px; margin-top: auto; }
+/* for companies: one low line, as wide as the two cards */
+.teams { display: flex; align-items: center; gap: 24px; width: 100%; max-width: 740px; margin: -4px 0 6px; padding: 16px 20px 16px 32px; border-radius: var(--corner); text-align: left; }
+.teams h3 { font-size: 22px; line-height: 1.2; }
+.teams p { flex: 1; }
+.teams .get { flex: none; background: color-mix(in srgb, var(--ink) 9%, transparent); color: var(--ink); }
+#pricing { padding: 80px 0 24px; }
+#pricing h2 { margin-bottom: 4px; }
+#pricing .plans > div { padding: 26px 32px; }
+#pricing .plans ul { margin: 20px 0 24px; }
+#pricing .price { margin-top: 14px; }
 
 /* The MacBook: as wide as fits beside the tabs, and no taller than the screen allows */
 .mac-demo { flex: none; align-self: center; width: min(1080px, 100vw - 340px); }
@@ -262,6 +272,9 @@ section#film { padding: 76px 0 24px; }
   .plans { grid-template-columns: 1fr; gap: 14px; }
   .plans > div { padding: 24px; }
   .plans ul { gap: 9px; margin: 18px 0 22px; }
+  #pricing .plans > div { padding: 24px; }
+  .teams { flex-direction: column; align-items: flex-start; gap: 10px; margin-top: -4px; padding: 24px; }
+  .teams .get { width: 100%; min-height: 44px; margin-top: 8px; }
   .price { font-size: 44px; }
   .mac-demo { width: 100%; }
   .mac-demo .mac-room { height: 470px; }

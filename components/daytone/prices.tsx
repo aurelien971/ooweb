@@ -5,7 +5,7 @@ import { useSign } from "@/lib/currency";
 import { PLANS } from "@/lib/plans";
 import { ThinIcon } from "./thin";
 
-// The two prices, from lib/plans.ts.
+// The two prices, from lib/plans.ts, and a quiet line for companies under them.
 const BOTH = ["Unlimited tasks", "Learns by watching you once"];
 const Yes = () => <svg className="yes" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.6 3.2 3.2L13 5" /></svg>;
 const No = () => <svg className="no" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" /></svg>;
@@ -14,7 +14,8 @@ const No = () => <svg className="no" viewBox="0 0 16 16" aria-hidden="true"><pat
 export function Prices({ onPick }: { onPick?: (plan: string) => void }) {
   const [every, setEvery] = useState<"month" | "year">("year");
   const sign = useSign();
-  const go = <>Continue<svg className="go" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3.500 4.500 4.500L6 12.500" /></svg></>;
+  const chevron = <svg className="go" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3.500 4.500 4.500L6 12.500" /></svg>;
+  const go = <>Continue{chevron}</>;
   return (
     <>
       <div className="every glass small" role="group" aria-label="How often to pay" data-every={every}>
@@ -48,6 +49,13 @@ export function Prices({ onPick }: { onPick?: (plan: string) => void }) {
           </div>
         ))}
       </div>
+      {!onPick && (
+        <div className="teams glass">
+          <h3>Enterprise</h3>
+          <p className="small quiet">One invoice for your whole team, and a person to help</p>
+          <a className="get" href="/enterprise">Get in touch{chevron}</a>
+        </div>
+      )}
       <p className="small quiet">Not sure what a key is? Pick Daytone + AI.</p>
     </>
   );
