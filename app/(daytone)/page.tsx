@@ -10,7 +10,7 @@ import { Sprite } from "@/components/sprite";
 
 // The whole site is this page. The words are for a five-year-old: short, plain, about the reader and never about us.
 // Every line has to be true of the app today. The look follows brand/daytone/PURE.md.
-const DOWNLOAD = "/downloads/onlyonce.dmg";
+const DOWNLOAD = "/downloads/daytone.dmg";
 
 const STOPS: [string, string][] = [
   ["start", "Start"], ["film", "See it work"], ["jobs", "What it does"],
@@ -60,7 +60,7 @@ export default function Home() {
           <Wheel title="Give it the big, boring stuff" />
         </section>
 
-        <section id="apps" className="glow">
+        <section id="apps">
           <h2>Applies to literally anything</h2>
           <ul className="apps glass">
             {APPS.map(([name, file]) => <li key={name}><span><img src={`/assets/${file}`} width="56" height="56" alt="" loading="lazy" /></span>{name}</li>)}
@@ -76,7 +76,7 @@ export default function Home() {
           <p className="tiny quiet">Running on DeepSeek, outside its busy hours. List prices, December 2026. The AI sees only what a task needs.</p>
         </section>
 
-        <section id="pricing" className="glow">
+        <section id="pricing">
           <h2>Two simple prices</h2>
           <Prices />
         </section>

@@ -96,14 +96,14 @@ export function Welcome() {
   if (!uid) return <Waiting>Signing in</Waiting>;
 
   return (
-    <div className={step === 3 ? "ask last-one" : "ask"} ref={box}>
-      <Clock done={(step + 1) / STEPS} size={step === 3 ? 56 : 88} />
+    <div className={step === 3 ? "ask last-one" : "ask"} data-step={step} ref={box}>
+      <Clock done={(step + 1) / STEPS} size={step === 3 ? 48 : 72} />
       <div className="asked" key={step}>
         {step === 0 && (
           <form onSubmit={typed(() => next(name.trim() ? { name: name.trim() } : {}))}>
             <h1><label htmlFor="name">What should we call you?</label></h1>
             <input id="name" name="name" autoComplete="given-name" maxLength={60} placeholder="Your name" value={name} onChange={(event) => setName(event.target.value)} />
-            <button className="get" type="submit">Continue<Go /></button>
+            <div className="then">{name.trim() && <button className="get" type="submit">Continue<Go /></button>}</div>
           </form>
         )}
         {step === 1 && (
@@ -111,7 +111,7 @@ export function Welcome() {
             <h1 tabIndex={-1}>{name.trim() ? `Hi ${name.trim()}. ` : ""}What’s it for?</h1>
             <div className="picks two">
               {(["personal", "business"] as const).map((kind) => (
-                <button key={kind} type="button" className="glass" aria-pressed={use === kind} onClick={() => { setUse(kind); next({ use: kind }); }}>
+                <button key={kind} type="button" aria-pressed={use === kind} onClick={() => { setUse(kind); next({ use: kind }); }}>
                   {kind === "personal" ? "Personal" : "Business"}
                 </button>
               ))}
@@ -122,15 +122,17 @@ export function Welcome() {
           <form onSubmit={typed(() => lastQuestion(task))}>
             <h1><label htmlFor="task">Any task in mind?</label></h1>
             <input id="task" name="task" autoComplete="off" maxLength={200} placeholder="Type it here" value={task} onChange={(event) => setTask(event.target.value)} />
-            {task.trim() ? (
-              <button className="get" type="submit">Continue<Go /></button>
-            ) : (
-              <div className="picks">
-                {IDEAS[use || "personal"].map((idea) => (
-                  <button key={idea} type="button" className="glass" onClick={() => { setTask(idea); lastQuestion(idea); }}>{idea}</button>
-                ))}
-              </div>
-            )}
+            <div className="then">
+              {task.trim() ? (
+                <button className="get" type="submit">Continue<Go /></button>
+              ) : (
+                <div className="picks">
+                  {IDEAS[use || "personal"].map((idea) => (
+                    <button key={idea} type="button" onClick={() => { setTask(idea); lastQuestion(idea); }}>{idea}</button>
+                  ))}
+                </div>
+              )}
+            </div>
           </form>
         )}
         {step === 3 && (

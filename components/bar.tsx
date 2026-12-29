@@ -65,7 +65,7 @@ export function Bar() {
               Console
             </Link>
           )}
-          <a className="btn small" href="/downloads/onlyonce.dmg" download>
+          <a className="btn small" href="/downloads/daytone.dmg" download>
             <svg className="icon apple" aria-hidden="true"><use href="#i-apple"/></svg>Download
           </a>
         </div>

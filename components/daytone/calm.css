@@ -8,19 +8,22 @@
 .waiting { display: grid; justify-items: center; gap: 26px; animation: come 0.5s ease; }
 .waiting h1 { font-size: 24px; line-height: 1.4; letter-spacing: -0.01em; }
 
-.calm input { width: 100%; height: 52px; padding: 0 20px; border: 0; border-radius: var(--corner); outline: 0; background: color-mix(in srgb, var(--ink) 6%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 9%, transparent); color: inherit; font: inherit; text-align: center; transition: box-shadow 0.2s ease; }
-.calm input::placeholder { color: color-mix(in srgb, var(--ink) 58%, transparent); opacity: 1; }
-.calm input:focus { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 42%, transparent); }
+/* An answer is written straight on the page: no box, only a hairline that lights up. The question above says what goes here, so the hint leaves when the cursor comes. */
+.calm input { width: 100%; height: 48px; padding: 0; border: 0; border-radius: 0; outline: 0; background: center bottom / 100% 1px no-repeat; background-image: linear-gradient(color-mix(in srgb, var(--ink) 20%, transparent), color-mix(in srgb, var(--ink) 20%, transparent)); color: inherit; caret-color: var(--ink); font: inherit; font-size: 20px; font-weight: 300; text-align: center; }
+.calm input::placeholder { color: color-mix(in srgb, var(--ink) 60%, transparent); opacity: 1; }
+.calm input:focus { background-image: linear-gradient(color-mix(in srgb, var(--ink) 50%, transparent), color-mix(in srgb, var(--ink) 50%, transparent)); }
+.calm input:focus::placeholder { color: transparent; }
 .calm input:-webkit-autofill { -webkit-text-fill-color: var(--ink); transition: background-color 9999s; }
-.calm .get { min-height: 44px; }
+.calm .get { min-height: 40px; }
 .calm .get:disabled { opacity: 0.6; }
 
 /* signing in */
 .sign { display: grid; justify-items: center; gap: 14px; width: 320px; max-width: 100%; animation: come 0.4s ease; }
-.sign h1 { margin-bottom: 14px; }
+.sign h1 { margin-bottom: 14px; font-size: 32px; }
 .sign form { display: grid; gap: 14px; width: 100%; }
-.sign .get { width: 100%; }
-.sign .google { gap: 10px; background: color-mix(in srgb, var(--ink) 9%, transparent); color: var(--ink); }
+.sign form .get { justify-self: center; margin-top: 14px; }
+.sign .google { gap: 10px; background: none; color: var(--ink); }
+.sign .google:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
 .sign .google svg { width: 17px; height: 17px; }
 .sign .said { min-height: 1.5em; color: color-mix(in srgb, var(--ink) 66%, transparent); }
 .sign .said.wrong { color: var(--ink); }
@@ -35,16 +38,16 @@
 .asked { display: grid; justify-items: center; width: 100%; margin-top: 30px; animation: asked 0.55s cubic-bezier(0.2, 0.7, 0.2, 1); }
 @keyframes asked { from { opacity: 0; transform: translateY(18px); } }
 .asked > form { display: grid; justify-items: center; width: 100%; }
-.asked input { max-width: 400px; }
-.asked .picks { max-width: 460px; }
-.asked h1 { margin-bottom: 26px; }
-.asked form .get { margin-top: 18px; }
-.picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
-.picks button { min-height: 42px; padding: 0 18px; border: 0; border-radius: var(--corner); color: inherit; font: inherit; font-size: 15px; font-weight: 400; cursor: pointer; transition: transform 0.2s ease, background-color 0.2s ease; }
-.picks button:hover { background-color: color-mix(in srgb, var(--ink) 8%, transparent); }
-.picks button:active { transform: scale(0.98); }
-.picks.two { gap: 14px; margin-top: 0; }
-.picks.two button { width: 180px; height: 92px; font-size: 20px; font-weight: 300; }
+.asked input { max-width: 300px; font-size: 24px; }
+.asked h1 { margin-bottom: 26px; font-size: 32px; }
+.asked .then { display: grid; place-items: center; min-height: 44px; margin-top: 24px; }
+/* choices are words, not boxes */
+.picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 8px; }
+.picks button { min-height: 44px; padding: 0 12px; border: 0; background: none; color: color-mix(in srgb, var(--ink) 72%, transparent); font: inherit; font-size: 16px; cursor: pointer; transition: color 0.2s ease; }
+.picks button:hover, .picks button[aria-pressed="true"] { color: var(--ink); }
+.picks.two { align-content: start; gap: 28px; min-height: 116px; } /* as tall as the other questions, so the clock never jumps */
+.picks.two button { min-height: 56px; padding: 0 16px; color: var(--ink); font-size: 24px; font-weight: 300; transition: opacity 0.2s ease; }
+.picks.two:hover button:not(:hover) { opacity: 0.5; }
 .ask-foot { display: flex; gap: 12px; margin-top: 26px; }
 .calm .plain, .ask-foot button { padding: 10px 14px; border: 0; background: none; color: color-mix(in srgb, var(--ink) 66%, transparent); font: inherit; cursor: pointer; }
 .calm .plain:hover, .ask-foot button:hover { color: var(--ink); }
@@ -66,6 +69,6 @@
   .calm > main { padding-bottom: 48px; }
   .calm h1 { font-size: 28px; }
   .waiting h1 { font-size: 22px; }
-  .picks.two { width: 100%; }
-  .picks.two button { flex: 1; width: auto; }
+  .picks { max-width: 320px; }
+  .picks.two { gap: 12px; }
 }

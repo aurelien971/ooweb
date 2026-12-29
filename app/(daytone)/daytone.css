@@ -152,13 +152,20 @@ h1 span { display: block; text-wrap: balance; }
 @keyframes caret { 50% { opacity: 0; } }
 
 
-/* Glass: a clear pane with a lit top edge. No backdrop blur: what is behind is already soft, and blurring it again only makes its colours step. .glow puts soft light from the ring's colours behind it, so there is something to see through it. */
+/* Glass: a clear pane with a lit top edge. No backdrop blur: what is behind is already soft, and blurring it again only makes its colours step. */
 .glass { background: linear-gradient(160deg, var(--glass-1), var(--glass-2)); box-shadow: inset 0 0 0 1px var(--glass-rim), inset 0 1px 0 var(--glass-top), 0 24px 60px -28px var(--glass-shade); }
 .day { --glass-1: rgb(255 255 255 / 0.62); --glass-2: rgb(255 255 255 / 0.3); --glass-rim: rgb(255 255 255 / 0.55); --glass-top: rgb(255 255 255 / 0.9); --glass-shade: rgb(70 50 90 / 0.28); --glow: 0%; }
 @media (prefers-color-scheme: dark) { .day { --glass-1: rgb(255 255 255 / 0.05); --glass-2: rgb(255 255 255 / 0.025); --glass-rim: rgb(255 255 255 / 0.08); --glass-top: rgb(255 255 255 / 0.1); --glass-shade: rgb(0 0 0 / 0.7); --glow: 16%; } }
-.glow { isolation: isolate; }
-/* a hint of blue on the black page, under a tenth of its strength once softened, with no edge to it (public/daytone/wave.svg). None on the light page: blue turns its cream grey. */
-.glow::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none; opacity: var(--glow); background: #3f86ff; -webkit-mask: url("/daytone/wave.svg") center / 100% 100% no-repeat; mask: url("/daytone/wave.svg") center / 100% 100% no-repeat; }
+/* A hint of colour behind every screen, under a tenth of its strength once softened, with no edge to it (public/daytone/wave.svg). It stays put
+   while the page moves and goes from blue towards rose and back, a section at a time. None on the light page: its own colours already do this. */
+.day { --sky: #3f86ff; isolation: isolate; }
+.day::before { content: ""; position: fixed; z-index: -1; inset: 0; pointer-events: none; opacity: var(--glow); background-color: var(--sky); transition: background-color 1.4s ease; -webkit-mask: url("/daytone/wave.svg") center / 100% 100% no-repeat; mask: url("/daytone/wave.svg") center / 100% 100% no-repeat; }
+.day:has(.rail a:nth-of-type(2)[aria-current], [data-step="1"]) { --sky: #5f6bff; }
+.day:has(.rail a:nth-of-type(3)[aria-current], [data-step="2"]) { --sky: #8a5cf6; }
+.day:has(.rail a:nth-of-type(4)[aria-current], [data-step="3"]) { --sky: #b655d8; }
+.day:has(.rail a:nth-of-type(5)[aria-current]) { --sky: #d9539c; }
+.day:has(.rail a:nth-of-type(6)[aria-current]) { --sky: #8a5cf6; }
+@media (prefers-reduced-motion: reduce) { .day::before { transition: none; } }
 
 /* The apps, laid out like a Mac's own Launchpad: every icon the same size and shape, its name under it */
 .apps { display: grid; grid-template-columns: repeat(10, 1fr); gap: 28px 0; width: 100%; margin: 14px 0 0; padding: 38px 22px 34px; border-radius: 14px; list-style: none; font-size: 13px; font-weight: 400; line-height: 1.3; }
