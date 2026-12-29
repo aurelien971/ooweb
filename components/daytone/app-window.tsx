@@ -38,7 +38,6 @@ export function AppWindow({ at, task, note, live, sub, children }: { at?: string
             <span className="d-head">Recent tasks</span>
             <span className={at || sub?.on ? "d-row d-task" : "d-row d-task on"}><span>{task}{note && <small>{note}</small>}</span>{live && <i />}</span>
             {sub && <span className={sub.on ? "d-row d-task d-under on" : "d-row d-task d-under"}><b>↳</b><span>{sub.name}</span>{sub.live && <i />}</span>}
-            <span className="d-row d-all">All tasks<Glyph name="right" /></span>
           </>
         )}
         <span className="d-row"><Glyph name="gear" />Settings</span>

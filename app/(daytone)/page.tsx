@@ -15,8 +15,7 @@ import { FACTS } from "@/lib/site";
 const DOWNLOAD = "/downloads/daytone.dmg";
 
 const STOPS: [string, string][] = [
-  ["start", "Start"], ["film", "See it work"], ["jobs", "What it does"],
-  ["apps", "Your apps"], ["private", "Why Daytone"], ["pricing", "Pricing"], ["end", "Download"],
+  ["start", "Start"], ["film", "Demo"], ["examples", "Examples"], ["private", "Why Daytone"], ["pricing", "Pricing"],
 ];
 
 // Why pick it, each readable in half a second. A task asks before it sends, orders or pays until its owner turns that off.
@@ -60,15 +59,12 @@ export default function Home() {
           <p className="small">Job hunting is just the example.</p>
         </section>
 
-        <section id="jobs">
-          <Wheel title="Give it the big, boring stuff" />
-        </section>
-
-        <section id="apps">
-          <h2>Applies to literally anything</h2>
-          <ul className="apps glass">
-            {APPS.map(([name, file]) => <li key={name}><span><img src={`/assets/${file}`} width="56" height="56" alt="" loading="lazy" /></span>{name}</li>)}
-          </ul>
+        <section id="examples">
+          <Wheel title="Applies to literally anything">
+            <ul className="apps glass" aria-label="Apps it can use">
+              {APPS.map(([name, file]) => <li key={name} title={name}><img src={`/assets/${file}`} width="42" height="42" alt={name} loading="lazy" /></li>)}
+            </ul>
+          </Wheel>
         </section>
 
         <section id="private">

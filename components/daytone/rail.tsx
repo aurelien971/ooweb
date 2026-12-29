@@ -9,7 +9,7 @@ export function Rail({ stops }: { stops: [id: string, name: string][] }) {
   useEffect(() => {
     // the section under the middle of the window is the one being read
     const watch = new IntersectionObserver((entries) => {
-      const here = entries.find((e) => e.isIntersecting);
+      const here = entries.filter((e) => e.isIntersecting).at(-1); // the newest: a quick jump can bring several at once
       if (here) setNow(stops.findIndex(([id]) => id === here.target.id));
     }, { rootMargin: "-50% 0px -50% 0px" });
     stops.forEach(([id]) => { const el = document.getElementById(id); if (el) watch.observe(el); });
