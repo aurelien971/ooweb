@@ -48,6 +48,7 @@ export default function Privacy() {
         <li>how you signed in: with Google, or with a link sent to your email</li>
         <li>when the account was made and when you last signed in</li>
         <li>if you sign in with Google, the name and profile picture Google gives us with your address</li>
+        <li>what you choose to tell us when you join: what to call you, whether it is for you or for work, and a task you have in mind. You can skip all three</li>
       </ul>
       <p>Sign-in is handled by Google Firebase Authentication, which stores these details for us. There is no password. To keep you signed in, a sign-in token is kept in your browser’s storage for this website.</p>
       <p>If you pay for a plan or for credits, the payment is handled by Stripe. We do not see or keep your card details. With your account we keep your plan, your credits, and a record of your payments, of changes to your credits, and of sign-ins and changes you make on the account page.</p>

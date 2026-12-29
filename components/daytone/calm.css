@@ -1,0 +1,71 @@
+/* Signing in and the welcome (calm.tsx): one thing in the middle, nothing round it */
+.calm { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+.calm > header { flex: none; display: flex; align-items: center; height: 64px; padding: 0 32px; }
+.calm > header a { padding: 12px 0; }
+.calm > header img { display: block; width: 140px; height: auto; }
+.calm > main { flex: 1; display: grid; place-items: center; padding: 16px 24px 80px; }
+.calm h1 { outline: none; }
+.waiting { display: grid; justify-items: center; gap: 26px; animation: come 0.5s ease; }
+.waiting h1 { font-size: 24px; line-height: 1.4; letter-spacing: -0.01em; }
+
+.calm input { width: 100%; height: 52px; padding: 0 20px; border: 0; border-radius: var(--corner); outline: 0; background: color-mix(in srgb, var(--ink) 6%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 9%, transparent); color: inherit; font: inherit; text-align: center; transition: box-shadow 0.2s ease; }
+.calm input::placeholder { color: color-mix(in srgb, var(--ink) 58%, transparent); opacity: 1; }
+.calm input:focus { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 42%, transparent); }
+.calm input:-webkit-autofill { -webkit-text-fill-color: var(--ink); transition: background-color 9999s; }
+.calm .get { min-height: 44px; }
+.calm .get:disabled { opacity: 0.6; }
+
+/* signing in */
+.sign { display: grid; justify-items: center; gap: 14px; width: 320px; max-width: 100%; animation: come 0.4s ease; }
+.sign h1 { margin-bottom: 14px; }
+.sign form { display: grid; gap: 14px; width: 100%; }
+.sign .get { width: 100%; }
+.sign .google { gap: 10px; background: color-mix(in srgb, var(--ink) 9%, transparent); color: var(--ink); }
+.sign .google svg { width: 17px; height: 17px; }
+.sign .said { min-height: 1.5em; color: color-mix(in srgb, var(--ink) 66%, transparent); }
+.sign .said.wrong { color: var(--ink); }
+.sign strong { display: block; font-weight: 500; overflow-wrap: anywhere; }
+
+.sign .thin { width: 40px; height: 40px; margin: 0 0 6px; fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+.sign .plain { margin-top: 10px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* the welcome, a question at a time */
+.ask { display: grid; justify-items: center; width: 100%; }
+.asked { display: grid; justify-items: center; width: 100%; margin-top: 30px; animation: asked 0.55s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes asked { from { opacity: 0; transform: translateY(18px); } }
+.asked > form { display: grid; justify-items: center; width: 100%; }
+.asked input { max-width: 400px; }
+.asked .picks { max-width: 460px; }
+.asked h1 { margin-bottom: 26px; }
+.asked form .get { margin-top: 18px; }
+.picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+.picks button { min-height: 42px; padding: 0 18px; border: 0; border-radius: var(--corner); color: inherit; font: inherit; font-size: 15px; font-weight: 400; cursor: pointer; transition: transform 0.2s ease, background-color 0.2s ease; }
+.picks button:hover { background-color: color-mix(in srgb, var(--ink) 8%, transparent); }
+.picks button:active { transform: scale(0.98); }
+.picks.two { gap: 14px; margin-top: 0; }
+.picks.two button { width: 180px; height: 92px; font-size: 20px; font-weight: 300; }
+.ask-foot { display: flex; gap: 12px; margin-top: 26px; }
+.calm .plain, .ask-foot button { padding: 10px 14px; border: 0; background: none; color: color-mix(in srgb, var(--ink) 66%, transparent); font: inherit; cursor: pointer; }
+.calm .plain:hover, .ask-foot button:hover { color: var(--ink); }
+.asked .plans { margin-top: 24px; }
+.asked .plans + p { margin-top: 14px; }
+
+/* the plans are tall: everything round them closes up, so they fit a laptop with "Not now" in sight */
+.last-one .asked { margin-top: 16px; }
+.last-one .asked h1 { margin-bottom: 16px; }
+.last-one .plans { margin-top: 16px; }
+.last-one .plans > div { padding: 26px 28px; }
+.last-one .price { margin-top: 14px; }
+.last-one .plans ul { margin: 18px 0 24px; }
+.last-one .ask-foot { margin-top: 6px; }
+.calm > main:has(.last-one) { padding: 0 24px 16px; }
+
+@media (max-width: 640px) {
+  .calm > header { justify-content: center; }
+  .calm > main { padding-bottom: 48px; }
+  .calm h1 { font-size: 28px; }
+  .waiting h1 { font-size: 22px; }
+  .picks.two { width: 100%; }
+  .picks.two button { flex: 1; width: auto; }
+}

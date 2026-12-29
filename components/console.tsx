@@ -5,9 +5,11 @@ import { type Timestamp, collection, doc, getDoc, getDocs, getFirestore, limit, 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { Waiting } from "@/components/clock";
 import { inSign } from "@/lib/currency";
 import { app, ask, auth, pay, remember } from "@/lib/firebase";
 import { carried, openApp, pickedPlan } from "@/lib/mac-app";
+import { needsWelcome } from "@/lib/welcome";
 
 // The console: everything about an account in one place. Overview, Usage, Plan and billing, Settings.
 // It only ever reads the account (functions/billing.js writes it); buttons ask the server to act.
@@ -17,6 +19,7 @@ type Mine = {
   email?: string;
   name?: string | null;
   photo?: string | null;
+  welcome?: { name?: string };
   providers?: string[];
   createdAt?: Timestamp;
   lastSeenAt?: Timestamp;
@@ -259,7 +262,13 @@ export function Console() {
           setNote(WORDS[(error as Error).message] || "The payment page did not open. Try again.");
         }
       }
+      // Someone new meets the welcome first, never an empty console.
+      const isNew = !paid && !/[?&]app=1/.test(location.search) && needsWelcome(who.uid);
       await load(who);
+      if (await isNew) {
+        router.replace("/welcome");
+        return;
+      }
       setNow(Date.now());
       setReady(true);
       // Tell the server who is here: it makes the account the first time and notes the sign-in.
@@ -346,7 +355,7 @@ export function Console() {
   const usedMonth = lines.filter((l) => l.kind === "spend" && thisMonth(now, l.at)).reduce((a, l) => a + Math.abs(l.credits), 0);
   const addedMonth = lines.filter((l) => l.credits > 0 && thisMonth(now, l.at)).reduce((a, l) => a + l.credits, 0);
   const runsMonth = lines.filter((l) => l.kind === "spend" && thisMonth(now, l.at)).length;
-  const first = (me.name || "").trim().split(/\s+/)[0] || (me.email || "").split("@")[0] || "";
+  const first = me.welcome?.name || (me.name || "").trim().split(/\s+/)[0] || (me.email || "").split("@")[0] || "";
   const hour = now ? new Date(now).getHours() : 12;
   const hello = !now ? "Hello" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
   const email = me.email || user?.email || "";
@@ -365,11 +374,7 @@ export function Console() {
   if (leaving || picked) {
     return (
       <main id="main" className="sign">
-        <div className="sign-card">
-          <img src="/daytone/mark-on-dark.svg" width="56" height="56" alt="" />
-          <h1>Redirecting you to checkout</h1>
-          <p className="sub" role="status">One moment.</p>
-        </div>
+        <Waiting>Taking you to checkout</Waiting>
       </main>
     );
   }

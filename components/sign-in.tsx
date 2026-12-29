@@ -12,11 +12,14 @@ import {
 } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { ThinIcon } from "@/components/daytone/thin";
+import { Waiting } from "@/components/clock";
 import { askLink, auth, pay, remember } from "@/lib/firebase";
 import { carried, openApp, pickedPlan } from "@/lib/mac-app";
+import { needsWelcome } from "@/lib/welcome";
 
 const KEPT_EMAIL = "oo-email";
-const USUAL = "We’ll email you a link. No password.";
+const USUAL = "";
 const WORDS: Record<string, string> = {
   "auth/invalid-email": "That email address does not look right.",
   "auth/missing-email": "Type your email address first.",
@@ -32,6 +35,16 @@ const WORDS: Record<string, string> = {
 };
 const QUIET = ["auth/popup-closed-by-user", "auth/cancelled-popup-request", "auth/user-cancelled"];
 
+// How someone got here, known only in the browser: through the emailed link, already signed in, or neither.
+const arrival = () => {
+  try {
+    if (new URLSearchParams(location.search).get("oobCode") && localStorage.getItem(KEPT_EMAIL)) return "link";
+    return localStorage.getItem("oo-in") === "1" ? (pickedPlan() ? "paying" : "in") : "";
+  } catch {
+    return "";
+  }
+};
+
 // An emailed link works once, so finishing a sign-in must never be tried twice for the same address.
 let finishing = "";
 
@@ -46,20 +59,13 @@ export function SignIn() {
   const [app, setApp] = useState<"" | "done" | "failed">("");
   const [who, setWho] = useState<User | null>(null);
   const input = useRef<HTMLInputElement>(null);
-  // Someone signed in who picked a plan sees one calm screen from the click to Stripe, never the form or the console.
+  // What is on its way, said on one calm screen, so the form never flashes past someone who does not need it: a link just
+  // opened from the email, someone already signed in, someone on the way to pay.
+  const [entering, setEntering] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [out, setOut] = useState(false);
-  const going = useSyncExternalStore(
-    () => () => {},
-    () => {
-      try {
-        return !!pickedPlan() && localStorage.getItem("oo-in") === "1";
-      } catch {
-        return false;
-      }
-    },
-    () => false,
-  );
+  const [stuck, setStuck] = useState(false);
+  const here = useSyncExternalStore(() => () => {}, arrival, () => "loading");
 
   const fail = (error: unknown) => {
     const code = (error as { code?: string }).code || "";
@@ -80,6 +86,7 @@ export function SignIn() {
       }
     } catch (error) {
       setBusy(false);
+      setStuck(true);
       setConfirming(false);
       window.history.replaceState(null, "", location.pathname + carried());
       fail(error);
@@ -98,12 +105,25 @@ export function SignIn() {
     // A plan was picked on the pricing cards: the console takes it straight to Stripe.
     const plan = pickedPlan();
     // Already signed in, or just became so: go to the account, or back to the app.
-    const stop = onAuthStateChanged(auth(), (user) => {
+    const since = performance.now();
+    const stop = onAuthStateChanged(auth(), async (user) => {
       if (!user) {
         setOut(true);
         return;
       }
       remember(true);
+      setStuck(false);
+      setEntering(true);
+      // Someone new is welcomed first: a few questions, then the plan. Someone from the app goes back to it.
+      if (!fromApp) {
+        const isNew = await needsWelcome(user.uid);
+        // long enough to be read, so the screen does not blink
+        await new Promise((go) => setTimeout(go, Math.max(0, 1000 - (performance.now() - since))));
+        if (isNew) {
+          router.replace(`/welcome${carried()}`);
+          return;
+        }
+      }
       if (plan) {
         setLeaving(true);
         // remembered across the trip to Stripe, so a payment goes back to the app
@@ -127,6 +147,7 @@ export function SignIn() {
         return;
       }
       if (fromApp) {
+        setEntering(false);
         setBusy(true);
         setWho(user);
         openApp(user)
@@ -212,26 +233,21 @@ export function SignIn() {
     window.setTimeout(() => input.current?.focus(), 0);
   };
 
-  if (leaving || (going && !out)) {
-    return (
-      <div className="sign-card">
-        <img src="/daytone/mark-on-dark.svg" width="56" height="56" alt="" />
-        <h1>Redirecting you to checkout</h1>
-        <p className="sub" role="status">One moment.</p>
-      </div>
-    );
+  if (here === "loading") return null;
+  if (!app && !stuck) {
+    if (leaving || (here === "paying" && !out)) return <Waiting>Taking you to checkout</Waiting>;
+    if (entering || here === "link" || (here === "in" && !out)) return <Waiting>Signing in</Waiting>;
   }
 
   if (app === "done" || app === "failed") {
     return (
-      <div className="sign-card">
-        <img src="/daytone/mark-on-dark.svg" width="56" height="56" alt="" />
+      <div className="sign">
         <h1>{app === "done" ? "Back to Daytone" : "That did not work"}</h1>
-        <p className="sub">
+        <p>
           {app === "done" ? "You are signed in. If your browser asks, let it open Daytone." : "Open Daytone on your Mac and press Sign in again."}
         </p>
         {app === "done" && who && (
-          <button className="btn wide" type="button" onClick={() => void openApp(who).catch(() => setApp("failed"))}>
+          <button className="get" type="button" onClick={() => void openApp(who).catch(() => setApp("failed"))}>
             Open Daytone
           </button>
         )}
@@ -241,17 +257,13 @@ export function SignIn() {
 
   if (sentTo) {
     return (
-      <div className="sign-card">
-        <span className="step-icon">
-          <svg className="icon" aria-hidden="true">
-            <use href="#i-mail" />
-          </svg>
-        </span>
-        <h1>Check your inbox</h1>
-        <p className="sub">
-          We sent a sign-in link to <strong>{sentTo}</strong>. Open it in this browser.
+      <div className="sign">
+        <ThinIcon name="mail" />
+        <h1>Check your email</h1>
+        <p>
+          The link is on its way to <strong>{sentTo}</strong>
         </p>
-        <button className="quiet" type="button" onClick={again}>
+        <button className="plain small" type="button" onClick={again}>
           Use a different email
         </button>
       </div>
@@ -259,54 +271,44 @@ export function SignIn() {
   }
 
   return (
-    <div className="sign-card">
-      <img src="/daytone/mark-on-dark.svg" width="56" height="56" alt="" />
+    <div className="sign">
       <h1>{confirming ? "Confirm your email" : "Sign in"}</h1>
-      <p className="sub">One account for this website and the app.</p>
-
-      <form className={busy ? "prompt busy" : "prompt"} onSubmit={submit} noValidate>
+      {!confirming && (
+        <button className="get google" type="button" onClick={google} disabled={busy}>
+          <svg viewBox="0 0 18 18" aria-hidden="true">
+            <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z" />
+            <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z" />
+            <path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" />
+            <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z" />
+          </svg>
+          Continue with Google
+        </button>
+      )}
+      <form onSubmit={submit} noValidate>
         <label className="sr-only" htmlFor="email">
           Your email
         </label>
-        <div className="prompt-box">
-          <input
-            ref={input}
-            id="email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            inputMode="email"
-            autoCapitalize="off"
-            spellCheck={false}
-            placeholder="Your email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            required
-          />
-          <button className="send" type="submit" aria-label="Email me a sign-in link">
-            <svg className="icon" aria-hidden="true">
-              <use href="#i-arrow-right" />
-            </svg>
-          </button>
-        </div>
+        <input
+          ref={input}
+          id="email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          inputMode="email"
+          autoCapitalize="off"
+          spellCheck={false}
+          placeholder="Your email"
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          required
+        />
+        <button className="get" type="submit" disabled={busy}>
+          {confirming ? "Continue" : "Email me a link"}
+        </button>
       </form>
-      <p className={note.wrong ? "fine wrong" : "fine"} role="status">
+      <p className={note.wrong ? "said small wrong" : "said small"} role="status">
         {note.text}
       </p>
-
-      <p className="or">
-        <span>or</span>
-      </p>
-
-      <button className="btn line wide" type="button" onClick={google} disabled={busy}>
-        <svg className="glyph" viewBox="0 0 18 18" aria-hidden="true">
-          <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z" />
-          <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z" />
-          <path fill="#FBBC05" d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" />
-          <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z" />
-        </svg>
-        Continue with Google
-      </button>
     </div>
   );
 }

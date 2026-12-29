@@ -20,7 +20,7 @@
   --spring: cubic-bezier(0.2, 0.9, 0.25, 1.15);
 }
 @media (prefers-color-scheme: dark) {
-  :root { --ink: #ffffff; --paper: #000000; --light: linear-gradient(to bottom, #08090d, #0b0c13 28%, #0e0c13 52%, #110c10 76%, #130e0e); --dawn: #08090d; --lift: rgb(255 255 255 / 0.07); --mark: #3f3f46; --day-1: #FFC83D; --day-2: #FFAE3A; --day-3: #FF8F3E; --day-4: #FF7048; --day-5: #FF5277; --day-6: #CF58B8; --day-7: #7F66E0; --day-8: #5C78F0; --day-9: #4F96FA; --day-10: #6FB6FA; --day-11: #B9A6F2; --day-12: #FFA3B2; }
+  :root { --ink: #ffffff; --paper: #000000; --light: #060608; --dawn: #060608; --lift: rgb(255 255 255 / 0.07); --mark: #3f3f46; --day-1: #FFC83D; --day-2: #FFAE3A; --day-3: #FF8F3E; --day-4: #FF7048; --day-5: #FF5277; --day-6: #CF58B8; --day-7: #7F66E0; --day-8: #5C78F0; --day-9: #4F96FA; --day-10: #6FB6FA; --day-11: #B9A6F2; --day-12: #FFA3B2; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -45,7 +45,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--d); outline-off
 h1, h2 { font-size: 38px; line-height: 1.2; letter-spacing: -0.02em; }
 h2 { margin-bottom: 18px; }
 .small { font-size: 15px; font-weight: 400; }
-.get { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 20px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 15px; font-weight: 400; }
+.get { border: 0; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 20px; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 15px; font-weight: 400; }
 .get .apple { width: 15px; height: 15px; margin: -2px 7px 0 -2px; fill: currentColor; stroke: none; }
 .link { text-decoration: underline; text-underline-offset: 4px; }
 
@@ -154,14 +154,11 @@ h1 span { display: block; text-wrap: balance; }
 
 /* Glass: a clear pane with a lit top edge. No backdrop blur: what is behind is already soft, and blurring it again only makes its colours step. .glow puts soft light from the ring's colours behind it, so there is something to see through it. */
 .glass { background: linear-gradient(160deg, var(--glass-1), var(--glass-2)); box-shadow: inset 0 0 0 1px var(--glass-rim), inset 0 1px 0 var(--glass-top), 0 24px 60px -28px var(--glass-shade); }
-.day { --glass-1: rgb(255 255 255 / 0.62); --glass-2: rgb(255 255 255 / 0.3); --glass-rim: rgb(255 255 255 / 0.55); --glass-top: rgb(255 255 255 / 0.9); --glass-shade: rgb(70 50 90 / 0.28); --glow: 20%; }
-@media (prefers-color-scheme: dark) { .day { --glass-1: rgb(255 255 255 / 0.11); --glass-2: rgb(255 255 255 / 0.045); --glass-rim: rgb(255 255 255 / 0.07); --glass-top: rgb(255 255 255 / 0.2); --glass-shade: rgb(0 0 0 / 0.7); --glow: 21%; } }
+.day { --glass-1: rgb(255 255 255 / 0.62); --glass-2: rgb(255 255 255 / 0.3); --glass-rim: rgb(255 255 255 / 0.55); --glass-top: rgb(255 255 255 / 0.9); --glass-shade: rgb(70 50 90 / 0.28); --glow: 0%; }
+@media (prefers-color-scheme: dark) { .day { --glass-1: rgb(255 255 255 / 0.05); --glass-2: rgb(255 255 255 / 0.025); --glass-rim: rgb(255 255 255 / 0.08); --glass-top: rgb(255 255 255 / 0.1); --glass-shade: rgb(0 0 0 / 0.7); --glow: 16%; } }
 .glow { isolation: isolate; }
-/* every light fades along a soft curve and is gone before the edge of its box, so neither the middle nor an edge shows */
-.glow::before { content: ""; position: absolute; z-index: -1; inset: 0 -24%; pointer-events: none; background:
-  radial-gradient(28% 46% at 29% 47%, color-mix(in srgb, var(--day-10) calc(var(--glow) * 1), transparent) 0%, color-mix(in srgb, var(--day-10) calc(var(--glow) * 0.96), transparent) 12%, color-mix(in srgb, var(--day-10) calc(var(--glow) * 0.85), transparent) 24%, color-mix(in srgb, var(--day-10) calc(var(--glow) * 0.69), transparent) 36%, color-mix(in srgb, var(--day-10) calc(var(--glow) * 0.5), transparent) 48%, color-mix(in srgb, var(--day-10) calc(var(--glow) * 0.32), transparent) 60%, color-mix(in srgb, var(--day-10) calc(var(--glow) * 0.17), transparent) 72%, color-mix(in srgb, var(--day-10) calc(var(--glow) * 0.06), transparent) 84%, transparent 100%),
-  radial-gradient(28% 46% at 50% 53%, color-mix(in srgb, var(--day-11) calc(var(--glow) * 1), transparent) 0%, color-mix(in srgb, var(--day-11) calc(var(--glow) * 0.96), transparent) 12%, color-mix(in srgb, var(--day-11) calc(var(--glow) * 0.85), transparent) 24%, color-mix(in srgb, var(--day-11) calc(var(--glow) * 0.69), transparent) 36%, color-mix(in srgb, var(--day-11) calc(var(--glow) * 0.5), transparent) 48%, color-mix(in srgb, var(--day-11) calc(var(--glow) * 0.32), transparent) 60%, color-mix(in srgb, var(--day-11) calc(var(--glow) * 0.17), transparent) 72%, color-mix(in srgb, var(--day-11) calc(var(--glow) * 0.06), transparent) 84%, transparent 100%),
-  radial-gradient(28% 46% at 71% 47%, color-mix(in srgb, var(--day-12) calc(var(--glow) * 1), transparent) 0%, color-mix(in srgb, var(--day-12) calc(var(--glow) * 0.96), transparent) 12%, color-mix(in srgb, var(--day-12) calc(var(--glow) * 0.85), transparent) 24%, color-mix(in srgb, var(--day-12) calc(var(--glow) * 0.69), transparent) 36%, color-mix(in srgb, var(--day-12) calc(var(--glow) * 0.5), transparent) 48%, color-mix(in srgb, var(--day-12) calc(var(--glow) * 0.32), transparent) 60%, color-mix(in srgb, var(--day-12) calc(var(--glow) * 0.17), transparent) 72%, color-mix(in srgb, var(--day-12) calc(var(--glow) * 0.06), transparent) 84%, transparent 100%); }
+/* a hint of blue on the black page, under a tenth of its strength once softened, with no edge to it (public/daytone/wave.svg). None on the light page: blue turns its cream grey. */
+.glow::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); pointer-events: none; opacity: var(--glow); background: #3f86ff; -webkit-mask: url("/daytone/wave.svg") center / 100% 100% no-repeat; mask: url("/daytone/wave.svg") center / 100% 100% no-repeat; }
 
 /* The apps, laid out like a Mac's own Launchpad: every icon the same size and shape, its name under it */
 .apps { display: grid; grid-template-columns: repeat(10, 1fr); gap: 28px 0; width: 100%; margin: 14px 0 0; padding: 38px 22px 34px; border-radius: 14px; list-style: none; font-size: 13px; font-weight: 400; line-height: 1.3; }
