@@ -49,8 +49,8 @@ export function Bar() {
           <span className="links" aria-hidden="true" />
         ) : (
           <nav className="links" aria-label="Sections">
-            <Link href="/#how">How it works</Link>
-            <Link href="/#privacy">Privacy</Link>
+            <Link href="/#film">How it works</Link>
+            <Link href="/#private">Privacy</Link>
             <Link href="/#pricing">Pricing</Link>
           </nav>
         )}

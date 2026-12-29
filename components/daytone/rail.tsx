@@ -7,13 +7,18 @@ export function Rail({ stops }: { stops: [id: string, name: string][] }) {
   const [now, setNow] = useState(0);
 
   useEffect(() => {
-    // the section under the middle of the window is the one being read
-    const watch = new IntersectionObserver((entries) => {
-      const here = entries.filter((e) => e.isIntersecting).at(-1); // the newest: a quick jump can bring several at once
-      if (here) setNow(stops.findIndex(([id]) => id === here.target.id));
-    }, { rootMargin: "-50% 0px -50% 0px" });
-    stops.forEach(([id]) => { const el = document.getElementById(id); if (el) watch.observe(el); });
-    return () => watch.disconnect();
+    // the section under the middle of the window is the one being read; past the last one, the last stays
+    const look = () => {
+      const at = stops.findLastIndex(([id]) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= window.innerHeight / 2);
+      setNow(Math.max(0, at));
+    };
+    look();
+    window.addEventListener("scroll", look, { passive: true });
+    window.addEventListener("resize", look);
+    return () => {
+      window.removeEventListener("scroll", look);
+      window.removeEventListener("resize", look);
+    };
   }, [stops]);
 
   return (

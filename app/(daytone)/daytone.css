@@ -236,6 +236,8 @@ section#film { padding: 76px 0 24px; }
   .top nav a:not(.get) { padding: 10px 6px; white-space: nowrap; }
   .top .get { padding: 0 13px; }
   .top .wide { display: none; }
+  /* no room for both: Sign in is there at the top of the page, then Download takes its place */
+  .top nav:has(> .get) > a:not(.get) { display: none; }
   .top nav { gap: 4px; }
   .home { gap: 7px; }
   .home img { width: 98px; }
@@ -269,6 +271,8 @@ section#film { padding: 76px 0 24px; }
   .mac-demo { width: 100%; }
   .mac-demo .mac-room { height: 470px; }
 }
+/* the smallest phones: only what is needed in the bar */
+@media (max-width: 379px) { .beta, .top .get .apple { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
   html { scroll-behavior: auto; scroll-snap-type: none; }
