@@ -23,6 +23,13 @@ html:has(.read) { scroll-snap-type: none; }
 .tiles .thin { width: 34px; height: 34px; margin-bottom: 18px; transition: stroke 0.25s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .tiles a:hover .thin { stroke: var(--hue); transform: translateY(-3px); }
 .tiles p { margin-top: 6px; }
+.any { margin-top: 104px; padding: 56px 56px 48px; border-radius: var(--corner); text-align: center; }
+.any > p { margin-top: 8px; }
+.any ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 40px; margin: 52px 0 44px; padding: 0; list-style: none; text-align: left; }
+.any .thin { width: 24px; height: 24px; margin-bottom: 12px; }
+.any h3 { font-size: 17px; font-weight: 400; }
+.any li p { margin-top: 4px; }
+.any a { text-decoration: underline; text-underline-offset: 4px; }
 .tiles.few { margin-top: 40px; }
 .tiles.few .thin { width: 26px; height: 26px; margin-bottom: 12px; }
 .next { margin-top: 112px; }
@@ -222,6 +229,8 @@ p.contact { margin-top: 56px; }
   .read h2 { font-size: 22px; }
   .tiles { grid-template-columns: 1fr 1fr; gap: 48px 16px; margin-top: 56px; }
   .tiles h2 { font-size: 19px; }
+  .any { margin-top: 72px; padding: 40px 24px 36px; }
+  .any ul { grid-template-columns: 1fr; gap: 30px; margin: 40px 0 36px; }
   .tiles.few { grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .next, .read-end, .outcomes { margin-top: 80px; }
   .read .steps, .read .steps.four { grid-template-columns: 1fr; gap: 36px; margin-top: 64px; }
