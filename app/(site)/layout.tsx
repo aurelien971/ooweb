@@ -12,12 +12,12 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const tight = Inter_Tight({ subsets: ["latin"], weight: ["300", "400"], variable: "--font-tight", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "onlyonce", template: "%s · onlyonce" },
+  title: { default: "Daytone", template: "%s · Daytone" },
   description:
-    "onlyonce is a Mac app. Explain any task you need to do more than once, and watch it do it automatically.",
-  icons: { icon: "/assets/favicon.svg", apple: "/assets/app-icon.png" },
+    "Daytone is a Mac app. Explain any task you need to do more than once, and watch it do it automatically.",
+  icons: { icon: "/daytone/icon.svg", apple: "/daytone/icon-256.png" },
   openGraph: {
-    title: "onlyonce · Buy back your time",
+    title: "Daytone · Buy back your time",
     description: "Explain any task you need to do more than once, and watch it do it automatically.",
     type: "website",
   },

@@ -4,9 +4,9 @@ import "./daytone.css";
 
 // Mulish, thin (his choice, 2026-12-28): its even lines match the logo. next/font keeps it on this site, so no
 // request goes to Google when the page is visited.
-const mulish = Mulish({ subsets: ["latin"], weight: ["300", "400"], variable: "--font-mulish", display: "swap" });
+const mulish = Mulish({ subsets: ["latin"], variable: "--font-mulish", display: "swap" });
 
-const SAY = "I made an app for my Mac. I show it a boring job once. Then it does that job for me, as many times as I like.";
+const SAY = "Automate anything you’ve done manually. For Mac.";
 
 export const metadata: Metadata = {
   title: "Daytone",
@@ -18,8 +18,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#000000" },
+    { media: "(prefers-color-scheme: light)", color: "#e6f0fd" },
+    { media: "(prefers-color-scheme: dark)", color: "#08090d" },
   ],
 };
 

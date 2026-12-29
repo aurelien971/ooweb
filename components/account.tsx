@@ -4,7 +4,8 @@ import { type User, onAuthStateChanged, signOut } from "firebase/auth";
 import { type Timestamp, collection, doc, getDoc, getDocs, getFirestore, limit, orderBy, query } from "firebase/firestore/lite";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { app, ask, auth, remember } from "@/lib/firebase";
+import { inSign } from "@/lib/currency";
+import { app, ask, auth, pay, remember } from "@/lib/firebase";
 
 // What the server keeps for an account (see functions/billing.js). The page only ever reads it.
 type Mine = {
@@ -78,7 +79,7 @@ export function Account() {
   const load = useCallback(async (who: User) => {
     const [mine, forSale, history] = await Promise.all([read<Mine>(`users/${who.uid}`), read<Offers>("public/offers"), recent(who.uid)]);
     setMe(mine || {});
-    setOffers(forSale);
+    setOffers(inSign(forSale));
     setLines(history);
     return mine;
   }, []);
@@ -134,7 +135,7 @@ export function Account() {
     new Promise<void>(() => {
       location.href = String(url);
     });
-  const buy = (item: string) => run(`buy-${item}`, async () => leaveTo((await ask("checkout", { item, path: "/account" })).url));
+  const buy = (item: string) => run(`buy-${item}`, async () => leaveTo((await pay(item, "/account")).url));
   const manage = () => run("manage", async () => leaveTo((await ask("portal", { path: "/account" })).url));
   const toggleAuto = () =>
     run("auto", async () => {

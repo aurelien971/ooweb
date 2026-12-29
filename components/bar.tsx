@@ -7,8 +7,7 @@ import { useEffect, useState } from "react";
 // The top bar: logo, sections, sign in, download.
 //
 // On the homepage it floats over the hero with no background of its own, the way Terafab's does: a frost that
-// fades out downwards appears behind it once the page moves, the "onlyonce" wordmark slides away into the
-// logo, and the links and Download button only arrive once the hero is behind you
+// fades out downwards appears behind it once the page moves, and the links and Download button only arrive once the hero is behind you
 // (the hero has its own Download button). On every other page it is the plain bar.
 export function Bar() {
   const pathname = usePathname();
@@ -39,11 +38,12 @@ export function Bar() {
     <header className={cls}>
       <div className="frost" aria-hidden="true"><span></span><span></span></div>
       <div className="wrap">
-        <Link className="brand" href="/" aria-label="onlyonce, home">
-          <span className="brand-mark">
-            <img className="mark-on-dark" src="/assets/mark-dark.svg" width="34" height="21" alt="" />
-          </span>
-          <span className="brand-word">onlyonce</span>
+        <Link className="brand" href="/" aria-label="Daytone beta, home">
+          <picture>
+            <source media="(max-width: 420px)" srcSet="/daytone/mark-on-dark.svg" width="34" height="34" />
+            <img src="/daytone/wordmark-small-on-dark.svg" width="140" height="22" alt="" />
+          </picture>
+          <span className="brand-beta">Beta</span>
         </Link>
         {onAccountPages ? (
           <span className="links" aria-hidden="true" />

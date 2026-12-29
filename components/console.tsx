@@ -5,7 +5,8 @@ import { type Timestamp, collection, doc, getDoc, getDocs, getFirestore, limit, 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { app, ask, auth, remember } from "@/lib/firebase";
+import { inSign } from "@/lib/currency";
+import { app, ask, auth, pay, remember } from "@/lib/firebase";
 import { carried, openApp, pickedPlan } from "@/lib/mac-app";
 
 // The console: everything about an account in one place. Overview, Usage, Plan and billing, Settings.
@@ -147,13 +148,13 @@ const Activity = ({ rows }: { rows: Line[] }) =>
       ))}
     </ul>
   ) : (
-    <p className="con-empty">Nothing yet. When onlyonce uses credits on your Mac, it shows here.</p>
+    <p className="con-empty">Nothing yet. When Daytone uses credits on your Mac, it shows here.</p>
   );
 
 const MacCard = ({ user }: { user: User | null }) => (
   <section className="con-card con-mac">
     <div>
-      <h2 className="con-label">onlyonce for Mac</h2>
+      <h2 className="con-label">Daytone for Mac</h2>
       <p className="con-sub">Apple silicon · macOS 13 or later</p>
     </div>
     <div className="con-acts">
@@ -207,7 +208,7 @@ export function Console() {
   const load = useCallback(async (who: User) => {
     const [mine, forSale, history] = await Promise.all([read<Mine>(`users/${who.uid}`), read<Offers>("public/offers"), recent(who.uid)]);
     setMe({ email: who.email || undefined, name: who.displayName, ...(mine || {}), photo: who.photoURL || mine?.photo || null });
-    setOffers(forSale);
+    setOffers(inSign(forSale));
     setLines(history);
     return mine;
   }, []);
@@ -251,7 +252,7 @@ export function Console() {
         setTab("billing");
         setLeaving(true);
         try {
-          location.href = String((await ask("checkout", { item: plan, path: "/console" })).url);
+          location.href = String((await pay(plan, "/console")).url);
           return;
         } catch (error) {
           setLeaving(false);
@@ -313,7 +314,7 @@ export function Console() {
     new Promise<void>(() => {
       location.href = String(url);
     });
-  const buy = (item: string) => run(`buy-${item}`, async () => leaveTo((await ask("checkout", { item, path: "/console" })).url));
+  const buy = (item: string) => run(`buy-${item}`, async () => leaveTo((await pay(item, "/console")).url));
   const manage = () => run("manage", async () => leaveTo((await ask("portal", { path: "/console" })).url));
   const toggleAuto = () =>
     run("auto", async () => {
@@ -365,8 +366,7 @@ export function Console() {
     return (
       <main id="main" className="sign">
         <div className="sign-card">
-          <img className="on-light" src="/assets/mark.svg" width="44" height="44" alt="" />
-          <img className="on-dark" src="/assets/mark-dark.svg" width="44" height="44" alt="" />
+          <img src="/daytone/mark-on-dark.svg" width="56" height="56" alt="" />
           <h1>Redirecting you to checkout</h1>
           <p className="sub" role="status">One moment.</p>
         </div>
@@ -404,7 +404,7 @@ export function Console() {
         <header className="con-head">
           <h1>{title}</h1>
           {tab === "overview" && <p>{plan ? `${PLAN_NAMES[plan]} · ${number(credits)} credits left` : "Here is your account at a glance."}</p>}
-          {tab === "usage" && <p>What onlyonce has used, and when. Your tasks and their results stay on your Mac.</p>}
+          {tab === "usage" && <p>What Daytone has used, and when. Your tasks and their results stay on your Mac.</p>}
           {tab === "billing" && <p>Your plan, your credits and how you pay.</p>}
           {tab === "settings" && <p>Your details, how you sign in, and your data.</p>}
         </header>

@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Terms of use",
-  description: "The terms for using onlyonce, the Mac app, and this website.",
+  description: "The terms for using Daytone, the Mac app, and this website.",
 };
 
 export default function Terms() {
@@ -12,10 +12,10 @@ export default function Terms() {
       <h1>Terms of use</h1>
       <p className="updated">Last updated: 2 December 2026</p>
 
-      <p className="intro">These terms are an agreement between you and <span className="blank">[LEGAL ENTITY NAME]</span> (“we”, “us”). They cover onlyonce, our Mac app, and this website. By downloading or using the app, you agree to them. If you do not agree, please do not use the app.</p>
+      <p className="intro">These terms are an agreement between you and <span className="blank">[LEGAL ENTITY NAME]</span> (“we”, “us”). They cover Daytone, our Mac app, and this website. By downloading or using the app, you agree to them. If you do not agree, please do not use the app.</p>
 
       <h2>What the app does</h2>
-      <p>onlyonce does tasks for you on your Mac. You describe a task or show it once, and the app does it again in its own browser. It acts on your behalf, on the websites and accounts you choose.</p>
+      <p>Daytone does tasks for you on your Mac. You describe a task or show it once, and the app does it again in its own browser. It acts on your behalf, on the websites and accounts you choose.</p>
 
       <h2>Your licence</h2>
       <p>We give you a personal licence to install and use the app on Macs you own or control. The licence is not exclusive and you cannot pass it on to anyone else.</p>

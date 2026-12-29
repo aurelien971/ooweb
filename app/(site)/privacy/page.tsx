@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
-  description: "How onlyonce handles your information. Your work stays on your Mac.",
+  description: "How Daytone handles your information. Your work stays on your Mac.",
 };
 
 export default function Privacy() {
@@ -11,7 +11,7 @@ export default function Privacy() {
       <h1>Privacy policy</h1>
       <p className="updated">Last updated: 2 December 2026</p>
 
-      <p className="intro">onlyonce is a Mac app made by <span className="blank">[LEGAL ENTITY NAME]</span> (“we”, “us”). This policy explains what the app and this website do with your information. In short: your work stays on your Mac, and we do not collect it.</p>
+      <p className="intro">Daytone is a Mac app made by <span className="blank">[LEGAL ENTITY NAME]</span> (“we”, “us”). This policy explains what the app and this website do with your information. In short: your work stays on your Mac, and we do not collect it.</p>
 
       <h2>What stays on your Mac</h2>
       <p>The app keeps these things on your Mac and nowhere else:</p>
@@ -70,7 +70,7 @@ export default function Privacy() {
       <p>Depending on where you live, you may have more rights under your local law, including the right to complain to your data protection authority.</p>
 
       <h2>Children</h2>
-      <p>onlyonce is not for anyone under 16. We do not knowingly collect information from children.</p>
+      <p>Daytone is not for anyone under 16. We do not knowingly collect information from children.</p>
 
       <h2>Changes to this policy</h2>
       <p>We may change this policy. When we do, we will change the date at the top of this page. If a change is important, we will say so clearly on this website.</p>

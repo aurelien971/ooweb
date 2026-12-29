@@ -3,7 +3,7 @@ import { EnterpriseForm } from "@/components/enterprise-form";
 
 export const metadata: Metadata = {
   title: "Enterprise",
-  description: "onlyonce for your whole team: credits at volume, single sign-on, a security review and a named person to help.",
+  description: "Daytone for your whole team: credits at volume, single sign-on, a security review and a named person to help.",
 };
 
 // Enterprise: what a company gets on the left, the enquiry form on the right.
@@ -14,7 +14,7 @@ export default function Enterprise() {
         <div className="ent-intro">
           <span className="kicker">Enterprise</span>
           <h1 className="display two"><span>Buy back your</span><span>team’s time.</span></h1>
-          <p className="ent-lede">Tell us what your team does again and again. We’ll show you what onlyonce can take off their hands, and what it would cost.</p>
+          <p className="ent-lede">Tell us what your team does again and again. We’ll show you what Daytone can take off their hands, and what it would cost.</p>
           <ul className="ent-points">
             <li>
               <svg className="icon" aria-hidden="true"><use href="#i-person" /></svg>

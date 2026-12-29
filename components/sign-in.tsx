@@ -12,7 +12,7 @@ import {
 } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ask, auth, remember } from "@/lib/firebase";
+import { askLink, auth, pay, remember } from "@/lib/firebase";
 import { carried, openApp, pickedPlan } from "@/lib/mac-app";
 
 const KEPT_EMAIL = "oo-email";
@@ -22,7 +22,7 @@ const WORDS: Record<string, string> = {
   "auth/missing-email": "Type your email address first.",
   "auth/invalid-action-code": "That link has expired or was already used. Ask for a new one.",
   "auth/expired-action-code": "That link has expired. Ask for a new one.",
-  "auth/too-many-requests": "Too many tries. Wait a minute, then try again.",
+  "auth/too-many-requests": "Too many tries. Wait a while, then try again.",
   "auth/quota-exceeded": "Too many emails have been sent today. Use Google, or try tomorrow.",
   "auth/network-request-failed": "No connection. Check your internet and try again.",
   "auth/popup-blocked": "Your browser blocked the sign-in window. Allow pop-ups for this site and try again.",
@@ -114,9 +114,9 @@ export function SignIn() {
             /* the person finds their own way back */
           }
         }
-        ask("checkout", { item: plan, path: "/console" })
+        pay(plan, "/console")
           .then((result) => {
-            location.href = String(result.url);
+            location.href = result.url;
           })
           // the console tries once more and says what went wrong
           .catch(() => router.replace(`/console?plan=${plan}${fromApp ? "&app=1" : ""}#billing`));
@@ -167,7 +167,15 @@ export function SignIn() {
     if (confirming) return finish(address);
     setBusy(true);
     try {
-      await sendSignInLinkToEmail(auth(), address, { url: `${location.origin}/login${carried()}`, handleCodeInApp: true });
+      try {
+        await askLink(address, carried());
+      } catch (error) {
+        const word = (error as Error).message;
+        if (word === "too-many") throw { code: "auth/too-many-requests" };
+        if (word === "bad-email") throw { code: "auth/invalid-email" };
+        // our own email could not go out: Firebase sends its plain one, so nobody is locked out
+        await sendSignInLinkToEmail(auth(), address, { url: `${location.origin}/login${carried()}`, handleCodeInApp: true });
+      }
       try {
         localStorage.setItem(KEPT_EMAIL, address);
       } catch {
@@ -207,8 +215,7 @@ export function SignIn() {
   if (leaving || (going && !out)) {
     return (
       <div className="sign-card">
-        <img className="on-light" src="/assets/mark.svg" width="44" height="44" alt="" />
-        <img className="on-dark" src="/assets/mark-dark.svg" width="44" height="44" alt="" />
+        <img src="/daytone/mark-on-dark.svg" width="56" height="56" alt="" />
         <h1>Redirecting you to checkout</h1>
         <p className="sub" role="status">One moment.</p>
       </div>
@@ -218,15 +225,14 @@ export function SignIn() {
   if (app === "done" || app === "failed") {
     return (
       <div className="sign-card">
-        <img className="on-light" src="/assets/mark.svg" width="44" height="44" alt="" />
-        <img className="on-dark" src="/assets/mark-dark.svg" width="44" height="44" alt="" />
-        <h1>{app === "done" ? "Back to onlyonce" : "That did not work"}</h1>
+        <img src="/daytone/mark-on-dark.svg" width="56" height="56" alt="" />
+        <h1>{app === "done" ? "Back to Daytone" : "That did not work"}</h1>
         <p className="sub">
-          {app === "done" ? "You are signed in. If your browser asks, let it open onlyonce." : "Open onlyonce on your Mac and press Sign in again."}
+          {app === "done" ? "You are signed in. If your browser asks, let it open Daytone." : "Open Daytone on your Mac and press Sign in again."}
         </p>
         {app === "done" && who && (
           <button className="btn wide" type="button" onClick={() => void openApp(who).catch(() => setApp("failed"))}>
-            Open onlyonce
+            Open Daytone
           </button>
         )}
       </div>
@@ -254,8 +260,7 @@ export function SignIn() {
 
   return (
     <div className="sign-card">
-      <img className="on-light" src="/assets/mark.svg" width="44" height="44" alt="" />
-      <img className="on-dark" src="/assets/mark-dark.svg" width="44" height="44" alt="" />
+      <img src="/daytone/mark-on-dark.svg" width="56" height="56" alt="" />
       <h1>{confirming ? "Confirm your email" : "Sign in"}</h1>
       <p className="sub">One account for this website and the app.</p>
 

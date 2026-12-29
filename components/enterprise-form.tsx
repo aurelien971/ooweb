@@ -97,7 +97,7 @@ export function EnterpriseForm() {
             </select>
           </label>
           <label className="ent-f">
-            <span>People who would use onlyonce</span>
+            <span>People who would use Daytone</span>
             <select name="seats" defaultValue="" required>
               <option value="" disabled>Choose</option>
               {SEATS.map((s) => <option key={s}>{s}</option>)}

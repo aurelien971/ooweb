@@ -3,7 +3,7 @@ import { Console } from "@/components/console";
 
 export const metadata: Metadata = {
   title: "Console",
-  description: "Your onlyonce account: credits, usage, plan and settings.",
+  description: "Your Daytone account: credits, usage, plan and settings.",
   robots: { index: false },
 };
 

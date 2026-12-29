@@ -2,6 +2,7 @@
 // These values are public by design: what someone may read is decided by the database rules, not by hiding them.
 import { getApp, getApps, initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
+import { currencyHere } from "./currency";
 
 const CONFIG = {
   apiKey: "AIzaSyBco2PyWaVHjCpQ7YKcpbAQDSADtzcjU-Q",
@@ -26,6 +27,20 @@ export async function ask<T = Record<string, unknown>>(name: string, data?: Reco
   const body = await response.json().catch(() => ({}));
   if (!response.ok || body.error) throw new Error((body.error && body.error.message) || "try-again");
   return (body.result || {}) as T;
+}
+
+// Start a payment, in the currency the prices were shown in.
+export const pay = (item: string, path: string) => ask<{ url: string }>("checkout", { item, path, currency: currencyHere() });
+
+// The one thing asked before anyone is signed in: send the sign-in link. Fails with a short word, like ask().
+export async function askLink(email: string, carry: string) {
+  const response = await fetch(`${API}/signInEmail`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ data: { email, ...Object.fromEntries(new URLSearchParams(carry)) } }),
+  });
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok || body.error) throw new Error((body.error && body.error.message) || "try-again");
 }
 
 // Lets every page say "Account" instead of "Sign in" straight away, without loading any of this first.

@@ -3,7 +3,7 @@ import { SignIn } from "@/components/sign-in";
 
 export const metadata: Metadata = {
   title: "Sign in",
-  description: "Sign in to your onlyonce account.",
+  description: "Sign in to your Daytone account.",
   robots: { index: false },
 };
 
