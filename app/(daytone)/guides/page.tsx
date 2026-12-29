@@ -1,19 +1,33 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Read } from "@/components/daytone/read";
-import { GUIDES } from "@/lib/guides";
-import "@/components/daytone/plain.css";
+import { ThinIcon } from "@/components/daytone/thin";
+import { GROUPS, GUIDES } from "@/lib/guides";
 
 export const metadata: Metadata = {
-  title: "Daytone guides: set up, show, fix",
-  description: "Short guides to Daytone for Mac: set up your first task, show it once, see what it works with, and fix a task that went wrong.",
+  title: "Daytone guides: your first task, step by step",
+  description: "Never automated anything? Short guides for Mac: set up your first task, know what to say, prepare a meeting, sort receipts, and fix what went wrong.",
 };
 
 export default function Guides() {
   return (
-    <Read title="Guides" lead="Each one takes a minute or two.">
-      <div className="plain">
-        <ul className="list">{GUIDES.map((g) => <li key={g.slug}><Link href={`/guides/${g.slug}`}>{g.title}</Link><p className="quiet">{g.line}</p></li>)}</ul>
+    <Read wide title="Guides" lead="Never automated anything? Start at the top. Each one takes a minute or two.">
+      <div className="shelves">
+        {GROUPS.map((group) => (
+          <div key={group}>
+            <h2>{group}</h2>
+            <ul>
+              {GUIDES.filter((g) => g.group === group).map((g) => (
+                <li key={g.slug}>
+                  <Link href={`/guides/${g.slug}`} style={{ "--hue": `var(--day-${g.hue})` } as React.CSSProperties}>
+                    <ThinIcon name={g.icon} />
+                    <span><strong>{g.title}</strong><span className="small quiet">{g.line}</span></span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </Read>
   );

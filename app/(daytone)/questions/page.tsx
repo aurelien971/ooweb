@@ -14,6 +14,8 @@ export const metadata: Metadata = {
 
 const GROUPS: { id: string; name: string; asked: Asked[] }[] = [
   { id: "basics", name: "The basics", asked: [
+    ["You’ve never automated anything. Where do you start?", <>With one small job you do every week. This guide takes you <Link href="/guides/first-task">from download to done</Link>.</>],
+    ["What is an AI agent?", <>An AI that does things for you, not only one that answers. More in <Link href="/blog/ai-agents-explained">plain words</Link>.</>],
     ["Do you need to know how to code?", "No. You write what you want in your own words, or show it once."],
     ["Which apps does it work with?", "Websites, your Mac’s Mail app and other apps on your Mac. Some websites don’t allow automated use, so check their rules first."],
     ["Can it read files?", "Yes: photos, scans, receipts, PDFs and Word files. It can’t move, change or delete the files in your folders."],
@@ -33,7 +35,6 @@ const GROUPS: { id: string; name: string; asked: Asked[] }[] = [
   { id: "mac", name: "Your Mac", asked: [
     ["Which Macs does it run on?", "Macs with an Apple chip (M1 or newer), on macOS 13 or later."],
     ["Is there a Windows or iPhone app?", "No. Daytone is only for Mac."],
-    ["Is Daytone the same as Daytona?", "No. Daytone is a Mac app for everyday computer tasks. Daytona is a different company that makes tools for programmers."],
   ] },
 ];
 

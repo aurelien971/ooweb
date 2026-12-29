@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Read } from "@/components/daytone/read";
+import { Article } from "@/components/daytone/article";
+import { Thumb } from "@/components/daytone/thumb";
+import { sharing } from "@/lib/share";
 import { POSTS } from "@/lib/posts";
 import { SITE } from "@/lib/site";
 
@@ -13,7 +16,7 @@ export const generateStaticParams = () => POSTS.map(({ slug }) => ({ slug }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = POSTS.find((x) => x.slug === slug);
-  return p ? { title: `${p.title} · Daytone`, description: p.about } : {};
+  return p ? { title: `${p.title} · Daytone`, description: p.about, openGraph: sharing(`post-${p.slug}`, p.title) } : {};
 }
 
 export default async function BlogPost({ params }: Props) {
@@ -27,11 +30,12 @@ export default async function BlogPost({ params }: Props) {
   return (
     <Read over={<><Link href="/blog">Blog</Link> · <time dateTime={p.date}>{p.day}</time> · {p.minutes} min</>} title={p.title} lead={p.about} end={false}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(facts).replace(/</g, "\\u003c") }} />
-      <div className="post-body">{p.body}</div>
+      <Thumb of={p.slug} />
+      <Article intro={p.intro} parts={p.parts} />
       <div className="next">
         <h2>Read next</h2>
-        <ul className="rows">
-          {POSTS.filter((o) => o !== p).slice(0, 2).map((o) => <li key={o.slug}><Link href={`/blog/${o.slug}`}><div>{o.title}</div><div className="fact small quiet">{o.minutes} min</div></Link></li>)}
+        <ul className="rows pictured">
+          {[1, 2].map((n) => POSTS[(POSTS.indexOf(p) + n) % POSTS.length]).map((o) => <li key={o.slug}><Link href={`/blog/${o.slug}`}><Thumb of={o.slug} /><div>{o.title}</div><div className="fact small quiet">{o.minutes} min</div></Link></li>)}
         </ul>
       </div>
     </Read>

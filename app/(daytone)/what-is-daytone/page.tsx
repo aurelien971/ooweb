@@ -17,8 +17,8 @@ const STEPS = [
 ];
 
 const ASKED: Asked[] = [
-  ["What does it work with?", "Websites, your Mac’s Mail app and other apps on your Mac. It can read photos, scans, receipts, PDFs and Word files."],
-  ["How is it different?", "Many automation tools ask you to build each step yourself. With Daytone, you say what you want done. It works out the steps, and you can change them by telling it."],
+  ["What does it work with?", "Websites, your email in the Mail app, and other apps on your Mac. It can read photos, scans, receipts, PDFs and Word files."],
+  ["Do you have to set up each step?", "No. You say what you want done, and it works out the steps. If one is wrong, tell it, and it changes."],
   ["What stays on your Mac?", <>Your files, your tasks and your results. To do its work, the AI sees the parts a task needs, like the email it is summing up. More in the <Link href="/privacy">privacy policy</Link>.</>],
   ["What do you need?", <>A Mac with an Apple chip (M1 or newer), macOS 13 or later, the internet, and a <Link href="/pricing">plan</Link>. Daytone is in beta.</>],
 ];
@@ -33,11 +33,11 @@ export default function WhatIsDaytone() {
         <div>
           <h2>What it can do</h2>
           <ul>
-            <li>Sum up your email each morning</li>
-            <li>Turn receipts into a table</li>
+            <li>Prepare your weekly meeting</li>
+            <li>Tell you what needs you today</li>
+            <li>Write your follow-up emails</li>
+            <li>Put a month of receipts in a table</li>
             <li>Fill in the same form again and again</li>
-            <li>Do the weekly food shop</li>
-            <li>Gather facts from websites</li>
           </ul>
         </div>
         <div>

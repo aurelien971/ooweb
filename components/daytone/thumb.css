@@ -1,0 +1,14 @@
+/* The picture of a post (thumb.tsx) */
+.thumb { display: block; width: 100%; aspect-ratio: 16 / 10; border-radius: var(--corner); background: linear-gradient(160deg, color-mix(in srgb, var(--from) 15%, var(--dawn)), color-mix(in srgb, var(--to) 9%, var(--dawn))); }
+.thumb text { fill: var(--ink); font-size: 16px; font-weight: 400; }
+.thumb .t-big { font-size: 66px; font-weight: 200; letter-spacing: -0.045em; }
+.thumb .t-card { fill: var(--card); stroke: color-mix(in srgb, var(--ink) 8%, transparent); }
+.thumb .t-line { fill: none; stroke: color-mix(in srgb, var(--ink) 22%, transparent); stroke-width: 1.2; stroke-linecap: round; }
+.thumb .t-ink { fill: var(--ink); }
+.thumb .t-paper { fill: var(--paper); }
+.thumb .t-hand { stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; }
+.thumb .t-tick { fill: none; stroke: var(--paper); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.thumb .t-lit { stroke: var(--day-3); stroke-width: 2; }
+.thumb .t-off { stroke: color-mix(in srgb, var(--ink) 18%, transparent); stroke-width: 1.2; }
+.day { --card: #ffffff; }
+@media (prefers-color-scheme: dark) { .day { --card: #17171b; } .thumb { background: linear-gradient(160deg, color-mix(in srgb, var(--day-9) 17%, var(--dawn)), color-mix(in srgb, var(--day-10) 7%, var(--dawn))); } }

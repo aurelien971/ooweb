@@ -14,7 +14,23 @@ const inside = (file: File) => new Promise<string>((done, failed) => {
 });
 
 // A message to us, or, with `role`, someone who wants that job. It goes the same way as the Companies form (functions/enquiry.js), which keeps it and emails it on.
-export function Contact({ role, hiring }: { role?: string; hiring?: boolean }) {
+// The ten questions are LONG and SHORT below; `ask` is the one only this role gets.
+const SHORT: [name: string, question: string, more?: React.InputHTMLAttributes<HTMLInputElement>][] = [
+  ["size", "Where do you live?", { autoComplete: "address-level2", maxLength: 40 }],
+  ["when", "When could you start?", { maxLength: 60 }],
+  ["needs", "What pay would you like?", { maxLength: 120 }],
+  ["apps", "A link to your work, if you have one", { type: "url", placeholder: "https://", maxLength: 300, required: false }],
+];
+const WORK_IN_UK = ["Yes", "I’d need a visa"];
+const LONG: [name: string, question: string, most: number][] = [
+  ["work", "What’s the best thing you’ve made, and which part was yours?", 3000],
+  ["craft", "", 2000],
+  ["wrong", "What went wrong at work once, and what did you do?", 1500],
+  ["hand", "Which boring job would you hand to Daytone first?", 600],
+  ["why", "Why Daytone, and why now?", 1500],
+];
+
+export function Contact({ role, ask, hiring }: { role?: string; ask?: string; hiring?: boolean }) {
   const [state, setState] = useState<"" | "busy" | "sent">("");
   const [note, setNote] = useState("");
   const [cv, setCv] = useState<File | null>(null);
@@ -42,7 +58,7 @@ export function Contact({ role, hiring }: { role?: string; hiring?: boolean }) {
       const answer = await enquire({
         first: get("first"), email: get("email"), work: get("work"),
         ...(role
-          ? { job: role, ...(cv ? { cv: { name: cv.name, data: await inside(cv) } } : {}) }
+          ? { job: role, ...Object.fromEntries([...SHORT, ...LONG].map(([name]) => [name, get(name)])), visa: get("visa"), craft: `${ask}\n${get("craft")}`, ...(cv ? { cv: { name: cv.name, data: await inside(cv) } } : {}) }
           : { note: "Sent from the Get in touch page, not the Companies form." }),
       });
       if (cv && !answer.cv) throw new Error("cv-not-sent");
@@ -55,7 +71,7 @@ export function Contact({ role, hiring }: { role?: string; hiring?: boolean }) {
   };
   if (state === "sent") return <p className="contact lead" role="status">{role && !hiring ? "Thank you. We’ll write to you when this role opens." : role ? "Thank you. Your application is on its way to us." : "Thank you. Your message is on its way to us."}</p>;
   return (
-    <form className="contact" onSubmit={send} {...(role ? { onDragEnter: drag, onDragOver: drag, onDragLeave: leave, onDrop: drop } : {})}>
+    <form className={role ? "contact applying" : "contact"} onSubmit={send} {...(role ? { onDragEnter: drag, onDragOver: drag, onDragLeave: leave, onDrop: drop } : {})}>
       <label><span>Your name</span><input name="first" autoComplete="given-name" maxLength={80} required /></label>
       <label><span>Your email</span><input name="email" type="email" autoComplete="email" required /></label>
       {role && (
@@ -67,7 +83,16 @@ export function Contact({ role, hiring }: { role?: string; hiring?: boolean }) {
             : <p>{over ? "Let go to add it" : <>Drop it here, or <label htmlFor="cv">choose a file</label></>}</p>}
         </div>
       )}
-      <label><span>{role ? "Something you’re proud of" : "Your message"}</span><textarea name="work" rows={role ? 1 : 3} maxLength={3000} required /></label>
+      {role ? (
+        <>
+          {SHORT.map(([name, question, more]) => <label key={name}><span>{question}</span><input name={name} required {...more} /></label>)}
+          <fieldset>
+            <legend>Can you work in the UK?</legend>
+            {WORK_IN_UK.map((x) => <label key={x}><input type="radio" name="visa" value={x} required />{x}</label>)}
+          </fieldset>
+          {LONG.map(([name, question, most]) => <label key={name} className="long"><span>{question || ask}</span><textarea name={name} rows={2} maxLength={most} required /></label>)}
+        </>
+      ) : <label><span>Your message</span><textarea name="work" rows={3} maxLength={3000} required /></label>}
       <button className="get" type="submit" disabled={state === "busy"}>{state === "busy" ? "Sending" : role && hiring ? "Apply" : "Send"}</button>
       <p className="small quiet" role="status">{note || <>We only use this to reply to you. See the <a className="link" href="/privacy">privacy policy</a>.</>}</p>
     </form>

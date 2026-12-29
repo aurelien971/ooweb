@@ -2,23 +2,20 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ThinIcon, type Thin } from "./thin";
+import { Thumb } from "./thumb";
 import "./menu.css";
 
 // The menu in the bar: every page with a line that says what is there, and the newest post beside them. The links are in
 // the page from the start, open or not, so search engines follow them. On a phone the same button holds everything.
 const LINKS: [href: string, name: string, line: string][] = [
   ["/what-is-daytone", "What is Daytone?", "How it works, and what it can’t do"],
-  ["/use-cases", "Use cases", "Boring jobs you can hand over"],
-  ["/compare", "Compare", "Which tool fits your job"],
+  ["/use-cases", "Use cases", "Six jobs that cross your apps"],
+  ["/guides", "Guides", "Your first task, step by step"],
   ["/questions", "Questions", "Short, straight answers"],
   ["/blog", "Blog", "Ways to get your time back"],
   ["/careers", "Careers", "The founding team, and the pay"],
   ["/contact", "Get in touch", "Ask us anything"],
 ];
-
-// The picture beside them: a few boring tasks, one of them already done
-const TASKS: [icon: Thin, name: string, hue: number][] = [["mail", "Sum up my inbox", 9], ["receipt", "List my receipts", 4], ["basket", "Do the food shop", 2]];
 
 export type Latest = { slug: string; title: string; day: string };
 
@@ -57,9 +54,7 @@ export function Menu({ latest }: { latest: Latest }) {
           {LINKS.map(([href, name, line]) => <li key={href}><Link href={href} onClick={shut}><strong>{name}</strong><span>{line}</span></Link></li>)}
         </ul>
         <Link className="menu-post" href={`/blog/${latest.slug}`} onClick={shut}>
-          <span className="menu-art" aria-hidden="true">
-            {TASKS.map(([icon, name, hue]) => <span key={name} style={{ "--hue": `var(--day-${hue})` } as React.CSSProperties}><ThinIcon name={icon} />{name}<i /></span>)}
-          </span>
+          <Thumb of={latest.slug} />
           <strong>{latest.title}</strong>
           <span>Blog · {latest.day}</span>
         </Link>

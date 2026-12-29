@@ -1,5 +1,4 @@
 import { CASES } from "@/lib/cases";
-import { COMPARES } from "@/lib/compare";
 import { GUIDES } from "@/lib/guides";
 import { PLANS } from "@/lib/plans";
 import { POSTS } from "@/lib/posts";
@@ -17,7 +16,7 @@ Daytone (${SITE.replace("https://www.", "")}) is for people who want boring comp
 
 - Runs on: Macs with Apple silicon (M1 or newer), macOS 13 or later. In beta.
 - What it works with: websites, email, files, forms and lists.
-- Examples: sort a full inbox, list years of receipts, do the weekly food shop, sum up the morning news.
+- Examples: prepare the weekly meeting from emails, transcripts and the calendar, write follow-ups after calls, collect a month of receipts, plan a group trip.
 - How a task is made: describe it in your own words, or show it once. Daytone asks about anything it is not sure of.
 - When it runs: when you press Run, or on a schedule.
 - Control: it asks before it sends, orders or pays, until you turn that off for a task.
@@ -45,11 +44,6 @@ The number is the same in US dollars, euros and pounds. Both plans have unlimite
 ## Use cases
 
 ${CASES.map((c) => `- [${c.name}](${SITE}/use-cases/${c.slug}): ${c.about}`).join("\n")}
-
-## Compared with other tools
-
-- [Which tool fits your job?](${SITE}/compare)
-${COMPARES.map((c) => `- [${c.name}](${SITE}/compare/${c.slug}): ${c.short}`).join("\n")}
 
 ## Guides
 

@@ -29,7 +29,7 @@ export default async function UseCase({ params }: Props) {
       <ol className="steps">
         {c.does.map((x, i) => <li key={x}><span aria-hidden="true">{i + 1}</span>{x}</li>)}
       </ol>
-      <p className="aside small quiet">{c.know} The names and numbers above are made up.</p>
+      <p className="aside small quiet">{c.know} The names and numbers in the film are made up.</p>
       <div className="next">
         <h2>More to hand over</h2>
         <div className="tiles few">

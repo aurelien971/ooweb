@@ -44,7 +44,8 @@ export default async function RolePage({ params }: Props) {
         <div><h2>What you’d bring</h2><ul>{r.bring.map((x) => <li key={x}>{x}</li>)}</ul></div>
       </div>
       <h2 className="apply-title">{HIRING ? "Apply" : "Put your name down"}</h2>
-      <Contact role={r.name} hiring={HIRING} />
+      <p className="lead">Ten short questions, and no cover letter.</p>
+      <Contact role={r.name} ask={r.ask} hiring={HIRING} />
     </Read>
   );
 }

@@ -1,4 +1,4 @@
-# Makes the picture shown when a comparison or a guide is shared: its title under the wordmark, on the day's light.
+# Makes the picture shown when a post or a guide is shared: its title under the wordmark, on the day's light.
 # Run from this folder with `python3 scripts/share-pictures.py`, after adding or renaming one. Needs Google Chrome.
 import base64, html, pathlib, re, subprocess, tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -8,7 +8,7 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 OUT = ROOT / "public/daytone/share"
 OUT.mkdir(exist_ok=True)
 b64 = lambda p: base64.b64encode((ROOT / "public/daytone" / p).read_bytes()).decode()
-titles = {f"compare-{s}": f"Daytone or {n}?" for s, n in re.findall(r'slug: "([^"]+)", name: "([^"]+)"', (ROOT / "lib/compare.ts").read_text())}
+titles = {f"post-{s}": t for s, t in re.findall(r'slug: "([^"]+)", title: "([^"]+)"', (ROOT / "lib/posts.tsx").read_text())}
 titles |= {f"guide-{s}": t for s, t in re.findall(r'slug: "([^"]+)", title: "([^"]+)"', (ROOT / "lib/guides.tsx").read_text())}
 PAGE = """<!doctype html><meta charset=utf-8><style>@font-face{font-family:M;src:url(data:font/woff2;base64,%s);font-weight:200 900}
 body{margin:0;width:1200px;height:630px;box-sizing:border-box;padding:0 110px;display:grid;place-content:center;justify-items:center;gap:52px;background:linear-gradient(#e4f0fe,#efeff2 52%%,#fdeee2);font-family:M;color:#111113;text-align:center}
