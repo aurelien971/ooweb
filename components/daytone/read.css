@@ -80,7 +80,7 @@ html:has(.read) { scroll-snap-type: none; }
 .post-body ul + p, .post-body ol + p { margin-top: 18px; }
 .post-body li { padding-left: 4px; }
 .post-body li::marker { color: color-mix(in srgb, var(--ink) 50%, transparent); }
-.post-body a, .aside a, .asks details p a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.post-body a, .aside a, .outcomes > p a, .asks details p a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
 /* Questions, each folded into one line */
 .asks { margin-top: 72px; }
