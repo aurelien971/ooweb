@@ -34,9 +34,9 @@ export const pay = (item: string, path: string) => ask<{ url: string }>("checkou
 
 // The two things asked before anyone is signed in. They fail with a short word, like ask().
 export const askLink = (email: string, carry: string) => askOpenly("signInEmail", { email, ...Object.fromEntries(new URLSearchParams(carry)) });
-export const enquire = (said: Record<string, string>) => askOpenly("enquire", said);
+export const enquire = (said: Record<string, string | { name: string; data: string }>) => askOpenly("enquire", said);
 
-async function askOpenly(name: string, data: Record<string, string>) {
+async function askOpenly(name: string, data: Record<string, unknown>) {
   const response = await fetch(`${API}/${name}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -44,6 +44,7 @@ async function askOpenly(name: string, data: Record<string, string>) {
   });
   const body = await response.json().catch(() => ({}));
   if (!response.ok || body.error) throw new Error((body.error && body.error.message) || "try-again");
+  return (body.result || {}) as Record<string, unknown>;
 }
 
 // Lets every page say "Account" instead of "Sign in" straight away, without loading any of this first.

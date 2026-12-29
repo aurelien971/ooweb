@@ -85,6 +85,17 @@ html:has(.read) { scroll-snap-type: none; }
 .contact input:focus, .contact textarea:focus { outline: 2px solid var(--day-9); outline-offset: 0; border-color: transparent; }
 .contact .get { justify-self: start; min-width: 108px; }
 p.contact { margin-top: 40px; }
+/* a CV, dropped in or chosen */
+.contact .cv { position: relative; display: flex; align-items: center; gap: 18px; padding: 22px 24px; border-radius: 10px; border: 1px dashed color-mix(in srgb, var(--ink) 30%, transparent); transition: background 0.15s ease, border-color 0.15s ease; }
+.contact .cv[data-over="true"] { border-color: var(--day-9); background: color-mix(in srgb, var(--day-9) 12%, transparent); }
+.contact .cv input { position: absolute; width: 1px; height: 1px; padding: 0; opacity: 0; pointer-events: none; }
+.contact .cv:has(input:focus-visible) { outline: 2px solid var(--day-9); outline-offset: 2px; }
+.contact .cv .thin { flex: none; width: 28px; height: 28px; margin: 0; }
+.contact .cv p { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+.contact .cv label, .contact .cv button { display: inline; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.contact .cv button { margin-left: 10px; }
+.contact .cv strong { font-weight: 400; }
+.contact .cv small { display: block; font-size: 15px; color: color-mix(in srgb, var(--ink) 62%, transparent); }
 
 
 /* What a month comes to: the numbers are the loudest thing on the page */
