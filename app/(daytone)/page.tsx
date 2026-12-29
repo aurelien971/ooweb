@@ -4,6 +4,7 @@ import { Get } from "@/components/daytone/get";
 import { Prices } from "@/components/daytone/prices";
 import { Rail } from "@/components/daytone/rail";
 import { ThinIcon, type Thin } from "@/components/daytone/thin";
+import { Sky } from "@/components/daytone/sky";
 import { Top } from "@/components/daytone/top";
 import { Wheel } from "@/components/daytone/wheel";
 import { Sprite } from "@/components/sprite";
@@ -42,6 +43,7 @@ export default function Home() {
   return (
     <div className="day">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FACTS).replace(/</g, "\\u003c") }} />
+      <Sky />
       <Sprite />
       <Top download={DOWNLOAD} />
       <Rail stops={STOPS} />

@@ -7,7 +7,8 @@
   /* night, dusk, sunset, midday, morning */
   --light: linear-gradient(to bottom, #e6f0fd, #edecfb 18%, #f7ecf6 36%, #fdeee6 56%, #fef8ed 78%, #fdf1ec);
   --dawn: #e6f0fd;
-  --lift: rgb(255 255 255 / 0.75);
+  --lifted: 0.75;
+  --lift: rgb(255 255 255 / var(--lifted));
   /* the logo's colours, clockwise from midday; charts take four of them */
   --day-1: #F0A810; --day-2: #F5901A; --day-3: #F27324; --day-4: #EC5534; --day-5: #DE3A5C; --day-6: #A3308C; --day-7: #4B2FA0; --day-8: #2C45BE; --day-9: #2468DC; --day-10: #3E93EC; --day-11: #9A86DC; --day-12: #EE7F94;
   --a: var(--day-1);
@@ -20,7 +21,7 @@
   --spring: cubic-bezier(0.2, 0.9, 0.25, 1.15);
 }
 @media (prefers-color-scheme: dark) {
-  :root { --ink: #ffffff; --paper: #000000; --light: #060608; --dawn: #060608; --lift: rgb(255 255 255 / 0.07); --mark: #3f3f46; --day-1: #FFC83D; --day-2: #FFAE3A; --day-3: #FF8F3E; --day-4: #FF7048; --day-5: #FF5277; --day-6: #CF58B8; --day-7: #7F66E0; --day-8: #5C78F0; --day-9: #4F96FA; --day-10: #6FB6FA; --day-11: #B9A6F2; --day-12: #FFA3B2; }
+  :root { --ink: #ffffff; --paper: #000000; --light: #060608; --dawn: #060608; --lifted: 0.07; --lift: rgb(255 255 255 / var(--lifted)); --mark: #3f3f46; --day-1: #FFC83D; --day-2: #FFAE3A; --day-3: #FF8F3E; --day-4: #FF7048; --day-5: #FF5277; --day-6: #CF58B8; --day-7: #7F66E0; --day-8: #5C78F0; --day-9: #4F96FA; --day-10: #6FB6FA; --day-11: #B9A6F2; --day-12: #FFA3B2; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -155,7 +156,7 @@ h1 span { display: block; text-wrap: balance; }
 /* Glass: a clear pane with a lit top edge. No backdrop blur: what is behind is already soft, and blurring it again only makes its colours step. */
 .glass { background: linear-gradient(160deg, var(--glass-1), var(--glass-2)); box-shadow: inset 0 0 0 1px var(--glass-rim), inset 0 1px 0 var(--glass-top), 0 24px 60px -28px var(--glass-shade); }
 .day { --glass-1: rgb(255 255 255 / 0.62); --glass-2: rgb(255 255 255 / 0.3); --glass-rim: rgb(255 255 255 / 0.55); --glass-top: rgb(255 255 255 / 0.9); --glass-shade: rgb(70 50 90 / 0.28); --glow: 0%; }
-@media (prefers-color-scheme: dark) { .day { --glass-1: rgb(255 255 255 / 0.05); --glass-2: rgb(255 255 255 / 0.025); --glass-rim: rgb(255 255 255 / 0.08); --glass-top: rgb(255 255 255 / 0.1); --glass-shade: rgb(0 0 0 / 0.7); --glow: 16%; } }
+@media (prefers-color-scheme: dark) { .day { --glass-1: rgb(255 255 255 / 0.038); --glass-2: var(--glass-1); /* one even tone: a fade this faint shows as steps on black */ --glass-rim: rgb(255 255 255 / 0.08); --glass-top: rgb(255 255 255 / 0.1); --glass-shade: rgb(0 0 0 / 0.7); --glow: 16%; } }
 /* A hint of colour behind every screen, under a tenth of its strength once softened, with no edge to it (public/daytone/wave.svg). It stays put
    while the page moves and goes from blue towards rose and back, a section at a time. None on the light page: its own colours already do this. */
 .day { --sky: #3f86ff; isolation: isolate; }
@@ -165,7 +166,12 @@ h1 span { display: block; text-wrap: balance; }
 .day:has(.rail a:nth-of-type(4)[aria-current], [data-step="3"]) { --sky: #b655d8; }
 .day:has(.rail a:nth-of-type(5)[aria-current]) { --sky: #d9539c; }
 .day:has(.rail a:nth-of-type(6)[aria-current]) { --sky: #8a5cf6; }
-@media (prefers-reduced-motion: reduce) { .day::before { transition: none; } }
+/* The same light without steps (components/daytone/sky.tsx). Once it is drawn, the plain gradients above and in the big rings step aside. */
+.sky { position: fixed; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; visibility: hidden; color: var(--sky); transition: color 1.4s ease; }
+.sky.on { visibility: visible; }
+.day:has(> .sky.on)::before { display: none; }
+.day:has(> .sky.on) .round { background: none; }
+@media (prefers-reduced-motion: reduce) { .day::before, .sky { transition: none; } }
 
 /* The apps, laid out like a Mac's own Launchpad: every icon the same size and shape, its name under it */
 .apps { display: grid; grid-template-columns: repeat(10, 1fr); gap: 28px 0; width: 100%; margin: 14px 0 0; padding: 38px 22px 34px; border-radius: 14px; list-style: none; font-size: 13px; font-weight: 400; line-height: 1.3; }
