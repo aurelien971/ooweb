@@ -23,7 +23,7 @@ const ASKED: Asked[] = [
 
 export default function Pricing() {
   return (
-    <Read wide title="Pick one">
+    <Read wide title="Two simple prices">
       <div className="prices"><Prices /></div>
       <Outcomes />
       <div className="asks">

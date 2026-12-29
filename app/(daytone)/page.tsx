@@ -1,9 +1,9 @@
 import { Dial } from "@/components/daytone/dial";
 import { Film } from "@/components/daytone/film";
 import { Get } from "@/components/daytone/get";
-import { Points } from "@/components/daytone/points";
 import { Prices } from "@/components/daytone/prices";
 import { Rail } from "@/components/daytone/rail";
+import { Reasons } from "@/components/daytone/reasons";
 import { Sky } from "@/components/daytone/sky";
 import { Top } from "@/components/daytone/top";
 import { Wheel } from "@/components/daytone/wheel";
@@ -19,7 +19,7 @@ const STOPS: [string, string][] = [
   ["start", "Start"], ["film", "Demo"], ["examples", "Examples"], ["private", "Why Daytone"], ["pricing", "Pricing"],
 ];
 
-// "55" (components/daytone/points.tsx): DeepSeek Flash outside its busy hours against GPT-6.2 Astra, list prices for the same amount
+// "55" (components/daytone/reasons.tsx): DeepSeek Flash outside its busy hours against GPT-6.2 Astra, list prices for the same amount
 // of text, read again on 29 Dec 2026 ($0.15 and $0.60 against $8 and $40 per million tokens: 53 and 67 times, 55 or more once a
 // twenty-eighth of it is what the AI writes back). In its busy hours (35 a week) it is 27 to 33 times. Check both price pages
 // before changing or keeping this line.
@@ -63,12 +63,12 @@ export default function Home() {
 
         <section id="private">
           <h2>Big jobs. Tiny bill.</h2>
-          <Points />
-          <p className="tiny quiet">55× is against OpenAI’s top AI, running on DeepSeek outside its busy hours. List prices, December 2026. The AI sees only what a task needs.</p>
+          <Reasons />
+          <p className="tiny quiet">Against OpenAI’s top AI, using DeepSeek outside its busy hours. List prices, December 2026. The AI sees only what a task needs.</p>
         </section>
 
         <section id="pricing">
-          <h2>Pick one</h2>
+          <h2>Two simple prices</h2>
           <Prices />
         </section>
 
