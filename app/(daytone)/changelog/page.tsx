@@ -10,6 +10,23 @@ export const metadata: Metadata = {
 // One entry a release, newest first, from the app's own history. Add one each time a version goes out.
 const RELEASES: { version: string; date: string; day: string; what: string[] }[] = [
   {
+    version: "0.2.3", date: "2026-12-29", day: "29 December 2026",
+    what: [
+      "If you pay with credits, the app now shows credits everywhere, not dollars.",
+      "A run that gets something done uses at least 5 credits.",
+      "The plans are called Simple and Pro.",
+      "Working in your other Mac apps now works on macOS 13 too.",
+    ],
+  },
+  {
+    version: "0.2.2", date: "2026-12-29", day: "29 December 2026",
+    what: ["Talk instead of typing, on any Mac."],
+  },
+  {
+    version: "0.2.1", date: "2026-12-29", day: "29 December 2026",
+    what: ["A softer glow around the clock on Home."],
+  },
+  {
     version: "0.2.0", date: "2026-12-29", day: "29 December 2026",
     what: [
       "A new name and look. Daytone used to be called onlyonce.",
