@@ -2,6 +2,8 @@
 // call them planned, the form keeps someone's name for later, and search engines are not shown the role pages.
 // The owner opened them, at this pay, on 29 December 2026. Turn it off when hiring stops.
 export const HIRING = true;
+export const POSTED = "2026-12-29";
+export const WHERE = "London, UK, hybrid";
 
 export type Role = { slug: string; name: string; team: string; hue: number; pay: string; share: string; line: string; do: string[]; bring: string[] };
 

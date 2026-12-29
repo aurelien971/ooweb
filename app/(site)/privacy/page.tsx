@@ -45,6 +45,7 @@ export default function Privacy() {
       <h2>What we collect</h2>
       <p>The app has no analytics. To run tasks you sign in, and the app checks your plan and credits with our server. What we keep with your account is listed below.</p>
       <p>If you write to us from the Get in touch, Careers or Companies page, we keep what you wrote, with your name and email address, and use it only to reply to you. Resend, an email service, delivers it to us.</p>
+      <p>If you apply for a role, we also keep your answers and use them only to decide on your application and reply to you. If you add a CV, it is emailed to us through Resend. We do not keep a copy of the file on our servers, only its name and size. To have your application deleted, <Link href="/contact">get in touch</Link>.</p>
       <p>This website has no analytics and no advertising. The company that hosts it may keep standard server logs, such as the time of a visit and an IP address.</p>
 
       <h2>Your account</h2>

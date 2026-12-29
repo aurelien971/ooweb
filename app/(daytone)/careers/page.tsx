@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Read } from "@/components/daytone/read";
-import { HIRING, ROLES } from "@/lib/roles";
+import { HIRING, ROLES, WHERE } from "@/lib/roles";
 
 export const metadata: Metadata = {
   title: "Careers: the founding team · Daytone",
-  description: `${HIRING ? "Open roles" : "The roles we plan to hire"} for Daytone’s founding team, with the pay and the share of the company for each one.`,
+  description: `${HIRING ? "Open roles" : "The roles we plan to hire"} for Daytone’s founding team, in ${WHERE}, with the pay and the share of the company for each one.`,
 };
 
 export default function Careers() {
   return (
     <Read title="Give people their evenings back" lead={HIRING
-      ? "We’re hiring the founding team."
+      ? `We’re hiring the founding team. ${WHERE}.`
       : "This is the founding team we plan to hire. The roles aren’t open yet. Put your name down and you’ll hear first."} end={false}>
       <ul className="rows">
         {ROLES.map((r) => (

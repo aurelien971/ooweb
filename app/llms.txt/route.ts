@@ -1,4 +1,5 @@
 import { CASES } from "@/lib/cases";
+import { COMPARES } from "@/lib/compare";
 import { PLANS } from "@/lib/plans";
 import { POSTS } from "@/lib/posts";
 import { SITE, WHAT } from "@/lib/site";
@@ -43,6 +44,11 @@ The number is the same in US dollars, euros and pounds. Both plans have unlimite
 ## Use cases
 
 ${CASES.map((c) => `- [${c.name}](${SITE}/use-cases/${c.slug}): ${c.about}`).join("\n")}
+
+## Compared with other tools
+
+- [Which tool fits your job?](${SITE}/compare)
+${COMPARES.map((c) => `- [${c.name}](${SITE}/compare/${c.slug}): ${c.short}`).join("\n")}
 
 ## Blog
 
