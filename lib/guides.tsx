@@ -210,4 +210,30 @@ export const GUIDES: Guide[] = [
       </>
     ),
   },
+  {
+    slug: "connect-or-click", title: "Connect the apps, or click for you?", line: "Two kinds of automation, in plain words",
+    about: "Some automation tools connect apps behind the scenes. Others use the screen like you do. How to tell which one your job needs.",
+    body: (
+      <>
+        <h2>Tools that connect apps</h2>
+        <p>They pass information from one online app to another, behind the scenes. <Link href="/compare/zapier">Zapier</Link> and <Link href="/compare/n8n">n8n</Link> work this way.</p>
+        <ul>
+          <li><strong>Good:</strong> steady, quick, and they run while your computer is off.</li>
+          <li><strong>Not so good:</strong> both apps need to offer a connection.</li>
+        </ul>
+        <h2>Tools that use the screen</h2>
+        <p>They open the page or the app and press the buttons, like you would. Daytone works this way.</p>
+        <ul>
+          <li><strong>Good:</strong> they can work where there’s no connection at all.</li>
+          <li><strong>Not so good:</strong> slower, your Mac has to be on, and a changed page can trip them up.</li>
+        </ul>
+        <h2>Which one do you need?</h2>
+        <ol>
+          <li>See if both apps are on the list of a tool that connects them. If so, start there.</li>
+          <li>If one is missing, or the job is mostly reading and deciding, use a tool that works on the screen.</li>
+          <li>If you only need the information once, copy it by hand.</li>
+        </ol>
+      </>
+    ),
+  },
 ];

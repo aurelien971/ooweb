@@ -10,7 +10,7 @@ import "./read.css";
 // assistants that quote it. Every line has to be true of the app today (checked in its code, 29 Dec 2026).
 const PAGES: [href: string, name: string][] = [
   ["/what-is-daytone", "What is Daytone?"], ["/use-cases", "Use cases"], ["/pricing", "Pricing"], ["/compare", "Compare"], ["/questions", "Questions"], ["/guides", "Guides"], ["/blog", "Blog"], ["/changelog", "What’s new"],
-  ["/careers", "Careers"], ["/press", "Press"], ["/contact", "Get in touch"], ["/enterprise", "Companies"], ["/privacy", "Privacy"], ["/terms", "Terms"],
+  ["/careers", "Careers"], ["/how-we-measure", "How we measure"], ["/press", "Press"], ["/contact", "Get in touch"], ["/enterprise", "Companies"], ["/privacy", "Privacy"], ["/terms", "Terms"],
 ];
 export const DOWNLOAD = "/downloads/daytone.dmg";
 
