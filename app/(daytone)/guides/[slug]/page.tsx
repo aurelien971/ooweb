@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Read } from "@/components/daytone/read";
 import { CHECKED, GUIDES } from "@/lib/guides";
+import { sharing } from "@/lib/share";
 import { SITE } from "@/lib/site";
 import "@/components/daytone/plain.css";
 
@@ -14,7 +15,7 @@ export const generateStaticParams = () => GUIDES.map(({ slug }) => ({ slug }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const g = GUIDES.find((x) => x.slug === slug);
-  return g ? { title: `${g.title} · Daytone`, description: g.about } : {};
+  return g ? { title: `${g.title} · Daytone`, description: g.about, openGraph: sharing(`guide-${g.slug}`, g.title) } : {};
 }
 
 export default async function GuidePage({ params }: Props) {
