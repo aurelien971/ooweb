@@ -67,7 +67,7 @@ export const FACTS = {
         "Your files stay on your Mac",
       ],
       offers: PLANS.flatMap((p) => {
-        const name = p.ai ? "Daytone + AI" : "Daytone";
+        const name = `Daytone ${p.name}`;
         const about = p.ai ? "AI included, 2,000 monthly credits." : "No AI included. Bring your own AI key.";
         return [offer(`${name}, paid monthly`, p.month, "month", about), offer(`${name}, paid yearly`, p.billed, "year", about)];
       }),

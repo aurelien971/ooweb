@@ -1,9 +1,9 @@
 import { Dial } from "@/components/daytone/dial";
 import { Film } from "@/components/daytone/film";
 import { Get } from "@/components/daytone/get";
+import { Points } from "@/components/daytone/points";
 import { Prices } from "@/components/daytone/prices";
 import { Rail } from "@/components/daytone/rail";
-import { ThinIcon, type Thin } from "@/components/daytone/thin";
 import { Sky } from "@/components/daytone/sky";
 import { Top } from "@/components/daytone/top";
 import { Wheel } from "@/components/daytone/wheel";
@@ -19,17 +19,10 @@ const STOPS: [string, string][] = [
   ["start", "Start"], ["film", "Demo"], ["examples", "Examples"], ["private", "Why Daytone"], ["pricing", "Pricing"],
 ];
 
-// Why pick it, each readable in half a second. A task asks before it sends, orders or pays until its owner turns that off.
-// The AI does see the parts of a task it works on, so the small line says so.
-// "55": DeepSeek Flash outside its busy hours against GPT-6.2 Astra, list prices for the same amount of text, read again on
-// 29 Dec 2026 ($0.15 and $0.60 against $8 and $40 per million tokens: 53 and 67 times, 55 or more once a twenty-eighth of it is
-// what the AI writes back). In its busy hours (35 a week) it is 27 to 33 times. Check both price pages before changing or keeping this line.
-const WHY: [icon: Thin, what: string, more: string, hue: number][] = [
-  ["loop", "Unlimited", "Give it as many tasks as you like", 11],
-  ["lock", "Private", "Your files stay on your Mac", 12],
-  ["yes", "You decide", "It asks before it sends or pays", 9],
-];
-
+// "55" (components/daytone/points.tsx): DeepSeek Flash outside its busy hours against GPT-6.2 Astra, list prices for the same amount
+// of text, read again on 29 Dec 2026 ($0.15 and $0.60 against $8 and $40 per million tokens: 53 and 67 times, 55 or more once a
+// twenty-eighth of it is what the AI writes back). In its busy hours (35 a week) it is 27 to 33 times. Check both price pages
+// before changing or keeping this line.
 const APPS: [name: string, icon: string][] = [
   ["Instagram", "sites/instagram.svg"], ["TikTok", "sites/tiktok.svg"], ["WhatsApp", "apps/whatsapp.png"], ["YouTube", "sites/youtube.svg"], ["Facebook", "sites/facebook.svg"],
   ["LinkedIn", "brands/linkedin.png"], ["X", "sites/x.svg"], ["Pinterest", "sites/pinterest.svg"], ["Mail", "apps/mail.png"], ["Gmail", "sites/gmail.svg"],
@@ -70,15 +63,12 @@ export default function Home() {
 
         <section id="private">
           <h2>Big jobs. Tiny bill.</h2>
-          <ul className="why">
-            <li className="big" style={{ "--hue": "var(--day-1)" } as React.CSSProperties}><h3><small>Up to</small> 55× cheaper</h3><p className="quiet">than OpenAI’s top AI</p></li>
-            {WHY.map(([icon, what, more, hue]) => <li key={what} style={{ "--hue": `var(--day-${hue})` } as React.CSSProperties}><ThinIcon name={icon} /><h3>{what}</h3><p className="small quiet">{more}</p></li>)}
-          </ul>
-          <p className="tiny quiet">Running on DeepSeek, outside its busy hours. List prices, December 2026. The AI sees only what a task needs.</p>
+          <Points />
+          <p className="tiny quiet">55× is against OpenAI’s top AI, running on DeepSeek outside its busy hours. List prices, December 2026. The AI sees only what a task needs.</p>
         </section>
 
         <section id="pricing">
-          <h2>Two simple prices</h2>
+          <h2>Pick one</h2>
           <Prices />
         </section>
 

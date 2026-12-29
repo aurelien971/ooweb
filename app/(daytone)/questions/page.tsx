@@ -27,7 +27,7 @@ const GROUPS: { id: string; name: string; asked: Asked[] }[] = [
   ] },
   { id: "price", name: "Price", asked: [
     ["How much does it cost?", <><Money>{own.year}</Money> a month with your own AI key, or <Money>{ai.year}</Money> a month with AI included, when you pay yearly. See <Link href="/pricing">pricing</Link>.</>],
-    ["What is an AI key?", "It’s a code from an AI company that lets Daytone use their AI. If you’d rather not deal with one, pick Daytone + AI."],
+    ["What is an AI key?", "It’s a code from an AI company that lets Daytone use their AI. If you’d rather not deal with one, pick Pro."],
     ["Can you cancel?", "Yes, at any time, on your account page. Your plan then runs to the end of the month or year you have paid for."],
   ] },
   { id: "mac", name: "Your Mac", asked: [

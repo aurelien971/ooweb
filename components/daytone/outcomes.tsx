@@ -16,7 +16,7 @@ const ROWS: { icon: Thin; hue: number; many: string; what: string; hand: number;
 export function Outcomes() {
   return (
     <div className="outcomes">
-      <h2>One month of Daytone + AI could be</h2>
+      <h2>One month of Pro could be</h2>
       <ul>
         {ROWS.map((r) => (
           <li key={r.what} className="glass" style={{ "--hue": `var(--day-${r.hue})` } as React.CSSProperties}>

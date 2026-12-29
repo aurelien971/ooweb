@@ -140,14 +140,42 @@ h1 span { display: block; text-wrap: balance; }
 .done .w-tick path { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 0.14s ease 0.16s, opacity 0s 0.16s; }
 .unseen { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 
-/* Why pick it: the price in one big bold line, then three words to remember. Each box has a hint of one of the ring's colours along its edge */
-.why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; width: 100%; max-width: 740px; margin: 14px 0 0; padding: 0; list-style: none; text-align: left; }
-.why li { padding: 24px 24px 26px; border-radius: var(--corner); border: 1px solid color-mix(in srgb, var(--hue) 38%, transparent); background: linear-gradient(160deg, var(--glass-1), var(--glass-2)); }
-.why h3 { margin-bottom: 4px; font-size: 24px; font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; }
-.why .thin { width: 30px; height: 30px; margin-bottom: 16px; stroke-width: 1.4; }
-.why .big { grid-column: 1 / -1; padding: 34px 24px 36px; text-align: center; }
-.big h3 { font-size: 76px; font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; }
-.big small { font-size: 24px; font-weight: 300; letter-spacing: -0.01em; vertical-align: 0.1em; }
+/* Why pick it (components/daytone/points.tsx): a small stopwatch, a fine line to each reason, and nothing else */
+.points { position: relative; width: 100%; max-width: 920px; aspect-ratio: 920 / 400; }
+.lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lines path { fill: none; stroke: color-mix(in srgb, var(--ink) 22%, transparent); stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke 0.6s ease, stroke-dashoffset 1s cubic-bezier(0.3, 0.7, 0.2, 1) 0.4s; }
+.on .lines path { stroke-dashoffset: 0; }
+.on .lines .now { stroke: var(--hue); }
+.watch { position: absolute; left: 50%; top: 50%; width: 132px; height: 132px; transform: translate(-50%, -50%); }
+.watch .dial { width: 100%; height: 100%; --soft: 90%; }
+.watch .dial line { stroke-width: 1.8; }
+.watch .dial .main { stroke-width: 3; }
+.watch i { position: absolute; left: 50%; bottom: 50%; width: 1.5px; height: 40px; margin-left: -0.75px; border-radius: 1px; background: var(--ink); transform-origin: 50% 100%; transition: transform 0.9s cubic-bezier(0.4, 0, 0.1, 1); }
+.points ul { margin: 0; padding: 0; list-style: none; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; }
+.points li { position: absolute; white-space: nowrap; opacity: 0; transform: translateY(-50%); color: color-mix(in srgb, var(--ink) 66%, transparent); transition: color 0.6s ease, opacity 0.7s ease 0.9s; }
+.on li { opacity: 1; }
+.points .now { color: var(--ink); }
+.points b { font-weight: 500; }
+/* the node at the end of each line */
+.points li::before { content: ""; position: absolute; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: color-mix(in srgb, var(--ink) 40%, var(--dawn)); transition: background 0.6s ease; }
+.points .now::before { background: var(--hue); }
+.points li:nth-child(1), .points li:nth-child(2) { top: 21%; }
+.points li:nth-child(3), .points li:nth-child(4) { top: 79%; }
+.points li:nth-child(1), .points li:nth-child(4) { right: 71.500%; }
+.points li:nth-child(2), .points li:nth-child(3) { left: 71.500%; }
+.points li:nth-child(1)::before, .points li:nth-child(4)::before { right: -24px; }
+.points li:nth-child(2)::before, .points li:nth-child(3)::before { left: -24px; }
+/* narrow: one line down from the stopwatch, with the reasons along it */
+@media (max-width: 1000px) {
+  .points { width: auto; aspect-ratio: auto; display: grid; justify-items: start; }
+  .lines { display: none; }
+  .watch { position: relative; left: 0; top: 0; width: 96px; height: 96px; transform: none; }
+  .watch i { height: 29px; }
+  .points ul { position: relative; display: grid; gap: 26px; margin-left: 47px; padding: 40px 0 0; text-align: left; font-size: 22px; }
+  .points ul::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 14px; width: 1px; background: color-mix(in srgb, var(--ink) 22%, transparent); }
+  .points ul li:nth-child(n) { position: relative; top: auto; left: auto; right: auto; padding-left: 26px; transform: none; }
+  .points ul li:nth-child(n)::before { left: -3px; right: auto; }
+}
 .tiny { font-size: 13px; font-weight: 400; }
 @keyframes come { from { opacity: 0; transform: translateY(6px); } }
 @keyframes caret { 50% { opacity: 0; } }
@@ -178,41 +206,20 @@ h1 span { display: block; text-wrap: balance; }
 .apps img[src*="quickbooks"] { background: #2ca01c; }
 @media (max-width: 1000px) { .apps { grid-template-columns: repeat(10, 42px); } }
 
-/* Monthly or yearly: the pill slides under the one chosen */
-.every { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; }
-.every::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--thumb); box-shadow: 0 2px 8px -2px rgb(30 20 50 / 0.25); transition: transform 0.35s cubic-bezier(0.3, 0.9, 0.3, 1); }
-.day { --thumb: #ffffff; }
-@media (prefers-color-scheme: dark) { .day { --thumb: rgb(255 255 255 / 0.18); } }
-.every[data-every="year"]::before { transform: translateX(100%); }
-.every button { position: relative; min-width: 104px; height: 34px; padding: 0 18px; border: 0; border-radius: 999px; background: none; color: color-mix(in srgb, var(--ink) 62%, transparent); font: inherit; cursor: pointer; transition: color 0.25s ease; }
+/* Monthly or yearly: two words, and a fine line that slides under the one chosen */
+.every { position: relative; display: grid; grid-template-columns: 1fr 1fr; }
+.every::before { content: ""; position: absolute; bottom: 4px; left: calc(25% - 14px); width: 28px; height: 1.5px; border-radius: 1px; background: var(--day-9); transition: left 0.35s cubic-bezier(0.3, 0.9, 0.3, 1); }
+.every[data-every="year"]::before { left: calc(75% - 14px); }
+.every button { min-width: 92px; height: 44px; padding: 0 14px; border: 0; background: none; color: color-mix(in srgb, var(--ink) 62%, transparent); font: inherit; cursor: pointer; transition: color 0.25s ease; }
 .every button[aria-pressed="true"] { color: var(--ink); }
-.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; width: 100%; max-width: 740px; margin: 14px 0 6px; text-align: left; }
-.plans > div { display: flex; flex-direction: column; padding: 32px; border-radius: var(--corner); }
-.plan-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 28px; }
-.plans h3 { display: flex; align-items: center; gap: 10px; font-size: 22px; line-height: 1; }
-.plans h3 img { display: block; width: 132px; height: auto; }
-.tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px 5px 7px; border-radius: 5px; background: color-mix(in srgb, var(--ink) 9%, transparent); font-size: 12px; font-weight: 500; line-height: 1.4; white-space: nowrap; }
-.tag .thin, .own .thin { width: 14px; height: 14px; margin: 0; stroke-width: 1.8; }
-.own { white-space: nowrap; }
-.own .thin { margin: 0 4px 0 2px; vertical-align: -2px; }
-.price { margin: 22px 0 0; font-size: 54px; line-height: 1.2; letter-spacing: -0.035em; animation: come 0.4s ease; }
-.price .small { margin-left: 2px; letter-spacing: 0; }
-.plans ul { display: grid; gap: 12px; margin: 28px 0 34px; padding: 0; list-style: none; }
-.plans li { display: flex; align-items: flex-start; gap: 12px; }
-.plans .yes, .plans .no { flex: none; margin-top: 3px; width: 16px; height: 16px; fill: none; stroke: var(--day-9); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.plans .no { stroke: var(--day-4); }
-.get .go { width: 14px; height: 14px; margin: 1px -4px 0 7px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.plans .get { width: 100%; min-height: 44px; margin-top: auto; }
-/* for companies: one low line, as wide as the two cards */
-.teams { display: flex; align-items: center; gap: 24px; width: 100%; max-width: 740px; margin: -4px 0 6px; padding: 16px 20px 16px 32px; border-radius: var(--corner); text-align: left; }
-.teams h3 { font-size: 22px; line-height: 1.2; }
-.teams p { flex: 1; }
-.teams .get { flex: none; background: color-mix(in srgb, var(--ink) 9%, transparent); color: var(--ink); }
-#pricing { padding: 80px 0 24px; }
-#pricing h2 { margin-bottom: 4px; }
-#pricing .plans > div { padding: 26px 32px; }
-#pricing .plans ul { margin: 20px 0 24px; }
-#pricing .price { margin-top: 14px; }
+/* The two prices: no boxes, only space */
+.plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; max-width: 760px; margin: 34px 0 44px; }
+.plans > div { display: grid; justify-items: center; }
+.plans h3 { font-size: 24px; line-height: 1.3; }
+.price { margin: 10px 0 4px; font-size: 84px; font-weight: 200; line-height: 1.1; letter-spacing: -0.05em; animation: come 0.4s ease; }
+.differs { margin: 26px 0 24px; }
+.plans .get { min-width: 132px; }
+.soft { background: color-mix(in srgb, var(--ink) 9%, transparent); color: var(--ink); }
 
 /* The MacBook: as wide as fits beside the tabs, and no taller than the screen allows */
 .mac-demo { flex: none; align-self: center; width: min(1080px, 100vw - 340px); }
@@ -251,23 +258,12 @@ section#film { padding: 76px 0 24px; }
   .wheel { --bar: 66px; --reach: 190px; height: 250px; }
   .w-bar { gap: 13px; padding: 0 16px; font-size: 18px; }
   .w-bar .thin, .w-tick { width: 24px; height: 24px; }
-  .why { grid-template-columns: 1fr; gap: 10px; }
-  .why li { padding: 16px 18px 18px; }
-  .why li:not(.big) { display: grid; grid-template-columns: 26px 1fr; column-gap: 14px; }
-  .why .thin { grid-row: span 2; align-self: center; width: 26px; height: 26px; margin: 0; }
-  .why h3 { margin: 0; font-size: 19px; }
-  .why .big { padding: 24px 12px 26px; }
-  .big h3 { font-size: 46px; }
-  .big small { display: block; font-size: 17px; }
   .apps { grid-template-columns: repeat(6, 38px); gap: 12px 0; padding: 18px; }
   .apps li { width: 38px; height: 38px; border-radius: 9px; }
-  .plans { grid-template-columns: 1fr; gap: 14px; }
-  .plans > div { padding: 24px; }
-  .plans ul { gap: 9px; margin: 18px 0 22px; }
-  #pricing .plans > div { padding: 24px; }
-  .teams { flex-direction: column; align-items: flex-start; gap: 10px; margin-top: -4px; padding: 24px; }
-  .teams .get { width: 100%; min-height: 44px; margin-top: 8px; }
-  .price { font-size: 44px; }
+  .points + .tiny { margin-top: 22px; }
+  .plans { grid-template-columns: 1fr; gap: 38px; margin: 6px 0 22px; }
+  .price { margin: 2px 0; font-size: 62px; }
+  .differs { margin: 10px 0 14px; }
   .mac-demo { width: 100%; }
   .mac-demo .mac-room { height: 470px; }
 }

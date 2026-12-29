@@ -32,7 +32,7 @@ type Plan = {
 type Offers = { open?: boolean; live?: boolean; plans?: Plan[]; topup?: { price: string; credits: number } | null };
 type Line = { kind: string; credits: number; reason?: string | null; at?: Timestamp };
 
-const PLAN_NAMES: Record<string, string> = { own: "Your own key", plus: "Plus", pro: "Pro" };
+const PLAN_NAMES: Record<string, string> = { own: "Simple", plus: "Pro", pro: "Pro" };
 const LEDGER_NAMES: Record<string, string> = { plan: "Plan credits", topup: "Top-up", auto_topup: "Auto top-up", spend: "Used", plan_ended: "Plan ended" };
 const WORDS: Record<string, string> = {
   "not-open": "This is not open yet.",

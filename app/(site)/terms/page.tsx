@@ -60,7 +60,7 @@ export default function Terms() {
       <p>There are two plans. The prices are the same number in dollars, euros and pounds.</p>
       <ul>
         <li>Daytone, with your own AI key: ${own.billed} a year (${own.year} a month), paid once a year, or ${own.month} a month paid monthly.</li>
-        <li>Daytone + AI, with 2,000 credits every month: ${ai.billed} a year (${ai.year} a month), paid once a year, or ${ai.month} a month paid monthly.</li>
+        <li>Pro, with 2,000 credits every month: ${ai.billed} a year (${ai.year} a month), paid once a year, or ${ai.month} a month paid monthly.</li>
       </ul>
       <p>How paying works:</p>
       <ul>

@@ -53,7 +53,7 @@ const TABS: { id: Tab; label: string; icon: string }[] = [
   { id: "billing", label: "Plan and billing", icon: "i-receipt" },
   { id: "settings", label: "Settings", icon: "i-person" },
 ];
-const PLAN_NAMES: Record<string, string> = { own: "Your own key", plus: "Plus", pro: "Pro" };
+const PLAN_NAMES: Record<string, string> = { own: "Simple", plus: "Pro", pro: "Pro" };
 const LEDGER_NAMES: Record<string, string> = { plan: "Plan credits", topup: "Top-up", auto_topup: "Auto top-up", spend: "Used", plan_ended: "Plan ended" };
 const PROVIDER_NAMES: Record<string, string> = { "google.com": "Google", emailLink: "Email link", password: "Email link", "apple.com": "Apple" };
 const WORDS: Record<string, string> = {

@@ -25,8 +25,8 @@ Daytone (${SITE.replace("https://www.", "")}) is for people who want boring comp
 
 The number is the same in US dollars, euros and pounds. Both plans have unlimited tasks.
 
-- Daytone: $${own.year} a month paid yearly ($${own.billed} a year), or $${own.month} paid monthly. AI is not included: you use your own AI key and pay that provider for what you use.
-- Daytone + AI: $${ai.year} a month paid yearly ($${ai.billed} a year), or $${ai.month} paid monthly. AI is included, with 2,000 credits a month.
+- Simple: $${own.year} a month paid yearly ($${own.billed} a year), or $${own.month} paid monthly. AI is not included: you use your own AI key and pay that provider for what you use.
+- Pro: $${ai.year} a month paid yearly ($${ai.billed} a year), or $${ai.month} paid monthly. AI is included, with 2,000 credits a month.
 
 ## Pages
 

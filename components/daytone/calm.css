@@ -51,16 +51,11 @@
 .ask-foot { display: flex; gap: 12px; margin-top: 26px; }
 .calm .plain, .ask-foot button { padding: 10px 14px; border: 0; background: none; color: color-mix(in srgb, var(--ink) 66%, transparent); font: inherit; cursor: pointer; }
 .calm .plain:hover, .ask-foot button:hover { color: var(--ink); }
-.asked .plans { margin-top: 24px; }
-.asked .plans + p { margin-top: 14px; }
 
 /* the plans are tall: everything round them closes up, so they fit a laptop with "Not now" in sight */
 .last-one .asked { margin-top: 16px; }
 .last-one .asked h1 { margin-bottom: 16px; }
-.last-one .plans { margin-top: 16px; }
-.last-one .plans > div { padding: 26px 28px; }
-.last-one .price { margin-top: 14px; }
-.last-one .plans ul { margin: 18px 0 24px; }
+.last-one .plans { margin: 24px 0 30px; }
 .last-one .ask-foot { margin-top: 6px; }
 .calm > main:has(.last-one) { padding: 0 24px 16px; }
 
