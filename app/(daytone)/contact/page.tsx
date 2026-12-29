@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 
 export default function GetInTouch() {
   return (
-    <Read title="Get in touch" lead="Ask a question, tell us what went wrong, or name a boring job Daytone should take on." end={false}>
+    <Read title="Get in touch" lead="A question, a problem, or a boring job it should take on." end={false}>
       <Contact />
-      <p className="small quiet" style={{ marginTop: 24 }}>Asking for a whole team? Use the <Link href="/enterprise">companies page</Link>. The answer may already be in <Link href="/questions">Questions</Link>.</p>
+      <p className="aside small quiet">Asking for a whole team? Use the <Link href="/enterprise">companies page</Link>. The answer may already be in <Link href="/questions">Questions</Link>.</p>
     </Read>
   );
 }

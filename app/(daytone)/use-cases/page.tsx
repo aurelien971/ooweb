@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Outcomes } from "@/components/daytone/outcomes";
 import { Read } from "@/components/daytone/read";
 import { ThinIcon } from "@/components/daytone/thin";
 import { CASES } from "@/lib/cases";
@@ -12,17 +11,16 @@ export const metadata: Metadata = {
 
 export default function UseCases() {
   return (
-    <Read wide title="What can you hand over?" lead="If you do it again and again on your Mac, it’s worth a try. Here are six to start with.">
-      <div className="cards">
+    <Read wide title="What can you hand over?" lead="If you do it again and again, it’s worth a try.">
+      <div className="tiles">
         {CASES.map((c) => (
           <Link key={c.slug} href={`/use-cases/${c.slug}`} style={{ "--hue": `var(--day-${c.hue})` } as React.CSSProperties}>
             <ThinIcon name={c.icon} />
             <h2>{c.name}</h2>
-            <p className="quiet">{c.line}</p>
+            <p className="small quiet">{c.line}</p>
           </Link>
         ))}
       </div>
-      <Outcomes />
     </Read>
   );
 }

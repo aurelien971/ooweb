@@ -97,37 +97,30 @@ function Field({ label, value, select }: { label: string; value: string; select?
     </div>
   );
 }
-const Sent = () => <span className="applied"><span className="ok-dot"><Icon id="i-check" /></span>Your application has been submitted</span>;
+const Sent = () => <span className="applied"><span className="ok-dot"><Icon id="i-check" /></span>Sent</span>;
 
-// The pages after the first: three layouts in turn, each company with its own colour and its own questions
+// The pages after the first, each with its own company and its own question. Only what matters: the CV, the name, sent.
 const OtherPage = memo(function OtherPage({ j, i }: { j: Job; i: number }) {
-  const look = ["split", "stack", "steps"][i % 3];
-  const [l1, v1, s1] = EXTRAS[i % EXTRAS.length];
-  const [l2, v2, s2] = EXTRAS[(i + 3) % EXTRAS.length];
+  const [label, value, select] = EXTRAS[i % EXTRAS.length];
   return (
-    <div className={`page look-${look}`} style={{ "--brand": j.colour } as React.CSSProperties}>
-      <div className="post">
-        <span className="post-logo" style={{ background: j.colour }}>{j.co.slice(0, 1)}</span>
-        <div>
-          <span className="post-co">{j.co}</span>
-          <h4 className="post-role">{j.role}</h4>
-          <p className="post-meta">{j.meta}</p>
-        </div>
-      </div>
+    <div className="page">
+      <Post j={j} />
       <div className="apply">
-        <span className="apply-h">{look === "stack" ? "Quick apply" : look === "steps" ? "A few more questions" : "Apply for this job"}</span>
-        {look === "steps" && <span className="apply-steps"><i className="on"></i><i className="on"></i><span>Step 2 of 2</span></span>}
-        {look !== "steps" && <Field label="CV" value={`CV for ${j.co}.pdf`} />}
-        {look !== "steps" && <Field label="Full name" value="John Doe" />}
-        <Field label={l1} value={v1} select={s1} />
-        {look !== "split" && <Field label={l2} value={v2} select={s2} />}
-        {look === "split" && <div className="f"><span className="f-label">{j.q}</span><span className="f-radios"><span className="r on"><i></i>Yes</span><span className="r"><i></i>No</span></span></div>}
-        {look === "steps" && <span className="f-check"><i><Icon id="i-check" /></i>I agree to be contacted about this role</span>}
+        <Field label="CV" value={`CV for ${j.co}.pdf`} />
+        <Field label="Name" value="John Doe" />
+        <Field label={label} value={value} select={select} />
         <div className="apply-end"><Sent /></div>
       </div>
     </div>
   );
 });
+const Post = ({ j }: { j: Job }) => (
+  <div className="post">
+    <span className="post-logo" style={{ background: j.colour }}>{j.co.slice(0, 1)}</span>
+    <h4 className="post-role">{j.role}</h4>
+    <span className="post-co">{j.co}</span>
+  </div>
+);
 
 // The first page, filled in while you watch. f runs from 0 to 1.
 function FirstPage({ j, f, aim }: { j: Job; f: number; aim: boolean }) {
@@ -138,21 +131,12 @@ function FirstPage({ j, f, aim }: { j: Job; f: number; aim: boolean }) {
   const box = (on: boolean) => (on ? "f-box on" : "f-box");
   const sent = f >= 1;
   return (
-    <div className="page look-split">
-      <div className="post">
-        <span className="post-logo" style={{ background: j.colour }}>{j.co.slice(0, 1)}</span>
-        <div>
-          <span className="post-co">{j.co}</span>
-          <h4 className="post-role">{j.role}</h4>
-          <p className="post-meta">{j.meta}</p>
-        </div>
-      </div>
+    <div className="page">
+      <Post j={j} />
       <div className="apply">
-        <span className="apply-h">Apply for this job</span>
         <div className="f">
           <span className="f-label">CV</span>
           <span className={box(up > 0 && up < 1)} data-cur={aim && f < 0.24 ? "file" : undefined}>
-            <Icon id="i-file" className="f-doc" />
             {up === 0 ? <span className="f-dim">Upload file</span> : <span>CV for {j.co}.pdf</span>}
             {up > 0 && up < 1 && <span className="f-dim f-end">{Math.round(up * 100)}%</span>}
             {up === 1 && <Icon id="i-check" className="f-tick" />}
@@ -160,19 +144,15 @@ function FirstPage({ j, f, aim }: { j: Job; f: number; aim: boolean }) {
           </span>
         </div>
         <div className="f">
-          <span className="f-label">Full name</span>
+          <span className="f-label">Name</span>
           <span className={box(name > 0 && name < 1)} data-cur={aim && f >= 0.24 && f < 0.43 ? "name" : undefined}>{typed("John Doe", name)}{name > 0 && name < 1 && <span className="f-ins"></span>}{name === 1 && <Icon id="i-check" className="f-tick" />}</span>
         </div>
         <div className="f">
           <span className="f-label">Email</span>
           <span className={box(mail > 0 && mail < 1)} data-cur={aim && f >= 0.43 && f < 0.64 ? "mail" : undefined}>{typed("john.doe@mail.com", mail)}{mail > 0 && mail < 1 && <span className="f-ins"></span>}{mail === 1 && <Icon id="i-check" className="f-tick" />}</span>
         </div>
-        <div className="f">
-          <span className="f-label">{j.q}</span>
-          <span className="f-radios"><span className={f > 0.73 ? "r on" : "r"}><i data-cur={aim && f >= 0.64 ? "yes" : undefined}></i>Yes</span><span className="r"><i></i>No</span></span>
-        </div>
         <div className="apply-end">
-          {sent ? <Sent /> : <span className="apply-btn">Submit application</span>}
+          {sent ? <Sent /> : <span className="apply-btn" data-cur={aim && f >= 0.64 ? "yes" : undefined}>Send</span>}
         </div>
       </div>
     </div>
@@ -188,26 +168,23 @@ function Tailor({ j, p }: { j: Job; p: number }) {
   const [before, after] = j.copy.split("booking app");
   return (
     <div className="d-tailor">
-      <p className="m-say">Tailoring your CV for {j.co}</p>
+      <p className="m-say">Making your CV fit</p>
       <div>
-        <div className="d-ad">
-          <small>The job</small>
-          <b>{j.role}</b>
-          <p>{before}<mark className={p > 0.16 ? "on" : undefined}>booking app</mark>{after}</p>
+        <div>
+          <small>{j.co} wants</small>
+          <p className="d-want">{before}<mark className={p > 0.16 ? "on" : undefined}>booking app</mark>{after}</p>
         </div>
-        <div className="d-paper">
-          <b>John Doe</b>
-          <small>Product manager</small>
-          <div>{DID.map((line, i) => <p key={line} style={{ transform: `translateY(${(at[i] * 100).toFixed(1)}%)` }}><mark className={i === 2 && p > 0.24 ? "on" : undefined}>{line}</mark></p>)}</div>
-          <i /><i /><i />
+        <div>
+          <small>Your CV</small>
+          <div className="d-did">{DID.map((line, i) => <p key={line} style={{ transform: `translateY(${(at[i] * 100).toFixed(1)}%)` }}><mark className={i === 2 && p > 0.24 ? "on" : undefined}>{line}</mark></p>)}</div>
         </div>
       </div>
-      <p className={p > 0.7 ? "d-ready on" : "d-ready"}><span className="ok-dot"><Icon id="i-check" /></span>CV for {j.co}.pdf</p>
+      <p className={p > 0.7 ? "d-ready on" : "d-ready"}><span className="ok-dot"><Icon id="i-check" /></span>Ready</p>
     </div>
   );
 }
 
-// Beside the page while it works, as in the app: how many are done, the CV written for this job, and the last few sent
+// Beside the page while it works, as in the app: how many are done, what this CV puts first, and the last few sent
 function Panel({ j, first, sent, here, of }: { j: Job; first: string; sent: number; here: number; of: number }) {
   const done = Math.round(sent);
   return (
@@ -218,13 +195,8 @@ function Panel({ j, first, sent, here, of }: { j: Job; first: string; sent: numb
         <p><small>{done < of ? `Job ${done + 1} of ${of}` : of === 1 ? "The first one is sent" : "All done"}</small></p>
         <span className="d-prog"><i style={{ transform: `scaleX(${(sent / of).toFixed(4)})` }}></i></span>
       </div>
-      <p className="d-sub">CV for {j.co}</p>
-      <div className="d-paper" key={j.co}>
-        <b>John Doe</b>
-        <small>Product manager</small>
-        <p><mark className="on">{first}</mark></p>
-        <i /><i /><i />
-      </div>
+      <p className="d-sub">First on this CV</p>
+      <p className="d-lead" key={j.co}>{first}</p>
       <div className="d-last">
         {JOBS.slice(Math.max(0, here - 4), here + (done >= 1 && here === 0 ? 1 : 0)).reverse().map((o) => (
           <p key={o.co}><i style={{ background: o.colour }}>{o.co.slice(0, 1)}</i><span>{o.co}</span><small>Applied</small></p>

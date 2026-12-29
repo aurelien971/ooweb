@@ -21,19 +21,16 @@ export default async function RolePage({ params }: Props) {
   const r = ROLES.find((x) => x.slug === slug);
   if (!r) notFound();
   return (
-    <Read over={<><Link href="/careers">Careers</Link> · {HIRING ? "Open now" : "Planned, not open yet"}</>} title={r.name} lead={r.line} end={false}>
+    <Read over={<><Link href="/careers">Careers</Link>{HIRING ? "" : " · Not open yet"}</>} title={r.name} lead={r.line} end={false}>
       <dl className="role-facts">
-        <div><dt>{HIRING ? "Pay" : "Expected pay"}</dt><dd>{r.pay}</dd></div>
-        <div><dt>Your share</dt><dd>{r.share}</dd></div>
+        <div><dt className="small quiet">{HIRING ? "Pay" : "Expected pay"}</dt><dd>{r.pay}</dd></div>
+        <div><dt className="small quiet">Your share</dt><dd>{r.share}</dd></div>
       </dl>
       <div className="pair">
         <div><h2>What you’d do</h2><ul>{r.do.map((x) => <li key={x}>{x}</li>)}</ul></div>
         <div><h2>What you’d bring</h2><ul>{r.bring.map((x) => <li key={x}>{x}</li>)}</ul></div>
       </div>
-      <h2>Your first three months</h2>
-      <p>{r.first}</p>
-      <h2>{HIRING ? "Apply" : "Put your name down"}</h2>
-      <p>{HIRING ? "A few short answers. No cover letter." : "We’ll write to you when this role opens. No cover letter needed."}</p>
+      <h2 className="apply-title">{HIRING ? "Apply" : "Put your name down"}</h2>
       <Contact role={r.name} hiring={HIRING} />
     </Read>
   );

@@ -10,16 +10,17 @@ export const metadata: Metadata = {
 
 export default function Blog() {
   return (
-    <Read wide title="Blog" lead="Short reads on getting your time back.">
-      <div className="cards">
-        {POSTS.map((p, i) => (
-          <Link key={p.slug} href={`/blog/${p.slug}`} style={{ "--hue": `var(--day-${[9, 6, 1][i % 3]})` } as React.CSSProperties}>
-            <h2>{p.title}</h2>
-            <p className="quiet">{p.about}</p>
-            <p className="small quiet"><time dateTime={p.date}>{p.day}</time> · {p.minutes} min</p>
-          </Link>
+    <Read title="Blog" lead="Short reads on getting your time back.">
+      <ul className="rows">
+        {POSTS.map((p) => (
+          <li key={p.slug}>
+            <Link href={`/blog/${p.slug}`}>
+              <div><h2>{p.title}</h2><p className="small quiet">{p.about}</p></div>
+              <div className="fact small quiet">{p.minutes} min</div>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </Read>
   );
 }

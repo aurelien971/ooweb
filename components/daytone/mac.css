@@ -142,23 +142,15 @@
 .m-cv-ok .icon { width: 13px; height: 13px; stroke: #fff; stroke-width: 2.8; }
 .mac .m-carry { position: absolute; left: 50%; top: 50%; width: 210px; height: 58px; margin: -29px 0 0 -105px; padding: 0 14px 0 10px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px var(--hair), 0 18px 40px rgba(60, 40, 90, 0.2); pointer-events: none; }
 
-/* the CV rewritten for one job */
-.d-paper { padding: 20px 18px; border-radius: 4px; background: #fff; box-shadow: 0 0 0 1px rgba(29, 29, 31, 0.07), 0 10px 26px rgba(60, 40, 90, 0.1); text-align: left; }
-.d-paper b { display: block; font-size: 15px; }
-.d-paper small, .d-ad small { display: block; font-size: 12.5px; color: var(--grey); }
-.mac .d-paper p { margin-top: 12px; font-size: 13px; }
-.d-paper > i { display: block; height: 5px; margin-top: 10px; border-radius: 3px; background: rgba(29, 29, 31, 0.08); }
-.d-paper > i:last-child { width: 62%; }
-.mac mark { padding: 2px 5px; margin: 0 -5px; border-radius: 4px; background: transparent; color: inherit; transition: background-color 0.35s var(--ease); }
-.mac mark.on { background: #ffe3a6; }
-.d-tailor { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 36px; height: 100%; padding-bottom: 24px; }
-.d-tailor > div { display: grid; grid-template-columns: 270px 310px; align-items: center; gap: 56px; }
-.d-ad b { display: block; margin-top: 4px; font-size: 18px; }
-.mac .d-ad p { margin-top: 10px; line-height: 1.65; }
-.d-tailor .d-paper { padding: 26px 26px 28px; }
-.d-tailor .d-paper > div { position: relative; height: 96px; margin-top: 16px; }
-.mac .d-tailor .d-paper p { position: absolute; left: 0; top: 0; height: 32px; margin: 0; font-size: 14px; white-space: nowrap; }
-.d-tailor .d-paper p:last-child { width: 100%; background: #fff; }
+/* the CV made to fit one job: what they want on the left, what the CV says on the right. No paper, no card */
+.mac mark { white-space: nowrap; padding: 3px 7px; margin: 0 -7px; border-radius: 6px; background: transparent; color: inherit; transition: background-color 0.35s var(--ease); }
+.mac mark.on { background: rgba(36, 104, 220, 0.11); }
+.d-tailor { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 56px; height: 100%; padding-bottom: 24px; }
+.d-tailor > div { display: grid; grid-template-columns: 290px 290px; gap: 88px; }
+.d-tailor small { display: block; margin-bottom: 12px; font-size: 13px; color: var(--grey); }
+.mac .d-want { font-size: 17px; line-height: 1.6; }
+.d-did { position: relative; height: 114px; }
+.mac .d-did p { position: absolute; left: 0; top: 0; height: 38px; font-size: 17px; line-height: 27px; white-space: nowrap; }
 .d-ready { display: flex; align-items: center; gap: 10px; opacity: 0; transition: opacity 0.3s var(--ease); }
 .d-ready.on { opacity: 1; }
 
@@ -169,55 +161,43 @@
 .d-url .icon { width: 11px; height: 11px; stroke: var(--grey); stroke-width: 2; }
 .d-web > div { position: relative; flex: 1; overflow: hidden; }
 .d-sheet { position: absolute; inset: 0; }
-.d-panel { flex: none; width: 256px; padding: 14px 16px; }
-.d-card { margin-top: 12px; padding: 13px 14px 14px; border-radius: 14px; background: rgba(29, 29, 31, 0.045); }
+.d-panel { flex: none; width: 256px; padding: 16px 24px; }
+.d-card { margin-top: 26px; }
 .d-card p { display: flex; align-items: center; justify-content: space-between; font-variant-numeric: tabular-nums; }
-.d-card b { font-size: 21px; letter-spacing: -0.02em; }
+.mac .d-card b { font-size: 25px; font-weight: 400; letter-spacing: -0.022em; }
 .d-card small { font-size: 12.5px; color: var(--grey); }
-.d-card p i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(29, 29, 31, 0.07); }
+.d-card p i { display: grid; place-items: center; }
 .d-card .icon { width: 13px; height: 13px; stroke-width: 2.4; }
 .d-prog { display: block; height: 4px; margin-top: 11px; overflow: hidden; border-radius: 2px; background: rgba(29, 29, 31, 0.1); }
 .d-prog i { display: block; height: 100%; border-radius: 2px; background: #30D158; transform-origin: left; }
-.mac .d-sub { margin: 24px 0 10px; font-size: 13px; font-weight: 500; }
-.d-last { margin-top: 20px; }
+.mac .d-sub { margin: 36px 0 3px; font-size: 13px; color: var(--grey); }
+.d-lead { font-size: 17px; }
+.d-last { margin-top: 30px; }
 .d-last p { display: flex; align-items: center; gap: 10px; height: 42px; font-size: 13px; }
 .d-last i, .d-table p > span > i:first-child:not(:last-child) { display: grid; place-items: center; flex: none; color: #fff; font-style: normal; font-weight: 500; }
 .d-last i { width: 24px; height: 24px; border-radius: 6px; font-size: 12px; }
 .d-last small { margin-left: auto; font-size: 12.5px; color: var(--green); }
 
-/* the websites it fills in */
-.page { display: grid; grid-template-rows: auto 1fr; height: 100%; }
-.post { display: flex; align-items: center; gap: 18px; padding: 26px 48px 22px; }
-.post-logo { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 12px; color: #fff; font-weight: 600; font-size: 21px; }
-.post-co { font-size: 13px; color: var(--grey); }
-.mac .post-role { margin-top: 1px; font-weight: 500; font-size: 22px; line-height: 1.2; letter-spacing: -0.02em; }
-.mac .post-meta { margin-top: 3px; font-size: 13px; }
-.apply { display: flex; flex-direction: column; gap: 17px; padding: 26px 48px; background: rgba(29, 29, 31, 0.022); }
-.apply-h { font-size: 16px; font-weight: 500; }
-.f { display: grid; gap: 6px; }
-.f-label { font-size: 13px; }
-.f-box { position: relative; display: flex; align-items: center; gap: 9px; height: 40px; padding: 0 13px; overflow: hidden; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.16); white-space: nowrap; transition: box-shadow 0.2s var(--ease); }
+/* the websites it fills in: one narrow column, three answers on fine lines */
+.page { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; height: 100%; padding-bottom: 20px; }
+.post { display: grid; justify-items: center; text-align: center; }
+.post-logo { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 16px; border-radius: 11px; color: #fff; font-size: 19px; }
+.mac .post-role { font-weight: 400; font-size: 25px; line-height: 1.25; letter-spacing: -0.022em; }
+.post-co { margin-top: 3px; font-size: 15px; color: var(--grey); }
+.apply { display: grid; gap: 22px; width: 360px; }
+.f-label { display: block; font-size: 13px; color: var(--grey); }
+.f-box { position: relative; display: flex; align-items: center; gap: 9px; height: 36px; border-bottom: 1px solid rgba(29, 29, 31, 0.13); font-size: 17px; white-space: nowrap; transition: border-color 0.2s var(--ease); }
 .f-box:has(> .f-ins) { gap: 0; }
-.f-box.on { box-shadow: inset 0 0 0 1.5px var(--blue), 0 0 0 3px rgba(36, 104, 220, 0.14); }
+.f-box.on { border-color: var(--blue); }
 .f-box .icon { width: 15px; height: 15px; }
-.f-box .f-tick { margin-left: auto; stroke: #30b557; stroke-width: 2.4; }
-.f-box .f-caret { margin-left: auto; }
+.f-box .f-tick { margin-left: auto; stroke: #30b557; stroke-width: 2; }
+.f-box .f-caret { margin-left: auto; stroke: var(--grey); }
 .f-dim { color: var(--grey); }
-.f-end { margin-left: auto; font-variant-numeric: tabular-nums; }
-.f-load { position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: var(--blue); transform-origin: left; }
-.f-radios { display: flex; align-items: center; gap: 26px; height: 26px; }
-.r { display: inline-flex; align-items: center; gap: 8px; }
-.r i { width: 17px; height: 17px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 1px rgba(29, 29, 31, 0.35); transition: box-shadow 0.2s var(--ease); }
-.r.on i { box-shadow: inset 0 0 0 5px var(--blue); }
-.apply-end { display: grid; flex: none; height: 42px; margin-top: 6px; }
-.apply-btn { display: grid; place-items: center; border-radius: 9px; background: #1d1d1f; color: #fff; font-weight: 500; transition: transform 0.15s var(--ease); }
-.applied { display: flex; align-items: center; gap: 11px; font-weight: 500; }
-.apply-steps { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--grey); }
-.apply-steps i { width: 40px; height: 3px; border-radius: 2px; background: var(--brand); }
-.apply-steps span { margin-left: 6px; }
-.f-check { display: flex; align-items: center; gap: 10px; font-size: 13px; }
-.f-check i { display: grid; place-items: center; width: 17px; height: 17px; border-radius: 5px; background: var(--brand); }
-.f-check .icon { width: 11px; height: 11px; stroke: #fff; stroke-width: 3; }
+.f-end { margin-left: auto; font-size: 13px; font-variant-numeric: tabular-nums; }
+.f-load { position: absolute; left: 0; bottom: -1px; width: 100%; height: 1.5px; background: var(--blue); transform-origin: left; }
+.apply-end { display: grid; place-items: center; height: 40px; margin-top: 12px; }
+.apply-btn { display: grid; place-items: center; height: 40px; padding: 0 30px; border-radius: 999px; background: #1d1d1f; color: #fff; font-size: 15px; transition: transform 0.15s var(--ease); }
+.applied { display: flex; align-items: center; gap: 10px; font-size: 15px; }
 
 /* the answer: the task's own page, with the table or the graph, and the box to ask for changes */
 .d-answer { position: relative; height: 100%; padding: 0 48px; }
@@ -279,10 +259,10 @@
 .o-ask { padding: 28px 24px 22px; border-radius: 22px; background: #fff; box-shadow: 0 0 0 1px var(--hair), 0 18px 50px rgba(60, 40, 90, 0.16); }
 .o-ask > b { font-size: 21px; letter-spacing: -0.02em; }
 .mac .o-ask > p { margin-top: 5px; }
-.o-ask dl { display: grid; gap: 11px; margin: 20px 0 0; padding-top: 18px; border-top: 1px solid var(--hair); }
+.o-ask dl { display: grid; gap: 11px; margin: 24px 0 0; }
 .o-ask dl div { display: flex; justify-content: space-between; gap: 16px; }
 .o-ask dt { color: var(--grey); }
-.o-ask dd { margin: 0; font-weight: 500; text-align: right; }
+.o-ask dd { margin: 0; font-weight: 400; text-align: right; }
 .mac .o-ask .o-big { height: 58px; margin-top: 24px; font-size: 18px; }
 .mac .o-ask .o-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; font-size: 13px; text-align: center; }
 .o-two span { padding: 9px 0; border-radius: 999px; background: rgba(29, 29, 31, 0.05); }
@@ -359,7 +339,7 @@
   .m-in:not(.d-think) > * { animation: m-rise 0.45s var(--ease) both; }
   .m-in > :nth-child(3) { animation-delay: 0.05s; }
   .m-in > :nth-child(4) { animation-delay: 0.1s; }
-  .d-tailor, .d-tabs, .d-table, .d-panel .d-paper, .d-band > * { animation: m-rise 0.4s var(--ease) both; }
+  .d-tailor, .d-tabs, .d-table, .d-lead, .d-band > * { animation: m-rise 0.4s var(--ease) both; }
   .d-stage.moved { animation: m-rise 0.45s var(--ease) both; }
   .f-ins { animation: blink 1s steps(1) infinite; }
   .d-watch img:last-child { animation: d-lap 24s linear infinite; }
@@ -407,29 +387,28 @@
 .mac.tall .d-run { flex-direction: column; }
 .mac.tall .d-web { margin: 8px 8px 0; }
 .mac.tall .d-url { height: 24px; }
-.mac.tall .post { gap: 12px; padding: 8px 18px; }
-.mac.tall .post-logo { width: 34px; height: 34px; border-radius: 9px; font-size: 16px; }
-.mac.tall .post-role { font-size: 17px; }
-.mac.tall .post-co, .mac.tall .post-meta, .mac.tall .f-label { font-size: 12px; }
-.mac.tall .post-meta { margin-top: 0; }
-.mac.tall .apply { gap: 5px; padding: 7px 18px; }
-.mac.tall .apply-h { display: none; }
-.mac.tall .f { gap: 1px; }
-.mac.tall .f-box { height: 27px; font-size: 13px; }
-.mac.tall .f-radios { height: 20px; }
-.mac.tall .apply-end { height: 30px; margin-top: 1px; }
+.mac.tall .page { gap: 14px; padding-bottom: 6px; }
+.mac.tall .post-logo { width: 30px; height: 30px; margin-bottom: 6px; border-radius: 8px; font-size: 14px; }
+.mac.tall .post-role { font-size: 19px; }
+.mac.tall .post-co { margin: 0; font-size: 13px; }
+.mac.tall .apply { gap: 8px; width: 270px; }
+.mac.tall .f-label { font-size: 12px; }
+.mac.tall .f-box { height: 25px; font-size: 15px; }
+.mac.tall .apply-end, .mac.tall .apply-btn { height: 32px; }
+.mac.tall .apply-end { margin-top: 2px; }
+.mac.tall .d-tailor { gap: 20px; padding: 0; }
+.mac.tall .d-tailor .m-say { font-size: 21px; }
+.mac.tall .d-tailor > div { grid-template-columns: 300px; gap: 20px; }
+.mac.tall .d-tailor small { margin-bottom: 5px; }
+.mac.tall .d-want { font-size: 15px; line-height: 1.5; }
+.mac.tall .d-did { height: 96px; }
+.mac.tall .d-did p { height: 32px; font-size: 15px; }
 .mac.tall .d-panel { width: 100%; padding: 8px 8px 9px; }
 .mac.tall .d-panel > :not(.d-card) { display: none; }
 .mac.tall .d-card { display: grid; grid-template-columns: 1fr auto; align-items: center; margin: 0; padding: 8px 14px 10px; }
 .mac.tall .d-card p i { display: none; }
 .mac.tall .d-card b { font-size: 16px; }
 .mac.tall .d-prog { grid-column: 1 / -1; margin-top: 6px; }
-.mac.tall .d-tailor { gap: 14px; padding: 0; }
-.mac.tall .d-tailor .m-say { font-size: 19px; }
-.mac.tall .d-tailor > div { grid-template-columns: 300px; gap: 14px; }
-.mac.tall .d-ad p { margin-top: 4px; font-size: 13px; line-height: 1.5; }
-.mac.tall .d-tailor .d-paper { padding: 14px 18px; }
-.mac.tall .d-tailor .d-paper > div { margin-top: 8px; }
 .mac.tall .d-answer { padding: 0 24px; }
 .mac.tall .d-tools { right: 24px; top: 14px; }
 .mac.tall .d-tools > .icon:not(:first-child) { display: none; }

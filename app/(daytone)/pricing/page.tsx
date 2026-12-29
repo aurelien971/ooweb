@@ -23,12 +23,14 @@ const ASKED: Asked[] = [
 
 export default function Pricing() {
   return (
-    <Read wide title="What Daytone costs" lead={<>With your own AI key, it’s <Money>{own.year}</Money> a month. With AI included, it’s <Money>{ai.year}</Money> a month. Both are prices for paying yearly.</>}>
+    <Read wide title="Pick one">
       <div className="prices"><Prices /></div>
       <Outcomes />
-      <div className="asks later">
-        <h2>Good to know</h2>
-        <div><Folds asked={ASKED} /></div>
+      <div className="asks">
+        <div className="asks-group">
+          <h2>Good to know</h2>
+          <Folds asked={ASKED} />
+        </div>
       </div>
     </Read>
   );

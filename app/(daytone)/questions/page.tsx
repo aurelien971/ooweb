@@ -39,22 +39,16 @@ const GROUPS: { id: string; name: string; asked: Asked[] }[] = [
 
 export default function Questions() {
   return (
-    <Read wide>
+    <Read title="Questions, answered">
       <div className="asks">
-        <div className="asks-side">
-          <h1>Questions, answered</h1>
-          <nav aria-label="Topics">{GROUPS.map((g) => <a key={g.id} href={`#${g.id}`}>{g.name}</a>)}</nav>
-          <p className="small quiet">Something else? <Link className="link" href="/contact">Get in touch</Link></p>
-        </div>
-        <div className="asks-list">
-          {GROUPS.map((g, i) => (
-            <div key={g.id} id={g.id} className="asks-group">
-              <h2>{g.name}</h2>
-              <Folds asked={g.asked} first={i === 0} />
-            </div>
-          ))}
-        </div>
+        {GROUPS.map((g) => (
+          <div key={g.id} id={g.id} className="asks-group">
+            <h2>{g.name}</h2>
+            <Folds asked={g.asked} />
+          </div>
+        ))}
       </div>
+      <p className="aside small quiet">Something else? <Link href="/contact">Get in touch</Link></p>
     </Read>
   );
 }

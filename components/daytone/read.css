@@ -1,138 +1,139 @@
-/* Pages to read: one narrow column, the site's three sizes, and space instead of lines */
+/* Every page but the first (read.tsx). The same rules as the home page: a title in the middle, one thing to look at, and
+   space instead of boxes and lines. Three sizes: 38 for the title, 24 for the things under it, 15 to 18 to explain. */
 html:has(.read) { scroll-snap-type: none; }
 .read { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
 .read > .sprite { position: absolute; width: 0; height: 0; } /* the icons are drawn from here, never shown */
+.read main { flex: 1; width: 100%; max-width: 688px; margin: 0 auto; padding: 88px 32px 72px; text-align: left; }
 .wide-read main { max-width: 1048px; }
-.over { margin-bottom: 10px; }
-.over a { text-decoration: underline; text-underline-offset: 4px; }
-.read main { flex: 1; width: 100%; max-width: 740px; margin: 0 auto; padding: 96px 32px 64px; text-align: left; }
 .read p, .read li, .read h2, .read h3 { text-wrap: pretty; }
-.read h1 { margin-bottom: 18px; }
-.read .lead { font-size: 24px; line-height: 1.45; letter-spacing: -0.01em; }
-.read h2 { margin: 56px 0 10px; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; }
-.read h2 + ul, .read h2 + ol { margin-top: 0; }
-.read main > p + p, .read main > p + ul { margin-top: 12px; }
-.read main > ul + p, .read main > ol + p { margin-top: 16px; }
-.read main > .lead + p, .read main > script + p { margin-top: 32px; }
-.read main > ul, .read main > ol { display: grid; gap: 10px; margin: 12px 0 0; padding: 0 0 0 24px; }
-.read main > ol { gap: 16px; }
-.read li::marker { color: var(--day-9); }
-.read strong { font-weight: 600; }
-.read main p a { text-decoration: underline; text-underline-offset: 4px; }
+.read h1, .read .lead, .read .over { text-align: center; text-wrap: balance; }
+.read .over { margin-bottom: 12px; }
+.over a:hover { color: var(--ink); }
+.read .lead { max-width: 560px; margin: 16px auto 0; color: color-mix(in srgb, var(--ink) 66%, transparent); }
+.read h2 { margin: 0; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; }
+.read strong { font-weight: 500; }
+.read .aside { margin-top: 56px; text-align: center; }
+.read-end { margin-top: 96px; text-align: center; }
+.read footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; padding: 24px 32px 32px; color: color-mix(in srgb, var(--ink) 66%, transparent); }
+.read footer a:hover { color: var(--ink); }
 
-/* Questions: the topics stay on the left while the answers go by, each folded into one line */
-.asks { display: grid; grid-template-columns: 260px 1fr; gap: 72px; }
-.asks-side { position: sticky; top: 112px; align-self: start; }
-.asks-side nav { display: grid; margin: 22px 0 26px; border-left: 2px solid color-mix(in srgb, var(--ink) 10%, transparent); }
-.asks-side nav a { padding: 6px 0 6px 18px; color: color-mix(in srgb, var(--ink) 62%, transparent); font-size: 15px; font-weight: 400; transition: color 0.2s ease; }
-.asks-side nav a:hover { color: var(--ink); }
-.asks-group { scroll-margin-top: 96px; }
-.asks-group + .asks-group { margin-top: 48px; }
-.read .asks h2 { margin: 0 0 14px; font-size: 15px; font-weight: 400; letter-spacing: 0; color: color-mix(in srgb, var(--ink) 62%, transparent); }
-.asks details { margin-bottom: 8px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--glass-rim), inset 0 1px 0 var(--glass-top); interpolate-size: allow-keywords; }
-.asks summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 17px 22px 18px; border-radius: 10px; cursor: pointer; list-style: none; }
+/* Things to pick from: an icon, a name, a few words */
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 72px 32px; margin-top: 88px; }
+.tiles a { display: grid; justify-items: center; align-content: start; text-align: center; }
+.tiles .thin { width: 34px; height: 34px; margin-bottom: 18px; transition: stroke 0.25s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.tiles a:hover .thin { stroke: var(--hue); transform: translateY(-3px); }
+.tiles p { margin-top: 6px; }
+.tiles.few { margin-top: 40px; }
+.tiles.few .thin { width: 26px; height: 26px; margin-bottom: 12px; }
+.next { margin-top: 112px; }
+.next > h2 { text-align: center; }
+
+/* One job on the MacBook (shot.tsx), then what it does in three short lines */
+.read .shot { width: 100%; margin-top: 40px; }
+.shot > div:first-child { width: 100%; }
+.read .shot .mac-room { height: min(620px, 100svh - 330px); min-height: 380px; }
+.parts { position: relative; display: grid; grid-template-columns: repeat(3, 104px); margin-top: 26px; }
+.parts::before { content: ""; position: absolute; left: 38px; bottom: 2px; width: 28px; height: 1.5px; border-radius: 1px; background: var(--day-9); transform: translateX(calc(var(--now) * 104px)); transition: transform 0.45s cubic-bezier(0.3, 0.9, 0.3, 1); }
+.parts button { height: 44px; padding: 0; border: 0; background: none; color: color-mix(in srgb, var(--ink) 62%, transparent); font: inherit; font-size: 15px; font-weight: 400; cursor: pointer; transition: color 0.25s ease; }
+.parts button[aria-pressed="true"], .parts button:hover { color: var(--ink); }
+.shot .d-type > span { white-space: normal; }
+.shot .s-table { margin-top: 30px; font-size: 15px; }
+.shot .s-table > p { grid-template-columns: 1.3fr 1.4fr 1fr; animation: m-rise 0.4s var(--ease) both; }
+.shot .s-table p > span:last-child { text-align: left; color: inherit; }
+.shot .s-table p:first-child > span { color: var(--grey); }
+.shot .mac.tall .s-table > p:not(:first-child) { grid-template-columns: 1fr 1.15fr 1fr; gap: 10px; height: auto; min-height: 56px; padding: 9px 0; }
+.shot .mac.tall .s-table > p > span:nth-child(n) { display: block; white-space: normal; font-size: 13.5px; line-height: 1.35; }
+
+/* Steps: a thin number over a few words */
+.read .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 40px; margin: 88px 0 0; padding: 0; list-style: none; text-align: center; }
+.read .steps.four { grid-template-columns: repeat(4, 1fr); }
+.steps > li > span { display: block; margin-bottom: 14px; font-size: 38px; font-weight: 200; line-height: 1; }
+.steps p { margin-top: 6px; }
+
+/* Two short lists side by side */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 64px; margin-top: 104px; }
+.pair ul { display: grid; gap: 14px; margin: 18px 0 0; padding: 0; list-style: none; }
+.pair li { color: color-mix(in srgb, var(--ink) 76%, transparent); }
+
+/* A list of pages: posts, open jobs. The name on the left, one fact on the right */
+.rows { display: grid; gap: 44px; margin: 72px 0 0; padding: 0; list-style: none; }
+.rows a { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
+.rows a > div:first-child { transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.rows a:hover > div:first-child { transform: translateX(6px); }
+.rows p { margin-top: 5px; }
+.rows .fact { flex: none; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rows .fact p { margin: 0; }
+
+/* Something to read: only words, with room between the lines */
+.post-body { margin-top: 56px; line-height: 1.65; }
+.post-body h2 { margin: 52px 0 12px; }
+.post-body > p + p { margin-top: 18px; }
+.post-body ul, .post-body ol { display: grid; gap: 12px; margin: 16px 0 0; padding: 0 0 0 22px; }
+.post-body ul + p, .post-body ol + p { margin-top: 18px; }
+.post-body li { padding-left: 4px; }
+.post-body li::marker { color: color-mix(in srgb, var(--ink) 50%, transparent); }
+.post-body a, .aside a, .asks details p a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+
+/* Questions, each folded into one line */
+.asks { margin-top: 72px; }
+.asks > h2 { margin-bottom: 18px; }
+.asks-group { max-width: 624px; margin: 72px auto 0; scroll-margin-top: 40px; }
+.asks-group > h2 { font-size: 15px !important; font-weight: 400; letter-spacing: 0 !important; color: color-mix(in srgb, var(--ink) 62%, transparent); }
+.asks-group > h2 { margin-bottom: 8px; }
+.asks details { interpolate-size: allow-keywords; }
+.asks summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 56px; cursor: pointer; list-style: none; }
 .asks summary::-webkit-details-marker { display: none; }
-.asks summary:hover { background: color-mix(in srgb, var(--ink) 3%, transparent); }
-.asks summary:focus-visible { outline: 2px solid var(--d); outline-offset: 2px; }
-.asks summary svg { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--day-9); stroke-width: 1.4; stroke-linecap: round; }
+.asks summary:focus-visible { outline: 2px solid var(--d); outline-offset: 4px; border-radius: 6px; }
+.asks h3 { font-size: 20px; line-height: 1.4; }
+.asks summary svg { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--ink); stroke-width: 1.1; stroke-linecap: round; opacity: 0.6; }
+.asks summary:hover svg { opacity: 1; }
 .asks .up { transform-origin: center; transition: transform 0.25s ease; }
 .asks [open] .up { transform: scaleY(0); }
 .asks details::details-content { height: 0; overflow: hidden; transition: height 0.28s cubic-bezier(0.3, 0.9, 0.3, 1), content-visibility 0.28s allow-discrete; }
 .asks details[open]::details-content { height: auto; }
-.asks details p { max-width: 600px; padding: 0 22px 22px; color: color-mix(in srgb, var(--ink) 76%, transparent); }
+.asks details p { max-width: 560px; padding: 0 0 20px; color: color-mix(in srgb, var(--ink) 72%, transparent); }
 
-/* the same rows lower down on a page, with one title beside them */
-.read .later { margin-top: 96px; }
-.read .asks.later h2 { margin: 14px 0 0; font-size: 24px; font-weight: 300; color: inherit; }
+/* Prices, and what a month comes to */
+.read .prices { display: flex; flex-direction: column; align-items: center; gap: 18px; margin-top: 32px; text-align: center; }
+.outcomes { margin-top: 128px; text-align: center; }
+.outcomes ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: 40px 0 32px; padding: 0; list-style: none; }
+.outcomes strong { display: block; margin-bottom: 6px; font-size: 68px; font-weight: 200; line-height: 1.1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.outcomes > p { max-width: 560px; margin: 0 auto; }
 
-/* How it works, one card a step */
-.read .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 48px 0 0; padding: 0; list-style: none; }
-.steps li { margin: 0; padding: 24px 24px 28px; border-radius: 10px; }
-.steps span { font-size: 44px; font-weight: 200; line-height: 1; color: var(--hue); }
-.read .steps h2 { margin: 20px 0 6px; font-size: 20px; }
+/* What a job pays, then a message to us: written straight on the page, each answer on its own fine line, as in signing in */
+.role-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 56px 0 0; text-align: center; }
+.role-facts dd { margin: 4px 0 0; font-size: 24px; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.read .apply-title { margin-top: 104px; text-align: center; }
+form.contact { display: grid; justify-items: center; gap: 34px; max-width: 420px; margin: 56px auto 0; }
+.contact label { display: grid; gap: 2px; width: 100%; }
+.contact label span { color: color-mix(in srgb, var(--ink) 62%, transparent); font-size: 15px; font-weight: 400; }
+.contact input, .contact textarea { width: 100%; min-height: 44px; padding: 8px 0; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 34%, transparent); border-radius: 0; outline: 0; background: none; color: inherit; font: inherit; font-size: 20px; line-height: 1.4; resize: none; field-sizing: content; transition: border-color 0.2s ease; }
+.contact textarea { max-height: 320px; }
+.contact input:focus, .contact textarea:focus { border-color: var(--day-9); box-shadow: 0 1px 0 var(--day-9); }
+.contact input::placeholder { color: color-mix(in srgb, var(--ink) 50%, transparent); opacity: 1; }
+.contact .get { min-width: 120px; }
+.contact > p { margin-top: -14px; text-align: center; }
+p.contact { margin-top: 56px; }
 
-/* Cards that lead to a page of their own: use cases, posts */
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 48px; }
-.cards.two { grid-template-columns: repeat(2, 1fr); }
-.cards a { display: flex; flex-direction: column; padding: 26px 26px 28px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--hue, var(--day-9)) 34%, transparent); background: linear-gradient(160deg, var(--glass-1), var(--glass-2)); transition: border-color 0.2s ease, transform 0.25s ease; }
-.cards a:hover { border-color: color-mix(in srgb, var(--hue, var(--day-9)) 80%, transparent); transform: translateY(-2px); }
-.cards .thin { width: 30px; height: 30px; margin-bottom: 20px; }
-.read .cards h2 { margin: 0 0 8px; font-size: 22px; }
-.cards .small:last-child { margin-top: auto; padding-top: 22px; }
-.others { margin-top: 72px; }
-.others .cards { margin-top: 18px; }
-.read .others > h2 { margin: 0; }
-
-/* One use case: what is said, as it looks when typed, then what comes back */
-.say { display: flex; align-items: center; gap: 18px; margin-top: 40px; padding: 20px 20px 20px 26px; border-radius: 999px; }
-.say p { flex: 1; }
-.say span { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); }
-.say svg { width: 16px; height: 16px; fill: none; stroke: var(--paper); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
-.pair ul, .pair ol { display: grid; gap: 10px; margin: 0; padding: 0 0 0 24px; }
-.result { margin-top: 12px; padding: 8px 26px 12px; border-radius: 10px; overflow-x: auto; }
-.result table { width: 100%; border-collapse: collapse; }
-.result th, .result td { padding: 12px 20px 12px 0; text-align: left; font-weight: inherit; vertical-align: top; }
-.result th { color: color-mix(in srgb, var(--ink) 62%, transparent); font-size: 15px; font-weight: 400; }
-.result + p { margin-top: 10px; }
-
-/* A message to us */
-.contact.glass { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 40px; padding: 32px; border-radius: 10px; }
-.contact label { display: grid; gap: 8px; }
-.contact label span { font-size: 15px; font-weight: 400; }
-.contact .all-wide, .contact > p { grid-column: 1 / -1; }
-.contact input, .contact textarea { width: 100%; padding: 11px 14px; border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); border-radius: 6px; background: transparent; color: inherit; font: inherit; resize: vertical; }
-.contact input:focus, .contact textarea:focus { outline: 2px solid var(--day-9); outline-offset: 0; border-color: transparent; }
-.contact .get { justify-self: start; min-width: 108px; }
-p.contact { margin-top: 40px; }
-
-
-/* What a month comes to: the numbers are the loudest thing on the page */
-.outcomes { margin-top: 88px; }
-.read .outcomes h2 { margin: 0 0 22px; }
-.outcomes ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 0 0 18px; padding: 0; list-style: none; }
-.outcomes li { display: flex; flex-direction: column; margin: 0; padding: 24px 24px 26px; border-radius: 10px; }
-.outcomes .thin { width: 26px; height: 26px; margin: 0; stroke: var(--hue); }
-.outcomes strong { margin-top: 18px; font-size: clamp(48px, 6vw, 68px); font-weight: 200; line-height: 1.05; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.outcomes em { margin-top: 16px; font-size: 15px; font-style: normal; color: color-mix(in srgb, var(--ink) 62%, transparent); }
-
-/* The team: one line a role, what it pays at the end of it */
-.roles { margin-top: 48px; }
-.read .roles h2 { margin: 0 0 14px; font-size: 15px; font-weight: 400; letter-spacing: 0; color: color-mix(in srgb, var(--ink) 62%, transparent); }
-.roles ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.roles li { margin: 0; }
-.roles a { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 26px 22px; border-radius: 10px; transition: transform 0.25s ease; }
-.roles a:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--hue); }
-.roles a > span { display: grid; gap: 2px; }
-.roles strong { font-weight: 400; }
-.roles .role-pay { flex: none; text-align: right; font-variant-numeric: tabular-nums; }
-.role-facts { display: flex; flex-wrap: wrap; gap: 20px 56px; margin: 40px 0 0; }
-.role-facts dt { font-size: 15px; font-weight: 400; color: color-mix(in srgb, var(--ink) 62%, transparent); }
-.role-facts dd { margin: 0; font-size: 24px; font-variant-numeric: tabular-nums; }
-
-.read .prices { display: flex; flex-direction: column; align-items: center; gap: 18px; margin-top: 48px; text-align: center; }
-.read .read-end { margin-top: 72px; text-align: center; }
-.read footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; padding: 24px 32px 32px; }
-@media (max-width: 640px) {
-  .read main { padding: 48px 24px 48px; }
-  .read .lead { font-size: 20px; }
-  .read h2 { margin-top: 44px; font-size: 22px; }
-  .asks, .cards, .cards.two, .pair, .contact.glass { grid-template-columns: 1fr; }
-  .outcomes, .read .later { margin-top: 56px; }
-  .read .steps { grid-template-columns: 1fr; gap: 8px; margin-top: 32px; }
-  .asks.later { gap: 14px; }
-  .outcomes ul { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .outcomes li { padding: 18px 16px 20px; }
-  .outcomes strong { font-size: 40px; }
-  .roles a { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px 20px 20px; }
-  .roles .role-pay { text-align: left; }
-  .asks { gap: 40px; }
-  .asks-side { position: static; }
-  .asks-side nav { display: none; }
-  .asks summary { padding: 15px 18px 16px; }
-  .asks details p { padding: 0 18px 18px; }
-  .cards { margin-top: 32px; }
-  .say { border-radius: 24px; }
-  .contact.glass { padding: 24px; }
+@media (max-width: 860px) {
+  .read .steps.four { grid-template-columns: 1fr 1fr; }
 }
-@media (min-width: 761px) and (max-width: 1080px) { .read .steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) {
+  .read main { padding: 48px 24px 56px; }
+  .read h2 { font-size: 22px; }
+  .tiles { grid-template-columns: 1fr 1fr; gap: 48px 16px; margin-top: 56px; }
+  .tiles h2 { font-size: 19px; }
+  .tiles.few { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .next, .read-end, .outcomes { margin-top: 80px; }
+  .read .steps, .read .steps.four { grid-template-columns: 1fr; gap: 36px; margin-top: 64px; }
+  .steps > li > span { margin-bottom: 6px; font-size: 30px; }
+  .pair { grid-template-columns: 1fr; gap: 52px; margin-top: 72px; }
+  .rows { gap: 36px; margin-top: 56px; }
+  .rows a { display: block; }
+  .rows .fact { margin-top: 8px; text-align: left; white-space: normal; }
+  .outcomes ul { grid-template-columns: 1fr; gap: 26px; }
+  .outcomes strong { margin: 0; font-size: 54px; }
+  .role-facts { gap: 16px; }
+  .role-facts dd { font-size: 18px; }
+  .read .shot .mac-room { height: 470px; }
+}

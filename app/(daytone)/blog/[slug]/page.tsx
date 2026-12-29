@@ -27,12 +27,12 @@ export default async function BlogPost({ params }: Props) {
   return (
     <Read over={<><Link href="/blog">Blog</Link> · <time dateTime={p.date}>{p.day}</time> · {p.minutes} min</>} title={p.title} lead={p.about} end={false}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(facts).replace(/</g, "\\u003c") }} />
-      {p.body}
-      <div className="others">
+      <div className="post-body">{p.body}</div>
+      <div className="next">
         <h2>Read next</h2>
-        <div className="cards two">
-          {POSTS.filter((o) => o !== p).slice(0, 2).map((o) => <Link key={o.slug} href={`/blog/${o.slug}`}><p>{o.title}</p></Link>)}
-        </div>
+        <ul className="rows">
+          {POSTS.filter((o) => o !== p).slice(0, 2).map((o) => <li key={o.slug}><Link href={`/blog/${o.slug}`}><div>{o.title}</div><div className="fact small quiet">{o.minutes} min</div></Link></li>)}
+        </ul>
       </div>
     </Read>
   );
