@@ -37,10 +37,10 @@ export function Prices() {
               {!plan.ai && <span className="tag"><ThinIcon name="key" />Needs an AI key</span>}
             </div>
             <p className="price" key={every}>{sign}{plan[every]} <span className="small quiet">a month</span></p>
-            <p className="small quiet">{every === "year" ? `${sign}${plan.billed} once a year` : "Paid every month"}</p>
+            <p className="small quiet">{every === "year" ? `${sign}${plan.billed} yearly` : "\u00a0"}</p>
             <ul className="small">
               {BOTH.map((what) => <li key={what}><Yes />{what}</li>)}
-              {plan.ai ? <li><Yes />AI included, 2,000 credits a month</li> : <li><No /><span>No AI included <span className="own">(<ThinIcon name="key" />bring your own key)</span></span></li>}
+              {plan.ai ? <li><Yes />AI included, 2,000 monthly credits</li> : <li><No /><span>No AI included <span className="own">(<ThinIcon name="key" />bring your own key)</span></span></li>}
             </ul>
             <a className="get" href={plan.href[every]}>Continue<svg className="go" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3.500 4.500 4.500L6 12.500" /></svg></a>
           </div>
