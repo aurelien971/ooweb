@@ -8,6 +8,7 @@ import { Sky } from "@/components/daytone/sky";
 import { Top } from "@/components/daytone/top";
 import { Wheel } from "@/components/daytone/wheel";
 import { Sprite } from "@/components/sprite";
+import { LATEST } from "@/lib/posts";
 import { FACTS } from "@/lib/site";
 
 // The whole site is this page. The words are for a five-year-old: short, plain, about the reader and never about us.
@@ -44,7 +45,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FACTS).replace(/</g, "\\u003c") }} />
       <Sky />
       <Sprite />
-      <Top download={DOWNLOAD} />
+      <Top download={DOWNLOAD} latest={LATEST} />
       <Rail stops={STOPS} />
       <main className="all">
         <section id="start" className="hero">

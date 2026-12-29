@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { Get } from "./get";
+import { Menu, type Latest } from "./menu";
 
 // Whether this browser is signed in, as lib/firebase.ts leaves it, so the bar says "Console" and not "Sign in".
 const listen = (changed: () => void) => {
@@ -17,7 +19,8 @@ const signedIn = () => {
 };
 
 // The bar at the top. Its download button waits until the one in the circle has gone, so there are never two.
-export function Top({ download }: { download: string }) {
+// `home` is true on the home page, where the logo goes to the top and Pricing is further down.
+export function Top({ download, latest, home = true }: { download: string; latest: Latest; home?: boolean }) {
   const [past, setPast] = useState(false);
   const inside = useSyncExternalStore(listen, signedIn, () => false);
 
@@ -31,7 +34,7 @@ export function Top({ download }: { download: string }) {
 
   return (
     <header className="top small">
-      <a className="home" href="#" aria-label="Daytone beta, back to the top">
+      <a className="home" href={home ? "#" : "/"} aria-label={home ? "Daytone beta, back to the top" : "Daytone beta, home"}>
         <picture>
           <source media="(prefers-color-scheme: dark)" srcSet="/daytone/wordmark-small-on-dark.svg" />
           <img src="/daytone/wordmark-small-on-light.svg" width="140" height="22" alt="" />
@@ -39,7 +42,9 @@ export function Top({ download }: { download: string }) {
         <span className="beta">Beta</span>
       </a>
       <nav aria-label="Main">
-        <a className="wide" href="#pricing">Pricing</a>
+        <Link className="wide" href="/use-cases">Use cases</Link>
+        <a className="wide" href={home ? "#pricing" : "/pricing"}>Pricing</a>
+        <Menu latest={latest} />
         <a href={inside ? "/console" : "/login"}>{inside ? "Console" : "Sign in"}</a>
         {past && <Get href={download}>Download</Get>}
       </nav>

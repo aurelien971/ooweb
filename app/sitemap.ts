@@ -1,8 +1,14 @@
 import type { MetadataRoute } from "next";
+import { CASES } from "@/lib/cases";
+import { POSTS } from "@/lib/posts";
+import { HIRING, ROLES } from "@/lib/roles";
 import { SITE } from "@/lib/site";
 
 // The pages to be found. Leave out anything with "noindex" (login, welcome, console).
-const PAGES = ["", "/enterprise", "/privacy", "/terms"];
+const PAGES = [
+  "", "/what-is-daytone", "/use-cases", ...CASES.map((c) => `/use-cases/${c.slug}`), "/pricing", "/questions",
+  "/blog", ...POSTS.map((p) => `/blog/${p.slug}`), "/careers", ...(HIRING ? ROLES.map((r) => `/careers/${r.slug}`) : []), "/contact", "/enterprise", "/privacy", "/terms",
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return PAGES.map((page) => ({ url: `${SITE}${page}` }));

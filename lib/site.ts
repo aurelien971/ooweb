@@ -8,7 +8,7 @@ import { PLANS } from "./plans";
 export const SITE = "https://www.daytone.ai";
 
 export const WHAT =
-  "Daytone is a Mac app that does repetitive computer tasks for you. Describe a task or show it once, and it does it again for you.";
+  "Daytone is a Mac app that does repetitive computer tasks for you. Describe a task or show it once, and it does it again whenever you want.";
 
 // Shared by both layouts. "./" is the page's own address, so every page names itself and drops anything after a "?".
 export const shared: Metadata = {

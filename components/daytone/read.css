@@ -1,0 +1,138 @@
+/* Pages to read: one narrow column, the site's three sizes, and space instead of lines */
+html:has(.read) { scroll-snap-type: none; }
+.read { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+.read > .sprite { position: absolute; width: 0; height: 0; } /* the icons are drawn from here, never shown */
+.wide-read main { max-width: 1048px; }
+.over { margin-bottom: 10px; }
+.over a { text-decoration: underline; text-underline-offset: 4px; }
+.read main { flex: 1; width: 100%; max-width: 740px; margin: 0 auto; padding: 96px 32px 64px; text-align: left; }
+.read p, .read li, .read h2, .read h3 { text-wrap: pretty; }
+.read h1 { margin-bottom: 18px; }
+.read .lead { font-size: 24px; line-height: 1.45; letter-spacing: -0.01em; }
+.read h2 { margin: 56px 0 10px; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; }
+.read h2 + ul, .read h2 + ol { margin-top: 0; }
+.read main > p + p, .read main > p + ul { margin-top: 12px; }
+.read main > ul + p, .read main > ol + p { margin-top: 16px; }
+.read main > .lead + p, .read main > script + p { margin-top: 32px; }
+.read main > ul, .read main > ol { display: grid; gap: 10px; margin: 12px 0 0; padding: 0 0 0 24px; }
+.read main > ol { gap: 16px; }
+.read li::marker { color: var(--day-9); }
+.read strong { font-weight: 600; }
+.read main p a { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Questions: the topics stay on the left while the answers go by, each folded into one line */
+.asks { display: grid; grid-template-columns: 260px 1fr; gap: 72px; }
+.asks-side { position: sticky; top: 112px; align-self: start; }
+.asks-side nav { display: grid; margin: 22px 0 26px; border-left: 2px solid color-mix(in srgb, var(--ink) 10%, transparent); }
+.asks-side nav a { padding: 6px 0 6px 18px; color: color-mix(in srgb, var(--ink) 62%, transparent); font-size: 15px; font-weight: 400; transition: color 0.2s ease; }
+.asks-side nav a:hover { color: var(--ink); }
+.asks-group { scroll-margin-top: 96px; }
+.asks-group + .asks-group { margin-top: 48px; }
+.read .asks h2 { margin: 0 0 14px; font-size: 15px; font-weight: 400; letter-spacing: 0; color: color-mix(in srgb, var(--ink) 62%, transparent); }
+.asks details { margin-bottom: 8px; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--glass-rim), inset 0 1px 0 var(--glass-top); interpolate-size: allow-keywords; }
+.asks summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 17px 22px 18px; border-radius: 10px; cursor: pointer; list-style: none; }
+.asks summary::-webkit-details-marker { display: none; }
+.asks summary:hover { background: color-mix(in srgb, var(--ink) 3%, transparent); }
+.asks summary:focus-visible { outline: 2px solid var(--d); outline-offset: 2px; }
+.asks summary svg { flex: none; width: 16px; height: 16px; fill: none; stroke: var(--day-9); stroke-width: 1.4; stroke-linecap: round; }
+.asks .up { transform-origin: center; transition: transform 0.25s ease; }
+.asks [open] .up { transform: scaleY(0); }
+.asks details::details-content { height: 0; overflow: hidden; transition: height 0.28s cubic-bezier(0.3, 0.9, 0.3, 1), content-visibility 0.28s allow-discrete; }
+.asks details[open]::details-content { height: auto; }
+.asks details p { max-width: 600px; padding: 0 22px 22px; color: color-mix(in srgb, var(--ink) 76%, transparent); }
+
+/* the same rows lower down on a page, with one title beside them */
+.read .later { margin-top: 96px; }
+.read .asks.later h2 { margin: 14px 0 0; font-size: 24px; font-weight: 300; color: inherit; }
+
+/* How it works, one card a step */
+.read .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 48px 0 0; padding: 0; list-style: none; }
+.steps li { margin: 0; padding: 24px 24px 28px; border-radius: 10px; }
+.steps span { font-size: 44px; font-weight: 200; line-height: 1; color: var(--hue); }
+.read .steps h2 { margin: 20px 0 6px; font-size: 20px; }
+
+/* Cards that lead to a page of their own: use cases, posts */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 48px; }
+.cards.two { grid-template-columns: repeat(2, 1fr); }
+.cards a { display: flex; flex-direction: column; padding: 26px 26px 28px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--hue, var(--day-9)) 34%, transparent); background: linear-gradient(160deg, var(--glass-1), var(--glass-2)); transition: border-color 0.2s ease, transform 0.25s ease; }
+.cards a:hover { border-color: color-mix(in srgb, var(--hue, var(--day-9)) 80%, transparent); transform: translateY(-2px); }
+.cards .thin { width: 30px; height: 30px; margin-bottom: 20px; }
+.read .cards h2 { margin: 0 0 8px; font-size: 22px; }
+.cards .small:last-child { margin-top: auto; padding-top: 22px; }
+.others { margin-top: 72px; }
+.others .cards { margin-top: 18px; }
+.read .others > h2 { margin: 0; }
+
+/* One use case: what is said, as it looks when typed, then what comes back */
+.say { display: flex; align-items: center; gap: 18px; margin-top: 40px; padding: 20px 20px 20px 26px; border-radius: 999px; }
+.say p { flex: 1; }
+.say span { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--ink); }
+.say svg { width: 16px; height: 16px; fill: none; stroke: var(--paper); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+.pair ul, .pair ol { display: grid; gap: 10px; margin: 0; padding: 0 0 0 24px; }
+.result { margin-top: 12px; padding: 8px 26px 12px; border-radius: 10px; overflow-x: auto; }
+.result table { width: 100%; border-collapse: collapse; }
+.result th, .result td { padding: 12px 20px 12px 0; text-align: left; font-weight: inherit; vertical-align: top; }
+.result th { color: color-mix(in srgb, var(--ink) 62%, transparent); font-size: 15px; font-weight: 400; }
+.result + p { margin-top: 10px; }
+
+/* A message to us */
+.contact.glass { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 40px; padding: 32px; border-radius: 10px; }
+.contact label { display: grid; gap: 8px; }
+.contact label span { font-size: 15px; font-weight: 400; }
+.contact .all-wide, .contact > p { grid-column: 1 / -1; }
+.contact input, .contact textarea { width: 100%; padding: 11px 14px; border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent); border-radius: 6px; background: transparent; color: inherit; font: inherit; resize: vertical; }
+.contact input:focus, .contact textarea:focus { outline: 2px solid var(--day-9); outline-offset: 0; border-color: transparent; }
+.contact .get { justify-self: start; min-width: 108px; }
+p.contact { margin-top: 40px; }
+
+
+/* What a month comes to: the numbers are the loudest thing on the page */
+.outcomes { margin-top: 88px; }
+.read .outcomes h2 { margin: 0 0 22px; }
+.outcomes ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 0 0 18px; padding: 0; list-style: none; }
+.outcomes li { display: flex; flex-direction: column; margin: 0; padding: 24px 24px 26px; border-radius: 10px; }
+.outcomes .thin { width: 26px; height: 26px; margin: 0; stroke: var(--hue); }
+.outcomes strong { margin-top: 18px; font-size: clamp(48px, 6vw, 68px); font-weight: 200; line-height: 1.05; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.outcomes em { margin-top: 16px; font-size: 15px; font-style: normal; color: color-mix(in srgb, var(--ink) 62%, transparent); }
+
+/* The team: one line a role, what it pays at the end of it */
+.roles { margin-top: 48px; }
+.read .roles h2 { margin: 0 0 14px; font-size: 15px; font-weight: 400; letter-spacing: 0; color: color-mix(in srgb, var(--ink) 62%, transparent); }
+.roles ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.roles li { margin: 0; }
+.roles a { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 20px 26px 22px; border-radius: 10px; transition: transform 0.25s ease; }
+.roles a:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--hue); }
+.roles a > span { display: grid; gap: 2px; }
+.roles strong { font-weight: 400; }
+.roles .role-pay { flex: none; text-align: right; font-variant-numeric: tabular-nums; }
+.role-facts { display: flex; flex-wrap: wrap; gap: 20px 56px; margin: 40px 0 0; }
+.role-facts dt { font-size: 15px; font-weight: 400; color: color-mix(in srgb, var(--ink) 62%, transparent); }
+.role-facts dd { margin: 0; font-size: 24px; font-variant-numeric: tabular-nums; }
+
+.read .prices { display: flex; flex-direction: column; align-items: center; gap: 18px; margin-top: 48px; text-align: center; }
+.read .read-end { margin-top: 72px; text-align: center; }
+.read footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; padding: 24px 32px 32px; }
+@media (max-width: 640px) {
+  .read main { padding: 48px 24px 48px; }
+  .read .lead { font-size: 20px; }
+  .read h2 { margin-top: 44px; font-size: 22px; }
+  .asks, .cards, .cards.two, .pair, .contact.glass { grid-template-columns: 1fr; }
+  .outcomes, .read .later { margin-top: 56px; }
+  .read .steps { grid-template-columns: 1fr; gap: 8px; margin-top: 32px; }
+  .asks.later { gap: 14px; }
+  .outcomes ul { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .outcomes li { padding: 18px 16px 20px; }
+  .outcomes strong { font-size: 40px; }
+  .roles a { flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px 20px 20px; }
+  .roles .role-pay { text-align: left; }
+  .asks { gap: 40px; }
+  .asks-side { position: static; }
+  .asks-side nav { display: none; }
+  .asks summary { padding: 15px 18px 16px; }
+  .asks details p { padding: 0 18px 18px; }
+  .cards { margin-top: 32px; }
+  .say { border-radius: 24px; }
+  .contact.glass { padding: 24px; }
+}
+@media (min-width: 761px) and (max-width: 1080px) { .read .steps { grid-template-columns: 1fr 1fr; } }
