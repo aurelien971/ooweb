@@ -4,8 +4,7 @@ import { PLANS } from "./plans";
 // What the site says about itself to search engines and AI assistants. Nothing here is drawn on a page, and every line has
 // to be true of the app today. No ratings, reviews or user numbers until they are real.
 
-// The one address search engines should keep. ooweb-eight.vercel.app serves the same site and stays open: the Mac app and
-// the payments still come back to it, so it must not be redirected.
+// The one address, for people and search engines alike. The first one, ooweb-eight.vercel.app, is sent here by next.config.ts.
 export const SITE = "https://www.daytone.ai";
 
 export const WHAT =
