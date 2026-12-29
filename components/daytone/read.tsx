@@ -9,8 +9,8 @@ import "./read.css";
 // Every page but the first: a title, a straight answer, then short parts. For people who want the detail, and for the
 // assistants that quote it. Every line has to be true of the app today (checked in its code, 29 Dec 2026).
 const PAGES: [href: string, name: string][] = [
-  ["/what-is-daytone", "What is Daytone?"], ["/use-cases", "Use cases"], ["/pricing", "Pricing"], ["/compare", "Compare"], ["/questions", "Questions"], ["/blog", "Blog"],
-  ["/careers", "Careers"], ["/contact", "Get in touch"], ["/enterprise", "Companies"], ["/privacy", "Privacy"], ["/terms", "Terms"],
+  ["/what-is-daytone", "What is Daytone?"], ["/use-cases", "Use cases"], ["/pricing", "Pricing"], ["/compare", "Compare"], ["/questions", "Questions"], ["/guides", "Guides"], ["/blog", "Blog"], ["/changelog", "What’s new"],
+  ["/careers", "Careers"], ["/how-we-measure", "How we measure"], ["/press", "Press"], ["/contact", "Get in touch"], ["/enterprise", "Companies"], ["/privacy", "Privacy"], ["/terms", "Terms"],
 ];
 export const DOWNLOAD = "/downloads/daytone.dmg";
 

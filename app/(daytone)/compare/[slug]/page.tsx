@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Read } from "@/components/daytone/read";
 import { COMPARES, READ } from "@/lib/compare";
+import { sharing } from "@/lib/share";
 
 type Props = { params: Promise<{ slug: string }> };
 // Every one is built ahead, so there is nothing to wait for and no placeholder to show.
@@ -12,7 +13,7 @@ export const generateStaticParams = () => COMPARES.map(({ slug }) => ({ slug }))
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const c = COMPARES.find((x) => x.slug === slug);
-  return c ? { title: c.title, description: c.about } : {};
+  return c ? { title: c.title, description: c.about, openGraph: sharing(`compare-${c.slug}`, `Daytone or ${c.name}?`) } : {};
 }
 
 export default async function ComparePage({ params }: Props) {
