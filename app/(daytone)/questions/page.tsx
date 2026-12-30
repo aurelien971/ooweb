@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Folds, type Asked } from "@/components/daytone/folds";
 import { Money } from "@/components/daytone/money";
 import { Read } from "@/components/daytone/read";
-import { PLANS } from "@/lib/plans";
+import { PLANS, TRIAL } from "@/lib/plans";
 
 const [own, ai] = PLANS;
 
@@ -29,6 +29,7 @@ const GROUPS: { id: string; name: string; asked: Asked[] }[] = [
   ] },
   { id: "price", name: "Price", asked: [
     ["How much does it cost?", <><Money>{own.year}</Money> a month with your own AI key, or <Money>{ai.year}</Money> a month with AI included, when you pay yearly. See <Link href="/pricing">pricing</Link>.</>],
+    ["Can you try it first?", <>Yes. A yearly plan starts with {TRIAL.days} free days, once per person. Pro comes with {TRIAL.credits} credits for those days, enough for a few small tasks. You add a card at the start. Cancel before the {TRIAL.days} days end and you pay nothing. If you keep it, you pay for the year then.</>],
     ["What is an AI key?", "It’s a code from an AI company that lets Daytone use their AI. If you’d rather not deal with one, pick Pro."],
     ["Can you cancel?", "Yes, at any time, on your account page. Your plan then runs to the end of the month or year you have paid for."],
   ] },

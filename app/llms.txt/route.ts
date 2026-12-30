@@ -1,6 +1,6 @@
 import { CASES } from "@/lib/cases";
 import { GUIDES } from "@/lib/guides";
-import { PLANS } from "@/lib/plans";
+import { PLANS, TRIAL } from "@/lib/plans";
 import { POSTS } from "@/lib/posts";
 import { SITE, WHAT } from "@/lib/site";
 
@@ -28,6 +28,7 @@ The number is the same in US dollars, euros and pounds. Both plans have unlimite
 
 - Simple: $${own.year} a month paid yearly ($${own.billed} a year), or $${own.month} paid monthly. AI is not included: you use your own AI key and pay that provider for what you use.
 - Pro: $${ai.year} a month paid yearly ($${ai.billed} a year), or $${ai.month} paid monthly. AI is included, with 2,000 credits a month. A run that gets something done uses at least 5 credits, and at least 1 for each thing it does.
+- Free trial: the first ${TRIAL.days} days of a yearly plan are free, once per person. A card is needed. The Pro trial has ${TRIAL.credits} credits. The year is charged when the trial ends, unless you cancel before. Monthly plans have no trial.
 
 ## Pages
 

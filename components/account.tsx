@@ -94,6 +94,7 @@ export function Account() {
       remember(true);
       setUser(who);
       const paid = /[?&]paid=1/.test(location.search);
+      const free = /[?&]free=1/.test(location.search);
       await load(who);
       setReady(true);
       // Tell the server who is here: it makes the account the first time and notes the sign-in.
@@ -108,7 +109,7 @@ export function Account() {
       // Back from Stripe: the payment is confirmed to us a moment later, so look a few times.
       if (paid) {
         window.history.replaceState(null, "", location.pathname);
-        setNote("Payment received. Thank you.");
+        setNote(free ? "Your free trial has started." : "Payment received. Thank you.");
         for (let i = 0; i < 8; i += 1) {
           await new Promise((done) => setTimeout(done, 1500));
           const mine = await load(who);
@@ -167,17 +168,17 @@ export function Account() {
 
   let planNote = "Plans open soon.";
   if (plan && me.status === "past_due") planNote = "Payment failed. Update your card under Manage.";
-  else if (plan && me.endsAtPeriodEnd) planNote = `Ends ${day(me.renewsAt)}`;
+  else if (plan && me.endsAtPeriodEnd) planNote = `${me.status === "trialing" ? "Free trial, cancelled. " : ""}Ends ${day(me.renewsAt)}`;
   else if (plan) {
     const paidYearly = me.interval === "year" && offer?.yearly;
     const priceNote = offer ? (paidYearly ? `${offer.yearly!.total} a year` : `${offer.monthly.price} a month`) : "";
-    planNote = [priceNote, me.renewsAt && `renews ${day(me.renewsAt)}`].filter(Boolean).join(" · ");
+    planNote = [me.status === "trialing" && "Free trial", priceNote, me.renewsAt && `${me.status === "trialing" ? "starts" : "renews"} ${day(me.renewsAt)}`].filter(Boolean).join(" · ");
   }
   const anyYearly = forSale.some((p) => p.yearly);
   const bestSave = Math.max(0, ...forSale.map((p) => p.save || 0));
 
   let creditsNote = "";
-  if (plan && me.planCredits && !me.endsAtPeriodEnd && me.renewsAt) creditsNote = `Plan credits refill ${day(me.renewsAt)}`;
+  if (plan && me.planCredits && !me.endsAtPeriodEnd && me.renewsAt) creditsNote = `${me.status === "trialing" ? "Your 2,000 credits start" : "Plan credits refill"} ${day(me.renewsAt)}`;
   else if (topup) creditsNote = `${topup.price} adds ${number(topup.credits)}`;
 
   return (

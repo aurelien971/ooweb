@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useSign } from "@/lib/currency";
-import { PLANS } from "@/lib/plans";
+import { PLANS, TRIAL } from "@/lib/plans";
 
 // The two prices, from lib/plans.ts, in two boxes, and a low one for companies under them. Three sizes only: the price, the name,
 // and one small size for everything else. With `onPick` the buttons hand over the plan (the welcome); without, they are links.
@@ -25,14 +25,15 @@ export function Prices({ onPick }: { onPick?: (plan: string) => void }) {
             <h3>{plan.name}</h3>
             <p className="price" key={every}>{sign}{plan[every]}</p>
             <p className="quiet">a month{every === "year" && `, ${sign}${plan.billed} yearly`}</p>
+            {every === "year" && <p className="first">First {TRIAL.days} days free{plan.ai && `, with ${TRIAL.credits} credits`}</p>}
             <ul>
               {BOTH.map((what) => <li key={what}><Yes />{what}</li>)}
               {plan.ai ? <li><Yes />AI included, 2,000 credits a month</li> : <li><No />No AI, bring your own key</li>}
             </ul>
             {onPick ? (
-              <button type="button" className="get" onClick={() => onPick(plan.item[every])}>Get {plan.name}</button>
+              <button type="button" className="get" onClick={() => onPick(plan.item[every])}>{every === "year" ? "Try" : "Get"} {plan.name}</button>
             ) : (
-              <a className="get" href={`/login?plan=${plan.item[every]}`}>Get {plan.name}</a>
+              <a className="get" href={`/login?plan=${plan.item[every]}`}>{every === "year" ? "Try" : "Get"} {plan.name}</a>
             )}
           </div>
         ))}

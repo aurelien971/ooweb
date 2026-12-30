@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { PLANS } from "@/lib/plans";
+import { PLANS, TRIAL } from "@/lib/plans";
 
 export const metadata: Metadata = {
   title: "Terms of use",
@@ -65,6 +65,9 @@ export default function Terms() {
       <p>How paying works:</p>
       <ul>
         <li>Payments are billed through Stripe. You see the price before you pay.</li>
+        <li>A yearly plan starts with a free trial of {TRIAL.days} days, once per person. You give a card at the start. When the trial ends, we charge the card for the year, unless you cancelled before then on the account page. If you cancel during the trial, you pay nothing and can use the plan until the trial ends. If you switch to a dearer plan during the trial, the trial ends and you pay for that plan straight away.</li>
+        <li>The trial of Pro comes with {TRIAL.credits} credits in total. The 2,000 credits a month start with your first payment.</li>
+        <li>Monthly plans have no free trial.</li>
         <li>A plan renews at the end of each month or year you have paid for, until you cancel.</li>
         <li>You can cancel at any time on the account page. The plan then runs to the end of the month or year you have paid for.</li>
         <li>The credits in a plan are renewed every month. Any left over do not carry over to the next month.</li>

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Read } from "@/components/daytone/read";
-import { PLANS } from "@/lib/plans";
+import { PLANS, TRIAL } from "@/lib/plans";
 import { WHAT } from "@/lib/site";
 import "@/components/daytone/plain.css";
 
@@ -23,7 +23,7 @@ export default function Press() {
           <li><strong>Name:</strong> Daytone. It’s not related to Daytona.</li>
           <li><strong>First version:</strong> 8 December 2026, under its old name, onlyonce</li>
           <li><strong>Runs on:</strong> Macs with an Apple chip, macOS 13 or later</li>
-          <li><strong>Price:</strong> from ${own.year} a month with your own AI key, or ${ai.year} with AI included, paid yearly</li>
+          <li><strong>Price:</strong> from ${own.year} a month with your own AI key, or ${ai.year} with AI included, paid yearly. The first {TRIAL.days} days are free</li>
           <li><strong>Now:</strong> in beta. See <Link href="/changelog">what’s new</Link></li>
         </ul>
         <h2>Logo and icon</h2>

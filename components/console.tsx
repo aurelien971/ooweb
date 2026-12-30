@@ -247,6 +247,7 @@ export function Console() {
       remember(true);
       setUser(who);
       const paid = /[?&]paid=1/.test(location.search);
+      const free = /[?&]free=1/.test(location.search);
       // A plan was picked on the pricing cards: straight on to Stripe. Taken out of the address first, so
       // coming back from Stripe without paying does not send the person there again.
       const plan = pickedPlan();
@@ -290,7 +291,8 @@ export function Console() {
         } catch {
           fromApp = false;
         }
-        setNote(fromApp ? "Payment received. Taking you back to the app." : "Payment received. Thank you.");
+        const got = free ? "Your free trial has started." : "Payment received.";
+        setNote(fromApp ? `${got} Taking you back to the app.` : free ? got : `${got} Thank you.`);
         for (let i = 0; i < 8; i += 1) {
           await new Promise((done) => setTimeout(done, 1500));
           const mine = await load(who);
@@ -362,11 +364,11 @@ export function Console() {
 
   let planNote = "No plan yet";
   if (plan && me.status === "past_due") planNote = "Payment failed. Update your card.";
-  else if (plan && me.endsAtPeriodEnd) planNote = `Ends ${date(me.renewsAt)}`;
+  else if (plan && me.endsAtPeriodEnd) planNote = `${me.status === "trialing" ? "Free trial, cancelled. " : ""}Ends ${date(me.renewsAt)}`;
   else if (plan) {
     const paidYearly = me.interval === "year" && offer?.yearly;
     const price = offer ? (paidYearly ? `${offer.yearly!.total} a year` : `${offer.monthly.price} a month`) : "";
-    planNote = [price, me.renewsAt && `renews ${date(me.renewsAt)}`].filter(Boolean).join(" · ");
+    planNote = [me.status === "trialing" && "Free trial", price, me.renewsAt && `${me.status === "trialing" ? "starts" : "renews"} ${date(me.renewsAt)}`].filter(Boolean).join(" · ");
   }
 
   const title = { overview: first ? `${hello}, ${first}` : hello, usage: "Usage", billing: "Plan and billing", settings: "Settings" }[tab];
@@ -519,7 +521,7 @@ export function Console() {
                     <h2 className="con-label">Credits</h2>
                     <p className="con-big">{number(credits)}</p>
                     <p className="con-sub">
-                      {plan && me.planCredits && !me.endsAtPeriodEnd && me.renewsAt ? `Plan credits refill ${date(me.renewsAt)}` : topup ? `${topup.price} adds ${number(topup.credits)}` : ""}
+                      {plan && me.planCredits && !me.endsAtPeriodEnd && me.renewsAt ? `${me.status === "trialing" ? "Your 2,000 credits start" : "Plan credits refill"} ${date(me.renewsAt)}` : topup ? `${topup.price} adds ${number(topup.credits)}` : ""}
                     </p>
                   </div>
                   {topup && (
